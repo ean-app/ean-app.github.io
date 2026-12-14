@@ -528,3 +528,52 @@ h1, h2, h3 { font-weight: 500; }
 .idioma-menu a:hover { background: var(--gris); color: var(--tinta); }
 .idioma-menu a[aria-current] { color: var(--tinta); font-weight: 500; }
 .idioma-menu svg { width: 16px; height: 16px; color: var(--verde); }
+
+/* ===== Llevar a instalar (14/12). Un bloque de descarga igual en todas partes: la insignia, el QR en el ordenador
+   (desde un PC no se instala nada: se escanea con el móvil) y lo que quita dudas, gratis y para qué Android. */
+.descarga { display: inline-flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 32px; }
+.descarga-fila { display: flex; align-items: center; gap: 28px; }
+.descarga .qr { padding-left: 28px; border-left: 1px solid var(--filete); }
+.descarga-nota { margin: 0; font-size: 14px; color: var(--tinta-3); }
+.cierre .descarga { margin-top: 30px; }
+.cierre .descarga .insignia, .precio-sec .descarga .insignia { margin-top: 0; }
+@media (max-width: 760px) { .descarga .qr { display: none; } }
+/* En iPhone se dice claro que no hay versión, junto a cada botón de descarga */
+.solo-android { display: none; margin: 0; font-size: 14px; color: var(--tinta-3); }
+html.ios .solo-android { display: block; }
+
+/* La insignia de Google Play no se toca (norma de Google): al pasar, solo se levanta un poco */
+.insignia { transition: transform .2s cubic-bezier(.2, .7, .2, 1); }
+.insignia:hover { transform: translateY(-2px); }
+.insignia:focus-visible { outline: 2px solid var(--verde-oscuro); outline-offset: 4px; }
+
+/* Preguntas: como el botón terciario del sistema, gris al pasar */
+.preguntas summary { transition: background-color .2s; }
+.preguntas summary:hover { background: var(--gris); }
+
+/* El botón del escaparate: "Ver el proyecto" mientras hay capítulos, "Descargar gratis" en el último */
+/* el de descargar es el primario del sistema: verde relleno, un tono más oscuro al pasar */
+.esc-boton.esc-descarga { background: var(--verde); border-color: var(--verde); color: var(--blanco); }
+.esc-boton.esc-descarga.activo:hover, .esc-boton.esc-descarga:focus-visible { background: var(--verde-hover); border-color: var(--verde-hover); }
+.esc-boton.esc-descarga.activo:hover > *, .esc-boton.esc-descarga:focus-visible > * { color: var(--blanco); }
+.esc-boton.esc-descarga.activo:hover svg { transform: translateY(2px); }
+.esc-boton.esc-descarga:focus-visible { outline-color: var(--verde-oscuro); }
+@media (max-width: 760px) {
+  .esc-boton.esc-descarga { display: inline-flex; top: -6px; bottom: auto; min-height: 40px; padding: 0 14px; font-size: 14px; }
+}
+
+/* Ventana de descarga en el ordenador: el QR grande y Google Play como segunda opción */
+.ventana-descarga { margin: auto; width: min(420px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto; padding: 40px 36px 32px; border: 0; text-align: center; color: var(--tinta); background: var(--blanco); box-shadow: 0 30px 80px rgba(12, 45, 39, .28); }
+.ventana-descarga::backdrop { background: rgba(12, 45, 39, .45); }
+.ventana-descarga[open] { animation: vd-entra .25s cubic-bezier(.2, .7, .2, 1); }
+@keyframes vd-entra { from { opacity: 0; transform: translateY(12px); } }
+.ventana-descarga h2 { margin: 0 0 10px; font-size: 26px; font-weight: 500; letter-spacing: -.01em; }
+.ventana-descarga p { margin: 0 auto; max-width: 30ch; font-size: 15px; line-height: 1.5; color: var(--tinta-2, var(--tinta-3)); }
+.vd-qr { display: block; width: 200px; height: 200px; margin: 24px auto; }
+.vd-o { font-size: 13px !important; margin-bottom: 12px !important; color: var(--tinta-3) !important; }
+.ventana-descarga .btn { margin-bottom: 18px; }
+.ventana-descarga .descarga-nota { font-size: 13px; }
+.vd-cerrar { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--tinta); cursor: pointer; transition: background-color .2s; }
+.vd-cerrar:hover { background: var(--gris); }
+.vd-cerrar svg { width: 22px; height: 22px; }
+@media (prefers-reduced-motion: reduce) { .ventana-descarga[open] { animation: none; } .insignia:hover { transform: none; } }

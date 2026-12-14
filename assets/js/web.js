@@ -120,3 +120,20 @@ document.querySelectorAll('details.idioma').forEach(menu => {
   }
   document.querySelectorAll('.barra nav a, .pie a').forEach(a => a.addEventListener('mouseenter', () => baraja(a)));
 })();
+
+// ===== Descargar en el ordenador (14/12): desde un PC no se puede instalar nada, así que "Descargar" abre una
+// ventana con el QR grande para escanearlo con el móvil, y Google Play como segunda opción. En el móvil el
+// botón va directo a Google Play, que es lo que se espera.
+(() => {
+  const ventana = document.getElementById('ventana-descarga');
+  if (!ventana || typeof ventana.showModal !== 'function') return;
+  const enOrdenador = () => matchMedia('(hover: hover) and (pointer: fine)').matches && innerWidth > 760;
+  let desde = null;
+  document.querySelectorAll('[data-descargar]').forEach(b => b.addEventListener('click', e => {
+    if (!enOrdenador()) return;
+    e.preventDefault(); desde = b; ventana.showModal();
+  }));
+  ventana.querySelector('.vd-cerrar').addEventListener('click', () => ventana.close());
+  ventana.addEventListener('click', e => { const r = ventana.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) ventana.close(); });   // fuera de la caja
+  ventana.addEventListener('close', () => { if (desde) desde.focus(); });
+})();

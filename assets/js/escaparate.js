@@ -20,7 +20,7 @@
   const brillo = $('.esc-brillo'), sombra = $('.esc-sombra'), pantallas = $$('.esc-p');
   const videos = pantallas.map(p => p.querySelector('video'));
   const portada = $('.esc-portada'), pies = $$('.esc-pie'), piesCaja = $('.esc-pies');
-  const boton = $('.esc-boton'), barra = $('.esc-barra'), barraI = barra.firstElementChild;
+  const botones = [$('.esc-salta'), $('.esc-descarga')], barra = $('.esc-barra'), barraI = barra.firstElementChild;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const O = 1.1, D = 1.0, N = 4;                       // pantallas de scroll: apertura y cada capítulo
@@ -252,11 +252,16 @@
     escaner(x - (O + (ESCANER - 1) * D), arriba >= ESCANER - 1 && arriba <= ESCANER);
     const conPie = clamp((x - O + 0.1) / 0.2);
     pon(piesCaja, 'color', TINTAS[Math.max(0, cap)]);
-    pon(boton, '--fondo', FONDOS[Math.max(0, cap)]);
-    pon(boton, 'opacity', conPie.toFixed(3));
+    // "Ver el proyecto" mientras hay capítulos; en el último, después de ver los cuatro pasos, "Descargar gratis"
+    const alFinal = clamp((x - (O + (N - 1) * D) + 0.05) / 0.2);
+    [conPie * (1 - alFinal), conPie * alFinal].forEach((o, j) => {
+      const b = botones[j];
+      pon(b, '--fondo', FONDOS[Math.max(0, cap)]);
+      pon(b, 'opacity', o.toFixed(3));
+      b.classList.toggle('activo', o > 0.5);
+      b.tabIndex = o > 0.5 ? 0 : -1;
+    });
     pon(barra, 'opacity', conPie.toFixed(3));
-    boton.classList.toggle('activo', conPie > 0.5);
-    boton.tabIndex = conPie > 0.5 ? 0 : -1;
     pon(barraI, 'transform', `scaleX(${clamp((x - O) / (N * D)).toFixed(4)})`);
 
     // ---- solo se reproduce el vídeo que se ve

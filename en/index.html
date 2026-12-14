@@ -36,8 +36,10 @@
   <link rel="alternate" hreflang="es" href="https://ean-app.github.io/">
   <link rel="alternate" hreflang="en" href="https://ean-app.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://ean-app.github.io/">
-  <link rel="stylesheet" href="../assets/css/ean.css">
+  <link rel="stylesheet" href="../assets/css/ean.css?v=20261214d">
   <script>document.documentElement.classList.add('js')</script>
+<script>/* iPhone y iPad: Ean es solo Android, y se dice junto a cada botón de descarga */
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');</script>
 </head>
 <body>
 
@@ -52,7 +54,7 @@
     </nav>
     <span class="sep" aria-hidden="true"></span>
     <a class="ayuda" href="mailto:eanapp.hola@gmail.com">Help</a>
-    <a class="btn btn-verde btn-chico" href="https://play.google.com/store/apps/details?id=com.ean.app">
+    <a class="btn btn-verde btn-chico" href="https://play.google.com/store/apps/details?id=com.ean.app" data-descargar>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><defs><clipPath id="corte-flecha"><rect x="0" y="0" width="24" height="19.6"/></clipPath></defs><g clip-path="url(#corte-flecha)"><path class="flecha" d="M12 3v12M7 10l5 5 5-5"/></g><path d="M4 21h16"/></svg>Download
     </a>
     <details class="idioma">
@@ -120,6 +122,7 @@
         <div class="hero-acciones">
           <a class="insignia" href="https://play.google.com/store/apps/details?id=com.ean.app"><img src="../assets/img/google-play-en.png" alt="Get it on Google Play" width="184" height="55"></a>
           <div class="qr"><img src="../assets/img/qr-ean.svg" alt="QR code for Ean on Google Play" width="76" height="76"><p><b>On a computer?</b><br>Scan it with your phone to get the app.</p></div>
+          <p class="solo-android">Android only, for now.</p>
         </div>
       </div>
       <div class="esc-pies">
@@ -127,7 +130,8 @@
         <div class="esc-pie"><p class="esc-num">02 / 04</p><h2>Scan</h2><p>At the supermarket, scan the barcode: the product goes into your cart and, if the pack shows the date, Ean reads it too.</p></div>
         <div class="esc-pie"><p class="esc-num">03 / 04</p><h2>Store</h2><p>When you get home, everything goes into your fridge with its date. What expires first, in plain sight.</p></div>
         <div class="esc-pie"><p class="esc-num">04 / 04</p><h2>Cook</h2><p>Barri suggests recipes with what you have, starting with what is about to go off.</p></div>
-        <a class="esc-boton" href="#el-proyecto"><span>See the project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="esc-boton esc-descarga" href="https://play.google.com/store/apps/details?id=com.ean.app" data-descargar><span>Download free</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></a>
+        <a class="esc-boton esc-salta" href="#el-proyecto"><span>See the project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <div class="esc-barra" aria-hidden="true"><i></i></div>
       </div>
     </div>
@@ -316,8 +320,15 @@
           </ul>
         </div>
       </div>
-      <a class="insignia aparece" href="https://play.google.com/store/apps/details?id=com.ean.app" style="margin-top:32px"><img src="../assets/img/google-play-en.png" alt="Get it on Google Play" width="184" height="55"></a>
-      <p class="nota-precio">For Android 8 or later. You need an account to keep your fridge and share it.</p>
+      <div class="descarga aparece">
+        <div class="descarga-fila">
+          <a class="insignia" href="https://play.google.com/store/apps/details?id=com.ean.app"><img src="../assets/img/google-play-en.png" alt="Get it on Google Play" width="184" height="55"></a>
+          <div class="qr"><img src="../assets/img/qr-ean.svg" alt="QR code for Ean on Google Play" width="76" height="76"><p><b>On a computer?</b><br>Scan it with your phone to get the app.</p></div>
+        </div>
+        <p class="descarga-nota">Free and ad-free. For Android 8 or later.</p>
+        <p class="solo-android">Ean is Android only for now. There is no iPhone version yet.</p>
+      </div>
+      <p class="nota-precio">You need an account to save your fridge and share it.</p>
     </div>
   </section>
 
@@ -343,7 +354,14 @@
   <section class="cierre" id="download">
     <div class="wrap aparece">
       <h2 class="t-hero">Open the fridge knowing what to cook.</h2>
-      <a class="insignia" href="https://play.google.com/store/apps/details?id=com.ean.app"><img src="../assets/img/google-play-en.png" alt="Get it on Google Play" width="184" height="55"></a>
+      <div class="descarga">
+        <div class="descarga-fila">
+          <a class="insignia" href="https://play.google.com/store/apps/details?id=com.ean.app"><img src="../assets/img/google-play-en.png" alt="Get it on Google Play" width="184" height="55"></a>
+          <div class="qr"><img src="../assets/img/qr-ean.svg" alt="QR code for Ean on Google Play" width="76" height="76"><p><b>On a computer?</b><br>Scan it with your phone to get the app.</p></div>
+        </div>
+        <p class="descarga-nota">Free and ad-free. For Android 8 or later.</p>
+        <p class="solo-android">Ean is Android only for now. There is no iPhone version yet.</p>
+      </div>
     </div>
     <div class="escena" aria-hidden="true">
       <div class="telefono"><div class="pantalla"><img src="../assets/img/barri_cocinando.webp" alt="" loading="lazy"><p>Cooking<span id="puntos">...</span></p></div></div>
@@ -362,6 +380,16 @@
   </div>
   <div class="marca-gigante"><img src="../assets/img/ean_base_verde.svg" alt="Ean" width="143" height="53"></div>
 </footer>
+
+<dialog class="ventana-descarga" id="ventana-descarga" aria-labelledby="vd-titulo">
+  <button class="vd-cerrar" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="vd-titulo">Get Ean on your phone</h2>
+  <p>Open your phone camera and point it at the code. It takes you to Google Play.</p>
+  <img class="vd-qr" src="../assets/img/qr-ean.svg" alt="QR code for Ean on Google Play" width="200" height="200">
+  <p class="vd-o">or, if you are signed in to Google here,</p>
+  <a class="btn btn-borde" href="https://play.google.com/store/apps/details?id=com.ean.app" target="_blank" rel="noopener">Open in Google Play<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+  <p class="descarga-nota">Free and ad-free. For Android 8 or later.</p>
+</dialog>
 
 <script>
   // La sección en la que estás se marca en la barra
@@ -384,7 +412,7 @@
   const puntos = document.getElementById('puntos'); let n = 0;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { n = (n + 1) % 4; puntos.textContent = '.'.repeat(n); }, 400);
 </script>
-<script src="../assets/js/escaparate.js" defer></script>
-<script src="../assets/js/web.js" defer></script>
+<script src="../assets/js/escaparate.js?v=20261214d" defer></script>
+<script src="../assets/js/web.js?v=20261214d" defer></script>
 </body>
 </html>
