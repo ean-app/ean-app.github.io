@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borrar mi cuenta, Ean</title>
+  <meta name="description" content="Cómo borrar tu cuenta de Ean y todo lo que tienes guardado.">
+  <meta name="theme-color" content="#00B56B">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/css/ean.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="../" aria-label="Ean, inicio"><img src="../assets/img/ean_base_verde.svg" alt="Ean" width="71" height="26"></a>
+    <nav aria-label="Principal">
+      <a href="../#como-funciona">Cómo funciona</a>
+      <a href="../#casa">Casa compartida</a>
+      <a href="../#barri">Barri</a>
+      <a href="../privacidad/">Privacidad</a>
+      <a class="boton boton-primario" href="../#descargar">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pagina">
+  <div class="contenedor">
+    <aside class="indice" aria-label="En esta página">
+      <p class="versalitas" style="color:var(--verde-oscuro)">Tu cuenta</p>
+      <ol>
+        <li><a href="#que-se-borra">Qué se borra</a></li>
+        <li><a href="#borrar">Borrar mi cuenta</a></li>
+        <li><a href="../privacidad/">Privacidad</a></li>
+      </ol>
+    </aside>
+    <article class="texto">
+      <h1>Borrar mi cuenta</h1>
+      <p class="entradilla">También lo puedes hacer desde la app: Perfil, Tu cuenta, Borrar mi cuenta.</p>
+
+      <h2 id="que-se-borra">Qué se borra</h2>
+      <ul>
+        <li>Tu cuenta, tu correo y tu nombre.</li>
+        <li>Tu nevera, tu armario y tus listas de la compra.</li>
+        <li>Si compartes casa y eras el dueño, la casa pasa a la persona que lleva más tiempo en ella. Si vivías solo, se borra la casa entera.</li>
+      </ul>
+      <p>Se borra en el momento y no se puede deshacer. Si tienes la app en algún móvil, desinstálala después para que no quede nada en él.</p>
+
+      <h2 id="borrar">Borrar mi cuenta</h2>
+      <form class="ficha" id="formulario" novalidate>
+        <div class="campo">
+          <label for="correo">Correo</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+        </div>
+        <label class="casilla"><input type="checkbox" id="entiendo" required><span>Entiendo que se borra todo y que no se puede deshacer.</span></label>
+        <button class="boton boton-rojo" type="submit" id="boton">Borrar mi cuenta</button>
+        <p class="aviso" id="aviso" role="status" hidden></p>
+      </form>
+      <p class="aviso aviso-ok" id="hecho" role="status" hidden>Tu cuenta está borrada. Gracias por probar Ean. Puedes desinstalar la app cuando quieras.</p>
+      <p class="nota" style="margin-top:24px">¿No te acuerdas de la contraseña? Pídela desde la app, en Entrar, "¿Has olvidado la contraseña?".</p>
+    </article>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div>
+      <img class="logo-pie" src="../assets/img/ean_base_blanco.svg" alt="Ean" width="76" height="28">
+      <p>Trabajo de Fin de Estudios de Lander Martínez Sanz. Grado en Diseño Gráfico, IDArte (Vitoria-Gasteiz), curso 2025/26. Tutora: Ohiane Romarate.</p>
+    </div>
+    <div>
+      <h4>Ean</h4>
+      <ul>
+        <li><a href="../#como-funciona">Cómo funciona</a></li>
+        <li><a href="../#casa">Casa compartida</a></li>
+        <li><a href="../#barri">Barri</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Tu cuenta</h4>
+      <ul>
+        <li><a href="../privacidad/">Privacidad</a></li>
+        <li><a href="./" aria-current="page">Borrar mi cuenta</a></li>
+        <li><a href="../nueva-contrasena/">Nueva contraseña</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>Datos de productos de <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, con licencia ODbL.</span>
+      <span>2026, Lander Martínez Sanz</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { supabase, avisar, textoDeError } from "../assets/js/cuenta.js";
+  const form = document.getElementById("formulario");
+  const boton = document.getElementById("boton");
+  const aviso = document.getElementById("aviso");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    aviso.hidden = true;
+    const email = form.correo.value.trim();
+    const password = form.contrasena.value;
+    if (!email || !password) return avisar(aviso, "error", "Escribe tu correo y tu contraseña.");
+    if (!document.getElementById("entiendo").checked) return avisar(aviso, "error", "Marca la casilla para confirmar que quieres borrarla.");
+    boton.disabled = true; boton.textContent = "Borrando…";
+    try {
+      const entrada = await supabase.auth.signInWithPassword({ email, password });
+      if (entrada.error) throw entrada.error;
+      const borrado = await supabase.rpc("delete_my_account");
+      if (borrado.error) throw borrado.error;
+      await supabase.auth.signOut({ scope: "local" });
+      form.hidden = true;
+      document.getElementById("hecho").hidden = false;
+    } catch (err) {
+      avisar(aviso, "error", textoDeError(err));
+      boton.disabled = false; boton.textContent = "Borrar mi cuenta";
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ean, la nevera en el móvil</title>
+  <meta name="description" content="Escanea lo que compras en el súper. Ean te avisa antes de que caduque y Barri te propone recetas con lo que tienes en casa. Gratis y sin anuncios.">
+  <meta name="theme-color" content="#00B56B">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/icono_app_ean.png">
+  <meta property="og:title" content="Ean, la nevera en el móvil">
+  <meta property="og:description" content="Compra, guarda y cocina sin tirar comida.">
+  <meta property="og:image" content="https://ean-app.github.io/assets/img/og.png">
+  <meta property="og:type" content="website">
+  <link rel="preload" href="assets/fonts/space-grotesk-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/ean.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="./" aria-label="Ean, inicio"><img src="assets/img/ean_base_verde.svg" alt="Ean" width="71" height="26"></a>
+    <nav aria-label="Principal">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#casa">Casa compartida</a>
+      <a href="#barri">Barri</a>
+      <a href="privacidad/">Privacidad</a>
+      <a class="boton boton-primario" href="#descargar">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Portada: el mismo verde con el que arranca la app, y su animación -->
+  <section class="portada">
+    <div class="contenedor">
+      <div>
+        <img class="marca-animada" src="assets/img/ean_inicio.webp" alt="" width="493" height="353">
+        <h1>Compra, guarda y cocina sin tirar nada.</h1>
+        <p class="entradilla">Escanea lo que compras en el súper. Ean te avisa antes de que caduque y Barri te propone recetas con lo que ya tienes en casa.</p>
+        <div class="acciones">
+          <a class="boton boton-oscuro" href="#descargar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+            Pronto en Google Play
+          </a>
+          <a class="boton boton-secundario" href="#como-funciona">Cómo funciona</a>
+        </div>
+      </div>
+      <div class="telefono">
+        <img src="assets/img/pantalla-home.webp" alt="Pantalla de inicio de Ean: escanear producto, listas de la compra y lo que caduca pronto" width="600" height="1335">
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona: el ciclo de la compra -->
+  <section class="seccion tras-portada" id="como-funciona">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="versalitas">Cómo funciona</p>
+        <h2>De la lista al plato, en cuatro pasos.</h2>
+        <p class="entradilla">La nevera se llena sola mientras haces lo de siempre. No hay que apuntar nada en casa.</p>
+      </div>
+      <div class="pasos">
+        <article class="paso">
+          <span class="numero">01</span>
+          <h3>Haz la lista</h3>
+          <p>Una lista por súper, como una nota. Si alguien de casa apunta algo, te sale a ti también.</p>
+          <div class="telefono"><img src="assets/img/pantalla-lista.webp" alt="Lista de la compra de Mercadona con fotos de cada producto" loading="lazy" width="600" height="1335"></div>
+        </article>
+        <article class="paso">
+          <span class="numero">02</span>
+          <h3>Escanea en el súper</h3>
+          <p>Pasas el código de barras y el producto entra solo en el carrito. Si la fecha viene impresa, la lee.</p>
+          <div class="telefono"><img src="assets/img/pantalla-carrito.webp" alt="Carrito con tres productos escaneados y su fecha de caducidad" loading="lazy" width="600" height="1335"></div>
+        </article>
+        <article class="paso">
+          <span class="numero">03</span>
+          <h3>Guárdalo en la nevera</h3>
+          <p>Tu nevera y tu armario, dibujados. Ves de un vistazo qué caduca y en qué balda está.</p>
+          <div class="telefono"><img src="assets/img/pantalla-nevera.webp" alt="Nevera virtual abierta con productos en sus baldas y los días que les quedan" loading="lazy" width="600" height="1335"></div>
+        </article>
+        <article class="paso">
+          <span class="numero">04</span>
+          <h3>Cocina lo que caduca</h3>
+          <p>Barri te propone recetas con lo que tienes, empezando por lo que se pone malo antes.</p>
+          <div class="telefono"><img src="assets/img/pantalla-receta.webp" alt="Receta de tortilla de patatas con ingredientes y pasos" loading="lazy" width="600" height="1335"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Casa compartida -->
+  <section class="seccion seccion-gris" id="casa">
+    <div class="contenedor partido">
+      <div>
+        <p class="versalitas" style="color:var(--verde-oscuro)">Casa compartida</p>
+        <h2 style="margin-top:20px">Una nevera para toda la casa.</h2>
+        <p class="entradilla" style="margin-top:24px">Invita a quien vive contigo y veis lo mismo. Si uno compra leche, el otro no la vuelve a comprar.</p>
+        <ul class="lista-ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>La nevera, el armario y las listas, al día en los dos móviles.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Te puedes reservar una balda para lo tuyo (las galletas, por ejemplo).</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Notas en los productos: "no te comas esto, es para el domingo".</li>
+        </ul>
+      </div>
+      <div class="telefono"><img src="assets/img/pantalla-casa.webp" alt="Pantalla Tu casa: quién vive aquí, tu espacio y cómo invitar" loading="lazy" width="600" height="1335"></div>
+    </div>
+  </section>
+
+  <!-- Barri -->
+  <section class="seccion seccion-oscura" id="barri">
+    <div class="contenedor">
+      <div class="cabeza-seccion cabeza-barri">
+        <p class="versalitas">La mascota</p>
+        <div>
+          <h2>Este es Barri.</h2>
+          <p class="entradilla" style="margin-top:24px">Es un código de barras al que le encanta cocinar con lo que hay. Habla en su idioma y la app lo traduce.</p>
+        </div>
+        <figure class="barri-habla">
+          <img src="assets/img/barri_bip.webp" alt="Barri hablando con un bocadillo que dice bip bip" width="170" height="310" loading="lazy">
+          <figcaption>Aprovecha el yogur, que caduca mañana.</figcaption>
+        </figure>
+      </div>
+      <p class="nota" style="color:rgba(255,255,255,.6);margin-bottom:20px">Se gana disfraces según usas la app: guardando, aprovechando y cocinando.</p>
+      <div class="disfraces">
+        <div class="disfraz"><img src="assets/img/barri-none.webp" alt="" loading="lazy"><span>Barri</span></div>
+        <div class="disfraz"><img src="assets/img/barri-chef.webp" alt="" loading="lazy"><span>Chef</span></div>
+        <div class="disfraz"><img src="assets/img/barri-sunglasses.webp" alt="" loading="lazy"><span>Estrella</span></div>
+        <div class="disfraz"><img src="assets/img/barri-headphones.webp" alt="" loading="lazy"><span>DJ</span></div>
+        <div class="disfraz"><img src="assets/img/barri-party.webp" alt="" loading="lazy"><span>Cumple</span></div>
+        <div class="disfraz"><img src="assets/img/barri-beanie.webp" alt="" loading="lazy"><span>Invierno</span></div>
+        <div class="disfraz"><img src="assets/img/barri-scarf.webp" alt="" loading="lazy"><span>Friolero</span></div>
+        <div class="disfraz"><img src="assets/img/barri-mermaid.webp" alt="" loading="lazy"><span>Sirena</span></div>
+        <div class="disfraz"><img src="assets/img/barri-president.webp" alt="" loading="lazy"><span>Presidente</span></div>
+        <div class="disfraz"><img src="assets/img/barri-spider.webp" alt="" loading="lazy"><span>Araña</span></div>
+        <div class="disfraz"><img src="assets/img/barri-bat.webp" alt="" loading="lazy"><span>Murciélago</span></div>
+        <div class="disfraz"><img src="assets/img/barri-crown.webp" alt="" loading="lazy"><span>Rey</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detalles -->
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="versalitas">Pensada para el súper</p>
+        <h2>Sin cobertura, sin teclear fechas, sin sermones.</h2>
+        <p class="entradilla">En el súper vas con el carro en una mano y la cobertura es la que es. Ean está hecha para eso.</p>
+      </div>
+      <div class="datos">
+        <div class="dato">
+          <strong>Sin red</strong>
+          <p>Lo que ya has comprado alguna vez lo reconoce igual, y lo demás lo puedes escribir.</p>
+        </div>
+        <div class="dato">
+          <strong>Fecha exacta</strong>
+          <p>Si el código o el envase traen la fecha, la lee. Si no, la calcula y te avisa de que es aproximada.</p>
+        </div>
+        <div class="dato">
+          <strong>67 recetas</strong>
+          <p>Si la IA no está disponible, Barri tira de su libreta. Siempre hay algo que cocinar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Descargar -->
+  <section class="cierre" id="descargar">
+    <div class="contenedor">
+      <div>
+        <h2>Gratis y sin anuncios.</h2>
+        <p>Ean llega pronto a Google Play para Android. Te pide una cuenta para que tu nevera no se pierda si cambias de móvil y para compartirla con tu casa.</p>
+        <div class="acciones" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
+          <span class="boton boton-oscuro" aria-disabled="true">Pronto en Google Play</span>
+        </div>
+      </div>
+      <img class="cocinando" src="assets/img/barri_cocinando.webp" alt="Barri cocinando con su gorro y una sartén" width="480" height="480" loading="lazy">
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div>
+      <img class="logo-pie" src="assets/img/ean_base_blanco.svg" alt="Ean" width="76" height="28">
+      <p>Trabajo de Fin de Estudios de Lander Martínez Sanz. Grado en Diseño Gráfico, IDArte (Vitoria-Gasteiz), curso 2025/26. Tutora: Ohiane Romarate.</p>
+    </div>
+    <div>
+      <h4>Ean</h4>
+      <ul>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#casa">Casa compartida</a></li>
+        <li><a href="#barri">Barri</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Tu cuenta</h4>
+      <ul>
+        <li><a href="privacidad/">Privacidad</a></li>
+        <li><a href="borrar-cuenta/">Borrar mi cuenta</a></li>
+        <li><a href="nueva-contrasena/">Nueva contraseña</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>Datos de productos de <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, con licencia ODbL.</span>
+      <span>2026, Lander Martínez Sanz</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nueva contraseña, Ean</title>
+  <meta name="description" content="Pon una contraseña nueva a tu cuenta de Ean.">
+  <meta name="theme-color" content="#00B56B">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/css/ean.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="../" aria-label="Ean, inicio"><img src="../assets/img/ean_base_verde.svg" alt="Ean" width="71" height="26"></a>
+    <nav aria-label="Principal">
+      <a href="../#como-funciona">Cómo funciona</a>
+      <a href="../#casa">Casa compartida</a>
+      <a href="../#barri">Barri</a>
+      <a href="../privacidad/">Privacidad</a>
+      <a class="boton boton-primario" href="../#descargar">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pagina">
+  <div class="contenedor">
+    <aside class="indice" aria-label="En esta página">
+      <p class="versalitas" style="color:var(--verde-oscuro)">Tu cuenta</p>
+      <ol>
+        <li><a href="#nueva">Nueva contraseña</a></li>
+        <li><a href="../privacidad/">Privacidad</a></li>
+      </ol>
+    </aside>
+    <article class="texto">
+      <h1>Nueva contraseña</h1>
+      <p class="entradilla" id="intro">Escribe la contraseña nueva. Luego vuelve a la app y entra con ella.</p>
+
+      <form class="ficha" id="formulario" novalidate hidden>
+        <h2 id="nueva" style="margin:0 0 20px;padding:0;border:0;font-size:20px">Elige una contraseña</h2>
+        <div class="campo">
+          <label for="contrasena">Contraseña nueva</label>
+          <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" minlength="6" required>
+        </div>
+        <div class="campo">
+          <label for="repetir">Repítela</label>
+          <input id="repetir" name="repetir" type="password" autocomplete="new-password" minlength="6" required>
+        </div>
+        <button class="boton boton-primario" type="submit" id="boton">Guardar contraseña</button>
+        <p class="aviso" id="aviso" role="status" hidden></p>
+      </form>
+      <p class="aviso aviso-ok" id="hecho" role="status" hidden>Ya está. Vuelve a la app y entra con tu contraseña nueva.</p>
+      <p class="aviso aviso-error" id="sin-enlace" role="status" hidden>Esta página se abre desde el enlace del correo. Pide uno nuevo en la app: Entrar, "¿Has olvidado la contraseña?".</p>
+    </article>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div>
+      <img class="logo-pie" src="../assets/img/ean_base_blanco.svg" alt="Ean" width="76" height="28">
+      <p>Trabajo de Fin de Estudios de Lander Martínez Sanz. Grado en Diseño Gráfico, IDArte (Vitoria-Gasteiz), curso 2025/26. Tutora: Ohiane Romarate.</p>
+    </div>
+    <div>
+      <h4>Ean</h4>
+      <ul>
+        <li><a href="../#como-funciona">Cómo funciona</a></li>
+        <li><a href="../#casa">Casa compartida</a></li>
+        <li><a href="../#barri">Barri</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Tu cuenta</h4>
+      <ul>
+        <li><a href="../privacidad/">Privacidad</a></li>
+        <li><a href="../borrar-cuenta/">Borrar mi cuenta</a></li>
+        <li><a href="./" aria-current="page">Nueva contraseña</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>Datos de productos de <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, con licencia ODbL.</span>
+      <span>2026, Lander Martínez Sanz</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { supabase, avisar, textoDeError } from "../assets/js/cuenta.js";
+  const form = document.getElementById("formulario");
+  const boton = document.getElementById("boton");
+  const aviso = document.getElementById("aviso");
+  const sinEnlace = document.getElementById("sin-enlace");
+
+  // El enlace del correo trae la sesión en la dirección (#access_token=…&type=recovery)
+  // o un error si ha caducado (#error=…&error_code=otp_expired).
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (hash.get("error")) {
+    sinEnlace.textContent = hash.get("error_code") === "otp_expired"
+      ? "El enlace ha caducado o ya se ha usado. Pide otro desde la app: Entrar, \"¿Has olvidado la contraseña?\"."
+      : sinEnlace.textContent;
+    sinEnlace.hidden = false;
+  } else {
+    const { data } = await supabase.auth.getSession();
+    history.replaceState(null, "", location.pathname); // el token fuera de la barra de direcciones
+    if (data.session) form.hidden = false; else sinEnlace.hidden = false;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    aviso.hidden = true;
+    const password = form.contrasena.value;
+    if (password.length < 6) return avisar(aviso, "error", "La contraseña tiene que tener al menos 6 caracteres.");
+    if (password !== form.repetir.value) return avisar(aviso, "error", "Las dos contraseñas no son iguales.");
+    boton.disabled = true; boton.textContent = "Guardando…";
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) {
+      avisar(aviso, "error", textoDeError(error));
+      boton.disabled = false; boton.textContent = "Guardar contraseña";
+      return;
+    }
+    await supabase.auth.signOut({ scope: "local" });
+    form.hidden = true;
+    document.getElementById("intro").hidden = true;
+    document.getElementById("hecho").hidden = false;
+  });
+</script>
+</body>
+</html>
