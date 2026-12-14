@@ -66,7 +66,7 @@ h1, h2, h3 { font-weight: 500; }
    dónde estás y cuánto queda, y eso tira de ti hacia abajo. */
 .cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; row-gap: 12px; pointer-events: none; }
 .barra { pointer-events: auto; display: flex; align-items: center; gap: 32px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 10px 10px 10px 20px; }
-.barra .logo img { height: 26px; width: auto; }
+.barra .logo img { height: 26px; width: 70.5px; }  /* caja fija: el logotipo animado ocupa exactamente lo mismo */
 .barra nav { display: flex; gap: 34px; }
 .barra nav a, .barra .ayuda { position: relative; text-decoration: none; color: var(--tinta-2); font-size: 16px; padding: 6px 0; transition: color .2s; }
 .barra nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--verde); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
@@ -75,7 +75,7 @@ h1, h2, h3 { font-weight: 500; }
 .barra .btn-chico { min-height: 46px; padding: 12px 20px; font-size: 16px; }
 .barra .sep { width: 1px; height: 22px; background: var(--filete); }
 .cinta { display: block; pointer-events: none; user-select: none; overflow: hidden; width: 0; min-width: 100%; background: var(--verde); color: var(--blanco); font-size: 13px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; transition: opacity .3s, transform .3s, background-color .2s; }
-.cinta.oculta, .cabecera:has(.idioma[open]) .cinta { opacity: 0; transform: translateY(-8px); }  /* con el menú de idioma abierto la cinta se aparta: no se pisan */
+.cinta.oculta { opacity: 0; transform: translateY(-8px); }
 .cinta-pista { display: inline-flex; animation: cinta 26s linear infinite; }
 .cinta-pista span { display: inline-flex; align-items: center; gap: 30px; padding: 8px 30px 8px 0; }
 .cinta-pista img { width: 13px; height: 11px; }
@@ -91,19 +91,22 @@ h1, h2, h3 { font-weight: 500; }
 .qr img { width: 96px; height: 96px; flex: none; }
 @media (max-width: 700px) { .qr { display: none; } }
 
-.platos { overflow-x: clip; position: relative; height: clamp(150px, 20vw, 250px); margin-top: 56px; }
-.platos img { position: absolute; width: clamp(150px, 19vw, 250px); bottom: -40px; }
-.platos .p1 { left: 50%; margin-left: calc(clamp(150px, 19vw, 250px) * -1.85); bottom: -70px; z-index: 1; }
-.platos .p2 { left: 50%; margin-left: calc(clamp(150px, 19vw, 250px) * -0.5); bottom: -20px; z-index: 3; }
-.platos .p3 { left: 50%; margin-left: calc(clamp(150px, 19vw, 250px) * 0.85); bottom: -70px; z-index: 2; }
 
-.demo { position: relative; z-index: 4; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: clamp(16px, 3vw, 40px); max-width: 980px; margin: 0 auto; }
-.demo-cabeza { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.demo-cabeza img { height: 18px; width: auto; }
-.demo video { width: 100%; aspect-ratio: 16 / 9; background: var(--gris); object-fit: cover; }
-.sonido { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--tinta-2); padding: 8px 12px; border: 1px solid var(--filete); background: var(--blanco); }
-.sonido:hover { background: var(--gris); }
-.sonido svg { width: 16px; height: 16px; }
+.demo { position: relative; max-width: 980px; margin: 72px auto 0; padding: 8px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); }
+.video { position: relative; overflow: hidden; background: var(--gris); }
+.video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+/* Controles como los de Tirus, pero rectos: salen al pasar por encima. Van a la
+   derecha y no al centro porque abajo en el centro van los subtítulos del vídeo. */
+.controles { position: absolute; right: 16px; bottom: 18px; transform: translateY(8px); display: flex; gap: 4px; padding: 5px; background: var(--blanco); box-shadow: var(--sombra); opacity: 0; transition: opacity .25s, transform .25s; }
+.video:hover .controles, .video:focus-within .controles { opacity: 1; transform: none; }
+@media (hover: none) { .controles { opacity: 1; transform: none; } }
+.ctl { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; height: 40px; padding: 0 10px; font-size: 15px; font-weight: 500; color: var(--tinta); transition: background-color .2s; }
+.ctl:hover { background: var(--gris); }
+.ctl svg { width: 18px; height: 18px; }
+.ctl-negro { background: var(--tinta); color: var(--blanco); padding: 0 16px; }
+.ctl-negro:hover { background: #000; }
+.progreso { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(23, 23, 24, .12); }
+.progreso i { display: block; height: 100%; background: var(--verde); transform: scaleX(0); transform-origin: left; }
 
 /* ---------- Secciones ---------- */
 .sec { padding: clamp(96px, 11vw, 150px) 0 0; }
@@ -246,9 +249,6 @@ h1, h2, h3 { font-weight: 500; }
 .cierre .t-hero { max-width: 13em; margin: 0 auto; }
 .cierre .btn { margin-top: 30px; }
 .escena { position: relative; margin-top: 56px; height: clamp(420px, 46vw, 620px); background: var(--verde); overflow: hidden; clip-path: var(--escalones); }
-.escena .plato { position: absolute; width: clamp(200px, 26vw, 360px); }
-.escena .pi { left: -6%; top: 14%; }
-.escena .pd { right: -6%; top: 30%; }
 .escena .telefono { position: absolute; left: 50%; transform: translateX(-50%); top: 9%; width: clamp(240px, 24vw, 320px); background: var(--verde-noche); padding: 10px 10px 0; border-radius: 36px 36px 0 0; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
 .escena .telefono .pantalla { background: var(--blanco); border-radius: 27px 27px 0 0; height: 560px; display: flex; flex-direction: column; align-items: center; padding-top: 70px; text-align: center; }
 .escena .telefono .pantalla img { width: 78%; }
@@ -342,7 +342,6 @@ h1, h2, h3 { font-weight: 500; }
 .insignia { display: inline-block; line-height: 0; }
 .insignia img { height: 56px; width: auto; }
 .cierre .insignia { margin-top: 30px; }
-.platos img { mix-blend-mode: multiply; }  /* el fondo casi blanco de la foto se funde con la página */
 
 /* La flecha de Descargar baja, se esconde al pasar la raya de la bandeja y
    vuelve a entrar desde arriba. Una vez por cada vez que entras con el ratón. */

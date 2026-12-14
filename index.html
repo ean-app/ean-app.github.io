@@ -84,22 +84,20 @@
       </div>
     </div>
 
-    <div class="platos" aria-hidden="true">
-            <img class="p1" src="assets/img/plato-ensalada-caprese.webp" alt="" width="560" height="560">
-      <img class="p2" src="assets/img/plato-tortilla-de-patatas.webp" alt="" width="560" height="560">
-      <img class="p3" src="assets/img/plato-tostadas-aguacate-huevo.webp" alt="" width="560" height="560">
-    </div>
-
     <div class="wrap">
       <div class="demo">
-        <div class="demo-cabeza">
-          <img src="assets/img/ean_base_verde.svg" alt="Ean" width="49" height="18">
-          <button class="sonido" id="sonido" type="button" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="onda" d="M16 9l5 6M21 9l-5 6"/></svg>
-            <span>Con sonido</span>
-          </button>
+        <div class="video" id="reproductor">
+          <video id="video" src="assets/video/ean-capitulo-1.mp4" poster="assets/video/ean-capitulo-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: cómo funciona Ean, de la lista de la compra al escáner"></video>
+          <div class="controles">
+            <button class="ctl" id="play" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg></button>
+            <button class="ctl ctl-negro" id="sonido" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path id="onda" d="M16 9l5 6M21 9l-5 6"/></svg>
+              <span>Con sonido</span>
+            </button>
+            <button class="ctl" id="pantalla" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+          </div>
+          <div class="progreso" aria-hidden="true"><i id="avance"></i></div>
         </div>
-        <video id="video" src="assets/video/ean-capitulo-1.mp4" poster="assets/video/ean-capitulo-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: cómo funciona Ean, de la lista de la compra al escáner"></video>
       </div>
     </div>
   </section>
@@ -317,8 +315,6 @@
       <a class="insignia" href="https://play.google.com/store/apps/details?id=com.ean.app"><img src="assets/img/google-play-es.png" alt="Disponible en Google Play" width="184" height="55"></a>
     </div>
     <div class="escena" aria-hidden="true">
-      <img class="plato pi" src="assets/img/plato-macarrones-bolonesa.webp" alt="" loading="lazy">
-      <img class="plato pd" src="assets/img/plato-salmon-horno-patatas.webp" alt="" loading="lazy">
       <div class="telefono"><div class="pantalla"><img src="assets/img/barri_cocinando.webp" alt="" loading="lazy"><p>Cocinando<span id="puntos">...</span></p></div></div>
     </div>
   </section>
@@ -337,8 +333,12 @@
 </footer>
 
 <script>
-  // Sonido del vídeo
-  const video = document.getElementById('video'), sonido = document.getElementById('sonido');
+  // Vídeo: pausa, sonido, pantalla completa y la raya del tiempo
+  const video = document.getElementById('video'), sonido = document.getElementById('sonido'), play = document.getElementById('play');
+  const ICONO_PAUSA = play.innerHTML, ICONO_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>';
+  const pintarPlay = () => { play.innerHTML = video.paused ? ICONO_PLAY : ICONO_PAUSA; play.setAttribute('aria-label', video.paused ? 'Reproducir' : 'Pausar'); };
+  play.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
+  video.addEventListener('play', pintarPlay); video.addEventListener('pause', pintarPlay);
   sonido.addEventListener('click', () => {
     video.muted = !video.muted;
     if (!video.muted) { video.currentTime = 0; video.play(); }
@@ -346,6 +346,11 @@
     sonido.querySelector('span').textContent = video.muted ? 'Con sonido' : 'Sin sonido';
     document.getElementById('onda').setAttribute('d', video.muted ? 'M16 9l5 6M21 9l-5 6' : 'M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13');
   });
+  document.getElementById('pantalla').addEventListener('click', () => {
+    if (video.requestFullscreen) video.requestFullscreen(); else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  });
+  const avance = document.getElementById('avance');
+  (function raya() { if (video.duration) avance.style.transform = `scaleX(${video.currentTime / video.duration})`; requestAnimationFrame(raya); })();
   // La cinta se esconde al bajar
   const cinta = document.getElementById('cinta');
   addEventListener('scroll', () => cinta.classList.toggle('oculta', scrollY > 80), { passive: true });
