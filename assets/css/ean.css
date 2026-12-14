@@ -66,7 +66,20 @@ h1, h2, h3 { font-weight: 500; }
    dónde estás y cuánto queda, y eso tira de ti hacia abajo. */
 .cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; row-gap: 12px; pointer-events: none; }
 .barra { pointer-events: auto; display: flex; align-items: center; gap: 32px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 10px 10px 10px 20px; }
-.barra .logo img { height: 26px; width: 70.5px; }  /* caja fija: el logotipo animado ocupa exactamente lo mismo */
+.barra .logo { display: block; line-height: 0; clip-path: inset(-11px -8px -6px -8px); }  /* los palos entran por el borde de la barra, no por el aire */
+.logo-ean { display: block; height: 26px; width: auto; overflow: visible; fill: var(--tinta); }
+/* La entrada de la app, en vector: cae un palo por letra y al tocar suelo se
+   convierte en la letra (E, a, n). Mismo dibujo que el vídeo del autor, pero
+   nítido a cualquier tamaño. */
+.logo-ean .palo { opacity: 0; }
+.logo-ean .letra { transform-box: fill-box; transform-origin: 50% 100%; }
+.formando .palo { animation: palo-cae .42s cubic-bezier(.55, 0, 1, .45) both; }
+.formando .letra { animation: letra-entra .26s cubic-bezier(.2, .8, .3, 1.2) both; }
+.formando .palo-a { animation-delay: .17s; } .formando .letra-e { animation-delay: .32s; }
+.formando .palo-n { animation-delay: .34s; } .formando .letra-a { animation-delay: .49s; }
+.formando .letra-n { animation-delay: .66s; }
+@keyframes palo-cae { 0% { opacity: 1; transform: translateY(-80px); } 76% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes letra-entra { 0% { opacity: 0; transform: scaleY(.35); } 55% { opacity: 1; transform: scaleY(1.06); } 100% { opacity: 1; transform: scaleY(1); } }
 .barra nav { display: flex; gap: 34px; }
 .barra nav a, .barra .ayuda { position: relative; text-decoration: none; color: var(--tinta-2); font-size: 16px; padding: 6px 0; transition: color .2s; }
 .barra nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--verde); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
@@ -92,7 +105,7 @@ h1, h2, h3 { font-weight: 500; }
 @media (max-width: 700px) { .qr { display: none; } }
 
 
-.demo { position: relative; max-width: 980px; margin: 72px auto 0; padding: 8px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); }
+.demo { position: relative; max-width: 980px; margin: 72px auto 0; border: 1px solid var(--filete); box-shadow: var(--sombra); }
 .video { position: relative; overflow: hidden; background: var(--gris); }
 .video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 /* Controles como los de Tirus, pero rectos: salen al pasar por encima. Van a la
