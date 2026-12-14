@@ -54,12 +54,12 @@
     </a>
     <span class="idioma">ES</span>
   </div>
-  <div class="cinta" id="cinta" aria-hidden="true">
-    <div class="cinta-pista">
-      <span>PRONTO EN GOOGLE PLAY <img src="assets/img/isotipo_noche.svg" alt=""></span><span>GRATIS Y SIN ANUNCIOS <img src="assets/img/isotipo_noche.svg" alt=""></span><span>PRONTO EN GOOGLE PLAY <img src="assets/img/isotipo_noche.svg" alt=""></span><span>GRATIS Y SIN ANUNCIOS <img src="assets/img/isotipo_noche.svg" alt=""></span>
-      <span>PRONTO EN GOOGLE PLAY <img src="assets/img/isotipo_noche.svg" alt=""></span><span>GRATIS Y SIN ANUNCIOS <img src="assets/img/isotipo_noche.svg" alt=""></span><span>PRONTO EN GOOGLE PLAY <img src="assets/img/isotipo_noche.svg" alt=""></span><span>GRATIS Y SIN ANUNCIOS <img src="assets/img/isotipo_noche.svg" alt=""></span>
+  <a class="cinta" id="cinta" href="#descargar" aria-label="Pronto en Google Play. Gratis y sin anuncios. Ir a descargar">
+    <div class="cinta-pista" aria-hidden="true">
+      <span>PRONTO EN GOOGLE PLAY <img src="assets/img/isotipo_blanco.svg" alt=""></span><span>GRATIS Y SIN ANUNCIOS <img src="assets/img/isotipo_blanco.svg" alt=""></span><span>PRONTO EN GOOGLE PLAY <img src="assets/img/isotipo_blanco.svg" alt=""></span><span>GRATIS Y SIN ANUNCIOS <img src="assets/img/isotipo_blanco.svg" alt=""></span>
+      <span>PRONTO EN GOOGLE PLAY <img src="assets/img/isotipo_blanco.svg" alt=""></span><span>GRATIS Y SIN ANUNCIOS <img src="assets/img/isotipo_blanco.svg" alt=""></span><span>PRONTO EN GOOGLE PLAY <img src="assets/img/isotipo_blanco.svg" alt=""></span><span>GRATIS Y SIN ANUNCIOS <img src="assets/img/isotipo_blanco.svg" alt=""></span>
     </div>
-  </div>
+  </a>
 </header>
 
 <main>
@@ -340,6 +340,17 @@
   // La cinta se esconde al bajar
   const cinta = document.getElementById('cinta');
   addEventListener('scroll', () => cinta.classList.toggle('oculta', scrollY > 80), { passive: true });
+  // La sección en la que estás se marca en la barra
+  const enlaces = [...document.querySelectorAll('.barra nav a')];
+  const secciones = enlaces.map(a => document.querySelector(a.getAttribute('href')));
+  const marcar = () => {
+    const y = scrollY + innerHeight * 0.35;
+    let actual = -1;
+    secciones.forEach((sec, i) => { if (sec && sec.offsetTop <= y) actual = i; });
+    if (actual >= 0 && secciones[actual].offsetTop + secciones[actual].offsetHeight < y) actual = -1;
+    enlaces.forEach((a, i) => { if (i === actual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', marcar, { passive: true }); marcar();
   // Carrusel
   const carrusel = document.getElementById('carrusel');
   document.querySelectorAll('.flechas button').forEach(b => b.addEventListener('click', () => {

@@ -59,22 +59,31 @@ h1, h2, h3 { font-weight: 500; }
 .btn-borde:hover, .btn-borde:active { background: var(--gris); }
 .btn-chico { min-height: 40px; padding: 10px 16px; font-size: 15px; }
 
-/* ---------- Cabecera flotante + cinta ---------- */
+/* ---------- Cabecera flotante + cinta ----------
+   Un poco más grande que la de Tirus y con UNA salida clara: todo lo que se
+   toca en la cabecera acaba llevando a Descargar (la cinta también). El
+   enlace de la sección en la que estás se marca con la raya verde: sabes
+   dónde estás y cuánto queda, y eso tira de ti hacia abajo. */
 .cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; row-gap: 12px; pointer-events: none; }
-.barra { pointer-events: auto; display: flex; align-items: center; gap: 28px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 8px 8px 8px 16px; }
-.barra .logo img { height: 22px; width: auto; }
-.barra nav { display: flex; gap: 32px; font-size: 15px; }
-.barra nav a, .barra .ayuda { text-decoration: none; color: var(--tinta-2); font-size: 15px; }
-.barra nav a:hover, .barra .ayuda:hover { color: var(--tinta); }
-.barra .sep { width: 1px; height: 20px; background: var(--filete); }
-.barra .idioma { font-size: 14px; color: var(--tinta-3); padding-right: 8px; }
-.cinta { pointer-events: auto; overflow: hidden; width: 0; min-width: 100%; background: var(--verde); color: var(--verde-noche); font-size: 12px; font-weight: 600; letter-spacing: .1em; white-space: nowrap; transition: opacity .3s, transform .3s; }
+.barra { pointer-events: auto; display: flex; align-items: center; gap: 32px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 10px 10px 10px 20px; }
+.barra .logo img { height: 26px; width: auto; }
+.barra nav { display: flex; gap: 34px; }
+.barra nav a, .barra .ayuda { position: relative; text-decoration: none; color: var(--tinta-2); font-size: 16px; padding: 6px 0; transition: color .2s; }
+.barra nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--verde); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.barra nav a:hover, .barra .ayuda:hover, .barra nav a[aria-current="true"] { color: var(--tinta); }
+.barra nav a:hover::after, .barra nav a[aria-current="true"]::after { transform: scaleX(1); }
+.barra .btn-chico { min-height: 46px; padding: 12px 20px; font-size: 16px; }
+.barra .sep { width: 1px; height: 22px; background: var(--filete); }
+.barra .idioma { font-size: 15px; color: var(--tinta-3); padding-right: 10px; }
+.cinta { display: block; text-decoration: none; pointer-events: auto; overflow: hidden; width: 0; min-width: 100%; background: var(--verde); color: var(--blanco); font-size: 13px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; transition: opacity .3s, transform .3s, background-color .2s; }
+.cinta:hover { background: var(--verde-hover); }
+.cinta:hover .cinta-pista { animation-play-state: paused; }
 .cinta.oculta { opacity: 0; transform: translateY(-8px); pointer-events: none; }
 .cinta-pista { display: inline-flex; animation: cinta 26s linear infinite; }
-.cinta-pista span { display: inline-flex; align-items: center; gap: 28px; padding: 6px 28px 6px 0; }
-.cinta-pista img { width: 12px; height: 10px; }
+.cinta-pista span { display: inline-flex; align-items: center; gap: 30px; padding: 8px 30px 8px 0; }
+.cinta-pista img { width: 13px; height: 11px; }
 @keyframes cinta { to { transform: translateX(-50%); } }
-@media (max-width: 860px) { .barra nav, .barra .sep, .barra .ayuda, .barra .idioma { display: none; } .barra { gap: 12px; } }
+@media (max-width: 960px) { .barra nav, .barra .sep, .barra .ayuda, .barra .idioma { display: none; } .barra { gap: 16px; } }
 
 /* ---------- Portada ---------- */
 .hero { padding-top: 170px; text-align: center; position: relative; }
