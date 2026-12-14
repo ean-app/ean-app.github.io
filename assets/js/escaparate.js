@@ -36,6 +36,7 @@
     vd.addEventListener('timeupdate', () => { if (vd.currentTime >= FIN[j] && !vd.paused) arranca(j); });
     vd.addEventListener('loadedmetadata', () => { if (vd.paused && vd.currentTime < INICIO[j]) vd.currentTime = INICIO[j]; });
   });
+  const capaNombres = $('.esc-nombres');
   const portada = $('.esc-portada'), pies = $$('.esc-pie'), piesCaja = $('.esc-pies');
   const botones = [$('.esc-salta'), $('.esc-descarga')], barra = $('.esc-barra'), barraI = barra.firstElementChild;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -276,8 +277,14 @@
     const rotY = -11 * g + rx * 5, rotX = 3.5 * g - ry * 3, rotZ = 1.2 * g;
     pon(giro, 'transform', `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`);
     const lleg = suave(clamp(u / 0.5));
-    pon(movil, 'transform', llegada.dy || llegada.s !== 1
-      ? `translate3d(0, ${(llegada.dy * lleg).toFixed(1)}px, 0) scale(${lerp(1, llegada.s, lleg).toFixed(4)})` : 'none');
+    // ---- la salida: después del último capítulo el móvil se va hacia arriba y los textos se apagan antes,
+    // así no se quedan colgados mientras la página sigue (el fondo del último capítulo ya es el blanco de abajo)
+    const salida = suave(clamp((x - (O + N * D) + 0.02) / 0.6)), quedan = 1 - clamp(salida * 2.5);
+    const subeY = llegada.dy * lleg - salida * alto * 1.1;
+    pon(movil, 'transform', subeY || llegada.s !== 1
+      ? `translate3d(0, ${subeY.toFixed(1)}px, 0) scale(${lerp(1, llegada.s, lleg).toFixed(4)})` : 'none');
+    pon(capaNombres, 'opacity', quedan.toFixed(3));
+    pon(piesCaja, 'opacity', quedan.toFixed(3));
     // la franja de luz cruza la pantalla SOLO mientras el móvil pasa de girado a de frente, y discreta
     const barrido = clamp(u / 0.8), fuerza = Math.sin(Math.PI * barrido) * 0.7;
     pon(brillo, '--bx', `${(150 - 260 * barrido + rx * 12).toFixed(1)}%`);
@@ -311,14 +318,14 @@
     pon(piesCaja, 'color', TINTAS[Math.max(0, cap)]);
     // "Ver el proyecto" mientras hay capítulos; en el último, después de ver los cuatro pasos, "Descargar gratis"
     const alFinal = clamp((x - (O + (N - 1) * D) + 0.05) / 0.2);
-    [conPie * (1 - alFinal), conPie * alFinal].forEach((o, j) => {
+    [conPie * (1 - alFinal) * quedan, conPie * alFinal * quedan].forEach((o, j) => {
       const b = botones[j];
       pon(b, '--fondo', FONDOS[Math.max(0, cap)]);
       pon(b, 'opacity', o.toFixed(3));
       b.classList.toggle('activo', o > 0.5);
       b.tabIndex = o > 0.5 ? 0 : -1;
     });
-    pon(barra, 'opacity', conPie.toFixed(3));
+    pon(barra, 'opacity', (conPie * quedan).toFixed(3));
     pon(barraI, 'transform', `scaleX(${clamp((x - O) / (N * D)).toFixed(4)})`);
 
     // ---- solo se reproduce el vídeo que se ve

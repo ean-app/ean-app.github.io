@@ -214,3 +214,67 @@ document.querySelectorAll('details.idioma').forEach(menu => {
   });
   addEventListener('online', () => { if (aviso) aviso.classList.remove('ve'); });
 })();
+
+// ===== Secciones nuevas (14/12)
+(() => {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EN = document.documentElement.lang === 'en';
+
+  // Los móviles de verdad: el canto se hace con capas finas apiladas hacia atrás, como el del escaparate
+  document.querySelectorAll('[data-movil] .movil-canto').forEach(canto => {
+    const CAPAS = 14;
+    for (let i = 0; i < CAPAS; i++) {
+      const c = document.createElement('i'), f = i / (CAPAS - 1), luz = Math.sin(f * Math.PI);
+      const g = Math.round(52 + 72 * Math.pow(luz, 1.4));
+      c.style.setProperty('--c', `rgb(${g},${g},${g + 3})`);
+      c.style.setProperty('--z', `calc(var(--mh) * ${(-0.04 * f).toFixed(4)})`);
+      if (i > 2 && i < CAPAS - 3) c.className = 'boton';
+      canto.appendChild(c);
+    }
+  });
+
+  // El imán de calendario dice la fecha de HOY, como el de la app
+  const hoy = new Date();
+  const MESES = EN ? ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'] : ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  const DIAS = EN ? ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'] : ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  document.querySelectorAll('.cal-hoja').forEach(h => {
+    h.querySelector('.cal-mes').textContent = MESES[hoy.getMonth()];
+    h.querySelector('.cal-dia').textContent = hoy.getDate();
+    h.querySelector('.cal-sem').textContent = DIAS[hoy.getDay()];
+  });
+
+  // Los imanes se cogen y se mueven por la nevera (como en el editor de imanes de la app). No salen de la puerta.
+  document.querySelectorAll('.nevera').forEach(nevera => {
+    nevera.querySelectorAll('[data-iman]').forEach(iman => {
+      let ini = null;
+      iman.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        const r = nevera.getBoundingClientRect();
+        ini = { px: e.clientX, py: e.clientY, x: parseFloat(iman.style.getPropertyValue('--x')), y: parseFloat(iman.style.getPropertyValue('--y')), w: r.width, h: r.height };
+        iman.setPointerCapture(e.pointerId); iman.classList.add('cogido'); e.preventDefault();
+        nevera.appendChild(iman);                                   // lo cogido va encima de lo demás
+      });
+      iman.addEventListener('pointermove', e => {
+        if (!ini) return;
+        const x = Math.min(94, Math.max(6, ini.x + (e.clientX - ini.px) / ini.w * 100));
+        const y = Math.min(95, Math.max(3, ini.y + (e.clientY - ini.py) / ini.h * 100));
+        iman.style.setProperty('--x', x.toFixed(2) + '%'); iman.style.setProperty('--y', y.toFixed(2) + '%');
+      });
+      const suelta = () => { ini = null; iman.classList.remove('cogido'); };
+      iman.addEventListener('pointerup', suelta); iman.addEventListener('pointercancel', suelta);
+    });
+  });
+
+  // La demo del escáner: código, fecha y la tarjeta del producto, en bucle; los pasos de al lado se encienden a la vez
+  const demo = document.querySelector('.escaner-demo');
+  if (demo) {
+    const pasos = [...document.querySelectorAll('.pasos-linea li')];
+    const DURA = [2400, 2400, 3600];
+    let paso = 0, t = 0, visible = false;
+    const pon = n => { demo.dataset.paso = n; pasos.forEach(li => li.classList.toggle('activo', Number(li.dataset.paso) === n)); };
+    const sigue = () => { clearTimeout(t); if (!visible || quieto) return; t = setTimeout(() => { paso = (paso + 1) % 3; pon(paso); sigue(); }, DURA[paso]); };
+    pon(quieto ? 2 : 0);
+    if (quieto) pasos.forEach(li => li.classList.add('activo'));
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { paso = 0; pon(0); } sigue(); }, { threshold: .35 }).observe(demo);
+  }
+})();
