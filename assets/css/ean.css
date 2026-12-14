@@ -107,7 +107,7 @@ h1, h2, h3 { font-weight: 500; }
    y el nombre gigante, en Murs Gothic, cruza por detrás. Solo transform, opacity y el viewBox (escaparate.js). */
 .escaparate { position: relative; height: calc(100svh + 520svh); }
 .esc-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--blanco);
-  --mh: min(calc(100svh - 170px), 720px); --mw: calc(var(--mh) * .5); --my: calc(50svh + 30px); --lado: clamp(24px, 4.5vw, 80px); }
+  --mh: min(calc(100svh - 130px), 790px); --mw: calc(var(--mh) * .5); --my: calc(50svh + 30px); --lado: clamp(24px, 4.5vw, 80px); }
 .esc-fondos i { position: absolute; inset: 0; opacity: 0; }
 .f-verde { background: var(--verde); } .f-noche { background: var(--verde-noche); } .f-gris { background: var(--gris); } .f-blanco { background: var(--blanco); }
 .esc-patron { position: absolute; inset: 0; width: 100%; height: 100%; fill: #EFEFF0; shape-rendering: crispEdges; }
@@ -129,20 +129,65 @@ h1, h2, h3 { font-weight: 500; }
 .esc-canto i.boton::before, .esc-canto i.boton::after { content: ""; position: absolute; right: -2px; width: 4px; border-radius: 2px; background: inherit; }
 .esc-canto i.boton::before { top: 19%; height: 6%; }
 .esc-canto i.boton::after { top: 29%; height: 12%; }
-.esc-frente { position: absolute; inset: 0; border-radius: var(--r); background: #0b0b0c; transform: translateZ(1px); padding: calc(var(--mh) * .0227);
+.esc-frente { position: absolute; inset: 0; border-radius: var(--r); background: #0b0b0c; transform: translateZ(1px); padding: calc(var(--mh) * .012);
   box-shadow: inset 0 0 0 1.5px #3b3b3e, inset 0 0 0 3px #111113; }
-.esc-pantalla { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--r) - var(--mh) * .0227); background: var(--blanco); }
-.esc-camara { position: absolute; left: 50%; top: calc(var(--mh) * .036); width: calc(var(--mh) * .016); height: calc(var(--mh) * .016); margin-left: calc(var(--mh) * -.008); border-radius: 50%; background: #050506; box-shadow: 0 0 0 2px #1a1a1c; }
+.esc-pantalla { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--r) - var(--mh) * .012); background: var(--blanco); }
+.esc-camara { position: absolute; left: 50%; top: calc(var(--mh) * .024); z-index: 4; width: calc(var(--mh) * .016); height: calc(var(--mh) * .016); margin-left: calc(var(--mh) * -.008); border-radius: 50%; background: #050506; box-shadow: 0 0 0 2px #1a1a1c; }
 /* El brillo del cristal: un reflejo fijo arriba a la izquierda y una franja de luz que cruza la pantalla cuando
    el móvil gira con el scroll (y al cambiar de capítulo). Sobre el blanco de la app se lee por su filo gris. */
 .esc-brillo { position: absolute; inset: 0; border-radius: var(--r); pointer-events: none; overflow: hidden;
   background: linear-gradient(118deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 24%, rgba(255,255,255,0) 40%); }
-.esc-brillo::after { content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 70%; transform: translate3d(var(--bx, 160%), 0, 0) skewX(-18deg); opacity: var(--bo, 0);
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(23,23,24,.035) 30%, rgba(255,255,255,.55) 46%, rgba(255,255,255,.75) 50%, rgba(255,255,255,.55) 54%, rgba(23,23,24,.03) 70%, rgba(255,255,255,0) 100%); will-change: transform; }
+.esc-brillo::after { content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 70%; transform: translate3d(var(--bx, 160%), 0, 0) skewX(-9deg); opacity: var(--bo, 0);
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(23,23,24,.018) 32%, rgba(255,255,255,.26) 47%, rgba(255,255,255,.34) 50%, rgba(255,255,255,.26) 53%, rgba(23,23,24,.015) 68%, rgba(255,255,255,0) 100%); will-change: transform; }
 .esc-sombra { position: absolute; left: 6%; right: 6%; bottom: -5%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(12,45,39,.30), rgba(12,45,39,0)); transform: translate3d(var(--sx, 0), 0, 0) scaleX(var(--ss, 1)); will-change: transform; }
 .esc-p { position: absolute; inset: 0; transform: translate3d(0, 102%, 0); will-change: transform; }
 .esc-p:first-child { transform: none; }
 .esc-p video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* La barra de estado es UNA y no se mueve, como en un móvil de verdad: la de cada vídeo queda tapada por una
+   franja del color de su pantalla, y encima va la hora, la cobertura y la batería, fijas. */
+.esc-p::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4.6%; background: var(--blanco); z-index: 2; }
+.esc-escaner::before { background: #000; }
+.esc-estado { position: absolute; left: 0; right: 0; top: 0; height: 4.6%; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 9% 0 10%; font-size: calc(var(--mh) * .0148); font-weight: 600; color: var(--tinta); transition: color .2s; pointer-events: none; }
+.esc-estado.oscura { color: #fff; }
+.esc-estado-ic { display: inline-flex; align-items: center; gap: .45em; }
+.esc-estado-ic b { font-weight: 600; font-size: .9em; }
+.esc-estado-ic svg { height: .85em; width: auto; fill: currentColor; }
+/* El escáner de la app sobre un vídeo real (07_video, escaneo_a): el scroll avanza el vídeo y, en el fotograma
+   en que la app leería el código, un recuadro verde lo atrapa con un golpe ("clic"); luego, lo mismo con la fecha. */
+.esc-escaner { background: #000; }
+.esc-raspa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.esc-esc { position: absolute; inset: 0; font-size: calc(var(--mh) * .0145); color: #fff; line-height: 1.2; }
+.esc-esc svg { width: 1.25em; height: 1.25em; flex: none; }
+.esc-esc-arriba { position: absolute; left: 5%; right: 5%; top: 6.6%; display: flex; justify-content: space-between; z-index: 2; }
+.esc-circ { position: relative; width: 2.7em; height: 2.7em; border-radius: 50%; background: rgba(0, 0, 0, .55); display: grid; place-items: center; }
+.esc-pasos { position: absolute; left: 5%; right: 5%; top: 13.8%; display: flex; align-items: center; gap: .5em; z-index: 2; }
+.esc-pasos b { flex: 1; height: 1px; background: rgba(255, 255, 255, .6); }
+.paso { display: inline-flex; align-items: center; gap: .4em; padding: .5em .75em; background: #fff; color: var(--tinta); font-size: .82em; font-weight: 500; white-space: nowrap; transition: background-color .2s, color .2s; }
+.paso svg + svg { display: none; color: var(--verde); }
+.paso.activo { background: var(--verde); color: #fff; }
+.paso.hecho svg { display: none; } .paso.hecho svg + svg { display: block; }
+.esc-guia { position: absolute; left: 9%; right: 9%; top: 41%; height: 30%; border: 1.5px solid rgba(255, 255, 255, .9); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .28); transition: top .45s cubic-bezier(.2, .7, .2, 1), height .45s cubic-bezier(.2, .7, .2, 1); }
+.esc-esc.fase2 .esc-guia { top: 37%; height: 16%; }
+.esc-caza { position: absolute; border: 2px solid var(--verde); background: rgba(0, 181, 107, .16); opacity: 0; transform: translate(-50%, -50%); transition: opacity .15s; }
+.esc-caza.ve { opacity: 1; }
+.esc-caza.clic { animation: clic .45s cubic-bezier(.2, .7, .2, 1); }
+@keyframes clic { 0% { transform: translate(-50%, -50%) scale(1.18); box-shadow: 0 0 0 0 rgba(0, 181, 107, .55); } 60% { box-shadow: 0 0 0 .7em rgba(0, 181, 107, 0); } 100% { transform: translate(-50%, -50%) scale(1); } }
+.esc-esc::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.esc-esc.flash::after { animation: flash .28s ease-out; }
+@keyframes flash { 0% { opacity: .22; } 100% { opacity: 0; } }
+.esc-tarjeta { position: absolute; left: 5%; right: 5%; bottom: 18%; display: flex; align-items: center; gap: .8em; padding: .7em; background: #fff; color: var(--tinta); opacity: 0; transform: translateY(1.2em); transition: opacity .3s, transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 2; }
+.esc-tarjeta.ve { opacity: 1; transform: none; }
+.esc-tarjeta img { width: 3.2em; height: 3.2em; object-fit: cover; border: 1px solid var(--filete); }
+.esc-tarjeta div { flex: 1; display: grid; gap: .15em; }
+.esc-tarjeta b { font-size: 1em; font-weight: 600; }
+.esc-tarjeta span { font-size: .8em; color: var(--tinta-3); }
+.esc-tarjeta .t2 { color: var(--verde-oscuro); font-weight: 600; max-height: 0; opacity: 0; transition: max-height .3s, opacity .3s; }
+.esc-tarjeta.fecha .t2 { max-height: 1.4em; opacity: 1; }
+.esc-tarjeta > svg { color: var(--verde); width: 1.5em; height: 1.5em; }
+.esc-esc-abajo { position: absolute; left: 5%; right: 5%; bottom: 4.5%; display: flex; align-items: center; justify-content: space-between; z-index: 2; }
+.esc-pill { position: absolute; left: 50%; bottom: 4em; transform: translateX(-50%); padding: .6em 1em; background: #fff; color: var(--tinta); font-size: .8em; white-space: nowrap; }
+.esc-carro i { position: absolute; top: -.25em; right: -.25em; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--verde); color: #fff; font-size: .75em; font-style: normal; font-weight: 700; display: grid; place-items: center; transform: scale(0); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.esc-carro.ve i { transform: scale(1); }
 /* Portada: titular abajo a la izquierda, insignia y QR abajo a la derecha (como arcord) */
 .esc-portada { position: absolute; left: var(--lado); right: var(--lado); bottom: clamp(28px, 5svh, 56px); display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; will-change: transform, opacity; }
 .esc-texto { max-width: 30em; }

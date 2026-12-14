@@ -27,6 +27,40 @@
   const TINTAS = ['#0C2D27', '#FFFFFF', '#171718', '#171718'];   // color del pie y la barra en cada capítulo
   const FONDOS = ['#00B56B', '#0C2D27', '#F1F1F2', '#FFFFFF'];   // el fondo de cada capítulo (el botón lo toma al pasar)
   const cabecera = document.querySelector('.cabecera');
+  const estado = $('.esc-estado');
+
+  // ---- el escáner: el vídeo avanza con el scroll y la app "lee" en los fotogramas medidos (tracking.json del
+  // capítulo 1 del vídeo): el código a los 5,67 s y la fecha a los 9,88 s. El recuadro verde sigue el movimiento.
+  const ESCANER = 2, T0V = 3.6, TV = 8;                // la pantalla, y el trozo del vídeo original que lleva
+  const LEE = { codigo: 5.67, fecha: 9.88 };
+  const PISTA = {
+    codigo: { w: .89, h: .39, p: [[5.5,.551,.615],[5.67,.546,.627],[5.83,.538,.635],[6,.519,.636],[6.17,.506,.636],[6.33,.506,.633],[6.5,.502,.639],[6.67,.496,.628],[6.83,.492,.626],[7,.487,.632],[7.17,.475,.634]] },
+    fecha: { w: .57, h: .075, p: [[9.71,.439,0.371],[9.88,.416,0.400],[10.04,.399,0.422],[10.21,.386,0.420],[10.38,.363,0.424],[10.54,.371,0.424],[10.71,.375,0.428],[10.88,.356,0.424],[11.04,.354,0.423],[11.12,.348,0.429]] },
+  };
+  const esc = $('.esc-esc'), raspa = $('.esc-raspa'), caza = $('.esc-caza'), tarjeta = $('.esc-tarjeta');
+  const p1 = $('.paso.p1'), p2 = $('.paso.p2'), carro = $('.esc-carro');
+  let tPrevio = 0;
+  const enPista = (pista, t) => { const p = pista.p; let i = 0; while (i < p.length - 2 && p[i + 1][0] < t) i++; const a = p[i], b = p[i + 1], f = clamp((t - a[0]) / (b[0] - a[0])); return [lerp(a[1], b[1], f), lerp(a[2], b[2], f)]; };
+  const golpe = () => { caza.classList.remove('clic'); esc.classList.remove('flash'); void caza.offsetWidth; caza.classList.add('clic'); esc.classList.add('flash'); };
+  function escaner(v, seVe) {
+    const t = T0V + clamp((v + 0.08) / 0.85) * TV;      // segundo del vídeo original
+    if (seVe && raspa.readyState >= 1 && Math.abs(raspa.currentTime - (t - T0V)) > 1 / 40) raspa.currentTime = t - T0V;
+    const codigo = t >= LEE.codigo, fecha = t >= LEE.fecha;
+    if (seVe && ((codigo && tPrevio < LEE.codigo) || (fecha && tPrevio < LEE.fecha))) golpe();
+    tPrevio = t;
+    p1.classList.toggle('activo', !codigo); p1.classList.toggle('hecho', codigo);
+    p2.classList.toggle('activo', codigo && !fecha); p2.classList.toggle('hecho', fecha);
+    esc.classList.toggle('fase2', codigo);
+    tarjeta.classList.toggle('ve', codigo); tarjeta.classList.toggle('fecha', fecha);
+    carro.classList.toggle('ve', codigo);
+    const pista = fecha && t < 11.12 ? PISTA.fecha : codigo && t < 7.17 ? PISTA.codigo : null;
+    caza.classList.toggle('ve', !!pista);
+    if (pista) {
+      const [cx, cy] = enPista(pista, t);
+      pon(caza, 'left', (cx * 100).toFixed(2) + '%'); pon(caza, 'top', (cy * 100).toFixed(2) + '%');
+      pon(caza, 'width', (pista.w * 100) + '%'); pon(caza, 'height', (pista.h * 100) + '%');
+    }
+  }
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const suave = t => t * t * (3 - 2 * t);
@@ -37,7 +71,7 @@
   for (let i = 0; i < CAPAS; i++) {
     const c = document.createElement('i'), f = i / (CAPAS - 1);
     const luz = Math.sin(f * Math.PI);
-    const g = Math.round(22 + 46 * Math.pow(luz, 1.6));
+    const g = Math.round(52 + 72 * Math.pow(luz, 1.4));   // grafito claro: se lee el volumen
     c.style.setProperty('--c', `rgb(${g},${g},${g + 3})`);
     c.style.setProperty('--z', `calc(var(--mh) * ${(-0.04 * f).toFixed(4)})`);
     if (i > 2 && i < CAPAS - 3) c.className = 'boton';
@@ -80,19 +114,20 @@
     encajar();
     const r0 = escena.getBoundingClientRect();
     W = r0.width; H = r0.height;
-    M = Math.round(clamp(Math.min(W, H) / 18, 30, 56));   // módulo grande: el patrón acompaña, no compite
+    M = Math.round(clamp(Math.min(W, H) / 6.5, 80, 160));   // módulo grande (≈ ×4): el patrón acompaña, no compite   // módulo grande: el patrón acompaña, no compite
     const cols = Math.ceil(W / M) + 1, filas = Math.ceil(H / M) + 1;
     // lo que hay que leer y pulsar queda libre, con un módulo de margen
     const prev = portada.style.transform; portada.style.transform = 'none';
     const libres = [...portada.querySelectorAll('.esc-texto, .insignia, .qr')].map(e => e.getBoundingClientRect())
-      .filter(b => b.width).map(b => [Math.floor((b.left - r0.left) / M) - 1, Math.floor((b.top - r0.top) / M) - 1, Math.ceil((b.right - r0.left) / M), Math.ceil((b.bottom - r0.top) / M)]);
+      .filter(b => b.width).map(b => [Math.floor((b.left - r0.left - 16) / M), Math.floor((b.top - r0.top - 16) / M), Math.floor((b.right - r0.left + 16) / M), Math.floor((b.bottom - r0.top + 16) / M)]);
     portada.style.transform = prev;
     const cabecera = Math.ceil(96 / M);
     const prohibido = (x, y) => y < cabecera || libres.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
     // la pieza de detrás del móvil: un trazo horizontal. Es la que la cámara agranda hasta llenar la pantalla.
     const mr = movil.getBoundingClientRect();
-    const cx = Math.floor((mr.left + mr.width / 2 - r0.left) / M), cy = Math.floor((mr.top + mr.height * 0.42 - r0.top) / M);
-    origen = [(cx + 0.5) * M, (cy + 0.5) * M];
+    // dos módulos centrados en el móvil: queda escondida detrás hasta que la cámara se acerca
+    const cx = Math.round((mr.left + mr.width / 2 - r0.left) / M), cy = Math.floor((mr.top + mr.height * 0.42 - r0.top) / M);
+    origen = [cx * M, (cy + 0.5) * M];
     zMax = 1.5 * Math.hypot(W, H) / M;
     const r = semilla(7), ent = (a, b) => a + Math.floor(r() * (b - a + 1));
     const ocupado = new Set(), reservado = new Set(), piezas = [];
@@ -100,7 +135,7 @@
     let dentro = 0, libresN = 0;
     for (let x = 0; x < cols; x++) for (let y = 0; y < filas; y++) if (!prohibido(x, y)) libresN++;
     const poner = cs => { piezas.push(cs); cs.forEach(([x, y]) => { ocupado.add(x + ',' + y); if (x >= 0 && x < cols && y >= 0 && y < filas) dentro++; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) reservado.add((x + dx) + ',' + (y + dy)); }); };
-    poner(trazo(5, false).map(([x, y]) => [cx - 2 + x, cy + y]));
+    poner(trazo(2, false).map(([x, y]) => [cx - 1 + x, cy + y]));
     const meta = 0.42 * libresN;
     for (let k = 0; k < 60000 && dentro < meta; k++) {
       const p = pieza(r, ent), ox = ent(-4, cols), oy = ent(-4, filas);
@@ -132,6 +167,7 @@
     let c = cache.get(el); if (!c) cache.set(el, c = {});
     if (c[prop] === val) return; c[prop] = val;
     if (prop === 'vb') el.setAttribute('viewBox', val);
+    else if (prop === 'className') el.className = val;
     else if (prop.startsWith('--')) el.style.setProperty(prop, val);
     else el.style[prop] = val;
   };
@@ -159,14 +195,10 @@
 
     // ---- el móvil: girado lo justo para que se vea el canto, y de frente al bajar. El ratón lo mueve un poco.
     const g = 1 - suave(clamp(u / 0.8));                 // 1 = portada, 0 = de frente
-    const rotY = -17 * g + rx * 7, rotX = 5 * g - ry * 4, rotZ = 2.2 * g;
+    const rotY = -11 * g + rx * 5, rotX = 3.5 * g - ry * 3, rotZ = 1.2 * g;
     pon(giro, 'transform', `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`);
-    // la franja de luz cruza la pantalla mientras el móvil gira y otra vez en cada cambio de capítulo
-    let barrido = clamp(u / 0.85), fuerza = Math.sin(Math.PI * barrido) * 0.95;
-    for (let j = 1; j < pantallas.length; j++) {
-      const sc = clamp((x - (O + (j - 1) * D) + 0.32) / 0.45);
-      if (sc > 0 && sc < 1) { barrido = sc; fuerza = Math.sin(Math.PI * sc) * 0.6; }
-    }
+    // la franja de luz cruza la pantalla SOLO mientras el móvil pasa de girado a de frente, y discreta
+    const barrido = clamp(u / 0.8), fuerza = Math.sin(Math.PI * barrido) * 0.7;
     pon(brillo, '--bx', `${(150 - 260 * barrido + rx * 12).toFixed(1)}%`);
     pon(brillo, '--bo', fuerza.toFixed(3));
     pon(sombra, '--sx', `${(-rotY * 1.6).toFixed(1)}px`);
@@ -186,11 +218,15 @@
       pon(pies[k], 'transform', `translate3d(0, ${((1 - pe) * 14).toFixed(1)}px, 0)`);
       if (v >= -0.1) cap = k;
     }
+    let arriba = 0;                                      // la pantalla que ocupa la barra de estado
     for (let j = 1; j < pantallas.length; j++) {
       const b = O + (j - 1) * D;
       const y = 102 * (1 - suave(clamp((x - b + 0.32) / 0.45)));
       pon(pantallas[j], 'transform', `translate3d(0, ${y.toFixed(2)}%, 0)`);
+      if (y < 3) arriba = j;
     }
+    pon(estado, 'className', arriba === ESCANER ? 'esc-estado oscura' : 'esc-estado');
+    escaner(x - (O + (ESCANER - 1) * D), arriba >= ESCANER - 1 && arriba <= ESCANER);
     const conPie = clamp((x - O + 0.1) / 0.2);
     pon(piesCaja, 'color', TINTAS[Math.max(0, cap)]);
     pon(boton, '--fondo', FONDOS[Math.max(0, cap)]);
@@ -205,7 +241,7 @@
     for (let j = 1; j < pantallas.length; j++) if (x - (O + (j - 1) * D) + 0.32 > 0.25) ve = j;
     if (ve !== activo) {
       activo = ve;
-      videos.forEach((vd, j) => { if (j === ve && visible) vd.play().catch(() => {}); else vd.pause(); });
+      videos.forEach((vd, j) => { if (j === ESCANER) return; if (j === ve && visible) vd.play().catch(() => {}); else vd.pause(); });
     }
   }
 
