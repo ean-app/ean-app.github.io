@@ -282,10 +282,10 @@ h1, h2, h3 { font-weight: 500; }
 
 
 /* ---------- Páginas de texto (privacidad, cuenta) ---------- */
-.pagina { padding: clamp(48px, 7vw, 96px) 0 clamp(80px, 9vw, 128px); }
+.pagina { padding: 140px 0 clamp(80px, 9vw, 128px); }
 .pagina .contenedor { display: grid; grid-template-columns: 240px minmax(0, 720px); gap: 64px; }
 .pagina h1 { font-size: clamp(40px, 5vw, 64px); margin-bottom: 20px; }
-.pagina .indice { position: sticky; top: calc(var(--cabecera) + 32px); align-self: start; font-size: 14px; }
+.pagina .indice { position: sticky; top: 110px; align-self: start; font-size: 14px; }
 .pagina .indice ol { list-style: none; display: grid; gap: 8px; margin-top: 16px; border-left: 1px solid var(--filete); }
 .pagina .indice a { display: block; padding-left: 16px; margin-left: -1px; border-left: 1px solid transparent; text-decoration: none; color: var(--tinta-2); }
 .pagina .indice a:hover { color: var(--tinta); border-left-color: var(--verde); }
@@ -324,3 +324,12 @@ h1, h2, h3 { font-weight: 500; }
 .aviso-ok { background: #DEFFF1; border-color: var(--verde); color: var(--verde-noche); }
 .aviso-error { background: #FCE9E9; border-color: var(--rojo); color: #841717; }
 .paso-ficha[hidden] { display: none; }
+
+/* Páginas de texto con la cabecera flotante de la portada */
+.contenedor { width: 100%; max-width: calc(var(--ancho) + 2 * var(--margen)); margin: 0 auto; padding: 0 var(--margen); }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 14px 22px; font-weight: 500; font-size: 17px; line-height: 1; text-decoration: none; border: 1px solid transparent; transition: background-color .2s; cursor: pointer; }
+.boton-primario { background: var(--verde); color: var(--blanco); }
+.boton-primario:hover { background: var(--verde-hover); }
+.boton-secundario { background: var(--blanco); color: var(--tinta); border-color: var(--filete-2); }
+.boton-secundario:hover { background: var(--gris); }
+.boton[disabled] { opacity: .45; cursor: not-allowed; }

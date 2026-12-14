@@ -13,15 +13,20 @@
 <body>
 
 <header class="cabecera">
-  <div class="contenedor">
-    <a class="logo" href="../" aria-label="Ean, inicio"><img src="../assets/img/ean_base_verde.svg" alt="Ean" width="71" height="26"></a>
+  <div class="barra">
+    <a class="logo" href="../" aria-label="Ean, inicio"><img src="../assets/img/ean_base_verde.svg" alt="Ean" width="60" height="22"></a>
     <nav aria-label="Principal">
       <a href="../#como-funciona">Cómo funciona</a>
-      <a href="../#casa">Casa compartida</a>
-      <a href="../#barri">Barri</a>
-      <a href="../privacidad/">Privacidad</a>
-      <a class="boton boton-primario" href="../#descargar">Descargar</a>
+      <a href="../#tus-datos">Tus datos</a>
+      <a href="../#gratis">Gratis</a>
+      <a href="../#preguntas">Preguntas</a>
     </nav>
+    <span class="sep" aria-hidden="true"></span>
+    <a class="ayuda" href="mailto:eanapp.hola@gmail.com">Ayuda</a>
+    <a class="btn btn-verde btn-chico" href="../#descargar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar
+    </a>
+    <span class="idioma">ES</span>
   </div>
 </header>
 
@@ -58,32 +63,14 @@
 </main>
 
 <footer class="pie">
-  <div class="contenedor">
-    <div>
-      <img class="logo-pie" src="../assets/img/ean_base_blanco.svg" alt="Ean" width="76" height="28">
-      <p>Trabajo de Fin de Estudios de Lander Martínez Sanz. Grado en Diseño Gráfico, IDArte (Vitoria-Gasteiz), curso 2025/26. Tutora: Ohiane Romarate.</p>
-    </div>
-    <div>
-      <h4>Ean</h4>
-      <ul>
-        <li><a href="../#como-funciona">Cómo funciona</a></li>
-        <li><a href="../#casa">Casa compartida</a></li>
-        <li><a href="../#barri">Barri</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Tu cuenta</h4>
-      <ul>
-        <li><a href="../privacidad/">Privacidad</a></li>
-        <li><a href="../borrar-cuenta/">Borrar mi cuenta</a></li>
-        <li><a href="./" aria-current="page">Nueva contraseña</a></li>
-      </ul>
-    </div>
-    <div class="legal">
-      <span>Datos de productos de <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, con licencia ODbL.</span>
-      <span>2026, Lander Martínez Sanz</span>
-    </div>
+  <div class="wrap pie-cols">
+    <p class="legal">Trabajo de Fin de Estudios de Lander Martínez Sanz. Grado en Diseño Gráfico, IDArte (Vitoria-Gasteiz), curso 2025/26. Tutora: Ohiane Romarate.<br><br>Datos de productos de <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, licencia ODbL.</p>
+    <div><h4>Ean</h4><ul><li><a href="../#como-funciona">Cómo funciona</a></li><li><a href="../#tus-datos">Tus datos</a></li><li><a href="../#gratis">Gratis</a></li><li><a href="../#preguntas">Preguntas</a></li></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="mailto:eanapp.hola@gmail.com">eanapp.hola@gmail.com</a></li><li><a href="../privacidad/">Privacidad</a></li><li><a href="../borrar-cuenta/">Borrar mi cuenta</a></li></ul></div>
+    <div><h4>Idioma</h4><ul><li>Español</li></ul></div>
+    <div><h4>Proyecto</h4><ul><li>IDArte, 2026</li></ul></div>
   </div>
+  <div class="marca-gigante"><img src="../assets/img/ean_base_verde.svg" alt="Ean" width="143" height="53"></div>
 </footer>
 
 <script type="module">
