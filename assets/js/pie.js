@@ -20,7 +20,7 @@
     W = r.width; H = r.height;
     const ra = abajo.getBoundingClientRect();
     suelo = ra.top < r.bottom && ra.top > r.top ? ra.top - r.top : H;   // las piezas se apoyan encima del pie legal
-    alto = Math.max(46, Math.min(W * (W < 600 ? .13 : .088), suelo * .34));   // alto de una letra: no caben en fila y se amontonan
+    alto = Math.max(46, Math.min(W * (W < 600 ? .145 : .098), suelo * .34));   // alto de una letra: no caben en fila y se amontonan
     cajas = piezas.map(el => {
       const k = el.dataset.pieza, h = k === 'barri' ? alto * .92 : k === 'e' ? alto : alto * .78;
       const w = h * ASPECTO[k];
