@@ -29,38 +29,45 @@
   const cabecera = document.querySelector('.cabecera');
   const estado = $('.esc-estado');
 
-  // ---- el escáner: el vídeo avanza con el scroll y la app "lee" en los fotogramas medidos (tracking.json del
-  // capítulo 1 del vídeo): el código a los 5,67 s y la fecha a los 9,88 s. El recuadro verde sigue el movimiento.
-  const ESCANER = 2, T0V = 3.6, TV = 8;                // la pantalla, y el trozo del vídeo original que lleva
-  const LEE = { codigo: 5.67, fecha: 9.88 };
+  // ---- el escáner, como en el capítulo 1 del vídeo (cap1_escaner.jsx, escaneo_b + tracking.json): el vídeo avanza con
+  // el scroll y la app lee el código a los 6,1 s y la fecha a los 10,2 s (segundos del vídeo original). El marco verde
+  // sigue lo leído un momento. Al acabar el vídeo entra Mi carrito por la derecha.
+  const ESCANER = 2, T0V = 2.0, TV = 10;               // la pantalla, y el trozo del vídeo original que lleva
+  const LEE = { codigo: 6.1, fecha: 10.2 };
   const PISTA = {
-    codigo: { w: .89, h: .39, p: [[5.5,.551,.615],[5.67,.546,.627],[5.83,.538,.635],[6,.519,.636],[6.17,.506,.636],[6.33,.506,.633],[6.5,.502,.639],[6.67,.496,.628],[6.83,.492,.626],[7,.487,.632],[7.17,.475,.634]] },
-    fecha: { w: .57, h: .075, p: [[9.71,.439,0.371],[9.88,.416,0.400],[10.04,.399,0.422],[10.21,.386,0.420],[10.38,.363,0.424],[10.54,.371,0.424],[10.71,.375,0.428],[10.88,.356,0.424],[11.04,.354,0.423],[11.12,.348,0.429]] },
+    codigo: { w: .714, h: .19, hasta: 6.75, p: [[5.958,0.496,0.539],[6.000,0.485,0.542],[6.042,0.481,0.544],[6.083,0.477,0.544],[6.125,0.475,0.544],[6.167,0.472,0.542],[6.208,0.470,0.540],[6.250,0.470,0.539],[6.292,0.470,0.540],[6.333,0.472,0.539],[6.375,0.472,0.540],[6.417,0.472,0.540],[6.458,0.472,0.541],[6.500,0.468,0.544],[6.542,0.466,0.543],[6.583,0.466,0.540],[6.625,0.466,0.537],[6.667,0.462,0.533],[6.708,0.462,0.533],[6.750,0.460,0.532],[6.792,0.460,0.532],[6.833,0.458,0.531]] },
+    fecha: { w: .57, h: .104, hasta: 10.95, p: [[10.083,0.652,0.438],[10.125,0.650,0.439],[10.167,0.648,0.435],[10.208,0.642,0.433],[10.250,0.634,0.432],[10.292,0.627,0.432],[10.333,0.619,0.437],[10.375,0.619,0.438],[10.417,0.617,0.437],[10.458,0.617,0.435],[10.500,0.627,0.435],[10.542,0.627,0.438],[10.583,0.625,0.441],[10.625,0.629,0.443],[10.667,0.636,0.443],[10.708,0.631,0.442],[10.750,0.627,0.442],[10.792,0.625,0.442],[10.833,0.617,0.439],[10.875,0.612,0.438],[10.917,0.612,0.438],[10.958,0.610,0.439],[11.000,0.610,0.437],[11.042,0.610,0.437]] },
   };
-  const esc = $('.esc-esc'), raspa = $('.esc-raspa'), caza = $('.esc-caza'), tarjeta = $('.esc-tarjeta');
-  const p1 = $('.paso.p1'), p2 = $('.paso.p2'), carro = $('.esc-carro');
+  const esc = $('.esc-esc'), raspa = $('.esc-raspa'), caza = $('.esc-caza'), velo = $('.esc-velo'), luz = $('.esc-luz');
+  const p1 = $('.paso.p1'), p2 = $('.paso.p2'), carro = $('.esc-carro'), carrito = $('.esc-carrito');
   let tPrevio = 0;
+  // el vídeo se carga entero en memoria: así se puede mover a cualquier fotograma aunque el servidor no sirva por trozos
+  fetch(raspa.currentSrc || raspa.src).then(r => r.ok ? r.blob() : null).then(b => { if (b) raspa.src = URL.createObjectURL(b); }).catch(() => {});
   const enPista = (pista, t) => { const p = pista.p; let i = 0; while (i < p.length - 2 && p[i + 1][0] < t) i++; const a = p[i], b = p[i + 1], f = clamp((t - a[0]) / (b[0] - a[0])); return [lerp(a[1], b[1], f), lerp(a[2], b[2], f)]; };
-  const golpe = () => { caza.classList.remove('clic'); esc.classList.remove('flash'); void caza.offsetWidth; caza.classList.add('clic'); esc.classList.add('flash'); };
+  const repite = (el, cl) => { el.classList.remove(cl); void el.offsetWidth; el.classList.add(cl); };
   function escaner(v, seVe) {
-    const t = T0V + clamp((v + 0.08) / 0.85) * TV;      // segundo del vídeo original
-    if (seVe && raspa.readyState >= 1 && Math.abs(raspa.currentTime - (t - T0V)) > 1 / 40) raspa.currentTime = t - T0V;
+    const t = T0V + clamp((v + 0.05) / 0.72) * TV;      // segundo del vídeo original
+    if (seVe && raspa.readyState >= 1 && Math.abs(raspa.currentTime - (t - T0V)) > 1 / 40) raspa.currentTime = Math.min(t - T0V, raspa.duration - 0.05 || 0);
     const codigo = t >= LEE.codigo, fecha = t >= LEE.fecha;
-    if (seVe && ((codigo && tPrevio < LEE.codigo) || (fecha && tPrevio < LEE.fecha))) golpe();
+    if (seVe && codigo && tPrevio < LEE.codigo) { repite(velo, 'golpe'); repite(luz, 'golpe'); repite(caza, 'golpe'); repite(p1, 'pop'); repite(p2, 'pop'); }
+    if (seVe && fecha && tPrevio < LEE.fecha) { repite(velo, 'golpe'); repite(luz, 'golpe'); repite(caza, 'golpe'); repite(p2, 'pop'); }
     tPrevio = t;
     p1.classList.toggle('activo', !codigo); p1.classList.toggle('hecho', codigo);
     p2.classList.toggle('activo', codigo && !fecha); p2.classList.toggle('hecho', fecha);
-    esc.classList.toggle('fase2', codigo);
-    tarjeta.classList.toggle('ve', codigo); tarjeta.classList.toggle('fecha', fecha);
+    velo.classList.toggle('leido', codigo);
+    esc.classList.toggle('fecha-paso', codigo);
     carro.classList.toggle('ve', codigo);
-    const pista = fecha && t < 11.12 ? PISTA.fecha : codigo && t < 7.17 ? PISTA.codigo : null;
+    const pista = fecha ? (t < PISTA.fecha.hasta ? PISTA.fecha : null) : codigo && t < PISTA.codigo.hasta ? PISTA.codigo : null;
     caza.classList.toggle('ve', !!pista);
     if (pista) {
       const [cx, cy] = enPista(pista, t);
       pon(caza, 'left', (cx * 100).toFixed(2) + '%'); pon(caza, 'top', (cy * 100).toFixed(2) + '%');
       pon(caza, 'width', (pista.w * 100) + '%'); pon(caza, 'height', (pista.h * 100) + '%');
     }
+    const panel = suave(clamp((v - 0.74) / 0.12));
+    pon(carrito, 'transform', `translate3d(${(105 * (1 - panel)).toFixed(2)}%, 0, 0)`);
   }
+
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const suave = t => t * t * (3 - 2 * t);
@@ -85,6 +92,14 @@
   const ele = (a, b, g) => orientar([...Array.from({ length: a }, (_, i) => [i, 0]), ...Array.from({ length: b - 1 }, (_, j) => [0, j + 1])], g);
   const escalon = (a, b, c, g) => { const cs = []; for (let i = 0; i < a; i++) cs.push([i, 0]); for (let j = 1; j < b; j++) cs.push([a - 1, j]); for (let i = 1; i < c; i++) cs.push([a - 1 + i, b - 1]); return orientar(cs, g); };
   const ojo = () => { const cs = []; for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) if (!(x === 1 && y === 1)) cs.push([x, y]); return cs; };
+  // piezas grandes primero (trazos largos, eles y escalones que se salen de la pantalla): con el módulo grande, si se
+  // rellena con lo que quepa, solo caben trazos cortos y el patrón deja de parecerse al del cartel
+  function piezaGrande(r, ent) {
+    const v = r();
+    if (v < 0.3) return trazo(ent(6, 12), r() < 0.35);
+    if (v < 0.68) return ele(ent(4, 8), ent(3, 6), ent(0, 3));
+    return escalon(ent(3, 6), ent(3, 5), ent(4, 7), ent(0, 3));
+  }
   function pieza(r, ent) {
     const v = r();
     if (v < 0.40) return trazo(ent(3, 9), r() < 0.5);
@@ -114,15 +129,15 @@
     encajar();
     const r0 = escena.getBoundingClientRect();
     W = r0.width; H = r0.height;
-    M = Math.round(clamp(Math.min(W, H) / 6.5, 80, 160));   // módulo grande (≈ ×4): el patrón acompaña, no compite   // módulo grande: el patrón acompaña, no compite
+    M = Math.round(clamp(Math.min(W, H) / 5.2, 90, 200));   // módulo grande: el patrón acompaña, no compite
     const cols = Math.ceil(W / M) + 1, filas = Math.ceil(H / M) + 1;
     // lo que hay que leer y pulsar queda libre, con un módulo de margen
     const prev = portada.style.transform; portada.style.transform = 'none';
-    const libres = [...portada.querySelectorAll('.esc-texto, .insignia, .qr')].map(e => e.getBoundingClientRect())
+    const libres = [...portada.querySelectorAll('.esc-texto, .insignia, .qr'), cabecera].map(e => e.getBoundingClientRect())
       .filter(b => b.width).map(b => [Math.floor((b.left - r0.left - 16) / M), Math.floor((b.top - r0.top - 16) / M), Math.floor((b.right - r0.left + 16) / M), Math.floor((b.bottom - r0.top + 16) / M)]);
     portada.style.transform = prev;
-    const cabecera = Math.ceil(96 / M);
-    const prohibido = (x, y) => y < cabecera || libres.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
+    // fuera de la pantalla todo vale (las piezas largas se salen por los bordes)
+    const prohibido = (x, y) => x >= 0 && y >= 0 && x * M < W && y * M < H && libres.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
     // la pieza de detrás del móvil: un trazo horizontal. Es la que la cámara agranda hasta llenar la pantalla.
     const mr = movil.getBoundingClientRect();
     // dos módulos centrados en el móvil: queda escondida detrás hasta que la cámara se acerca
@@ -133,28 +148,33 @@
     const ocupado = new Set(), reservado = new Set(), piezas = [];
     // la densidad se cuenta sobre lo que se VE y se puede pintar (fuera de pantalla y bajo los textos no cuenta)
     let dentro = 0, libresN = 0;
-    for (let x = 0; x < cols; x++) for (let y = 0; y < filas; y++) if (!prohibido(x, y)) libresN++;
-    const poner = cs => { piezas.push(cs); cs.forEach(([x, y]) => { ocupado.add(x + ',' + y); if (x >= 0 && x < cols && y >= 0 && y < filas) dentro++; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) reservado.add((x + dx) + ',' + (y + dy)); }); };
+    const tras = [Math.floor((mr.left - r0.left) / M), Math.floor((mr.top - r0.top) / M), Math.floor((mr.right - r0.left) / M), Math.floor((mr.bottom - r0.top) / M)];
+    const enPantalla = (x, y) => x >= 0 && y >= 0 && x * M < W - M * 0.3 && y * M < H - M * 0.3;   // al menos un buen trozo a la vista
+    // lo que queda detrás del móvil no cuenta para la densidad: no se ve
+    const seVe = (x, y) => enPantalla(x, y) && !(x > tras[0] && x < tras[2] && y >= tras[1] && y <= tras[3]);
+    for (let x = 0; x < cols; x++) for (let y = 0; y < filas; y++) if (seVe(x, y) && !prohibido(x, y)) libresN++;
+    const poner = cs => { piezas.push(cs); cs.forEach(([x, y]) => { ocupado.add(x + ',' + y); if (seVe(x, y)) dentro++; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) reservado.add((x + dx) + ',' + (y + dy)); }); };
     poner(trazo(2, false).map(([x, y]) => [cx - 1 + x, cy + y]));
     const meta = 0.42 * libresN;
     for (let k = 0; k < 60000 && dentro < meta; k++) {
-      const p = pieza(r, ent), ox = ent(-4, cols), oy = ent(-4, filas);
+      const grande = k < 4000 && dentro < meta * 0.7;
+      const p = grande ? piezaGrande(r, ent) : pieza(r, ent), ox = ent(-7, cols), oy = ent(-6, filas);
       const cs = p.map(([x, y]) => [ox + x, oy + y]);
       if (cs.some(([x, y]) => reservado.has(x + ',' + y) || prohibido(x, y))) continue;
+      if (cs.filter(([x, y]) => enPantalla(x, y)).length < Math.max(2, cs.length * 0.5)) continue;   // que no se vaya casi entera fuera
       poner(cs);
     }
-    // a rectángulos (tramos horizontales seguidos). La primera vez cargan desde el móvil hacia fuera.
+    // un cuadrado por módulo, y la primera vez cargan módulo a módulo, cada pieza dibujándose desde su principio
+    // y las piezas desde el móvil hacia fuera (la carga de antes, con el módulo grande)
     const anima = !quieto && performance.now() - T0 < 2500;
     let svg = '';
     piezas.forEach((cs, n) => {
-      const s = new Set(cs.map(c => c + '')), vistos = new Set();
       const d = Math.hypot(cs[0][0] - cx, cs[0][1] - cy) / Math.hypot(cols, filas);
-      const estilo = (n === 0 ? ' class="eje"' : '') + (anima ? ` style="animation-delay:${n === 0 ? 0 : (0.2 + d * 0.9).toFixed(3)}s"` : ' style="animation:none"');
-      cs.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0]).forEach(([x, y]) => {
-        if (vistos.has(x + ',' + y)) return;
-        let x1 = x; while (s.has((x1 + 1) + ',' + y)) x1++;
-        for (let k = x; k <= x1; k++) vistos.add(k + ',' + y);
-        svg += `<rect x="${x * M}" y="${y * M}" width="${(x1 - x + 1) * M}" height="${M}"${estilo}/>`;
+      cs.forEach(([x, y], i) => {
+        if (x < -1 || y < -1 || x * M > W || y * M > H) return;
+        const espera = n === 0 ? 0 : 0.2 + d * 0.9 + i * 0.045;
+        const estilo = (n === 0 ? ' class="eje"' : '') + (anima ? ` style="animation-delay:${espera.toFixed(3)}s"` : ' style="animation:none"');
+        svg += `<rect x="${x * M - 0.5}" y="${y * M - 0.5}" width="${M + 1}" height="${M + 1}"${estilo}/>`;
       });
     });
     patron.innerHTML = svg;
@@ -187,6 +207,9 @@
     const media = z * M / 2, tapa = media >= Math.max(ox, W - ox) && media >= Math.max(oy, H - oy);
     pon(fondos[0], 'opacity', tapa ? '1' : '0');
     pon(patron, 'visibility', tapa ? 'hidden' : 'visible');
+    // la pieza de detrás del móvil es gris como las demás y se vuelve verde según la cámara se acerca
+    const verde = suave(clamp((u - 0.04) / 0.5));
+    pon(patron, '--eje', `rgb(${Math.round(lerp(239, 0, verde))},${Math.round(lerp(239, 181, verde))},${Math.round(lerp(240, 107, verde))})`);
 
     const fuera = clamp(u / 0.32);
     pon(portada, 'opacity', (1 - fuera).toFixed(3));
