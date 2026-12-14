@@ -60,9 +60,9 @@ h1, h2, h3 { font-weight: 500; }
 
 /* ---------- Cabecera flotante + cinta ---------- */
 .cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; row-gap: 12px; pointer-events: none; }
-.barra { pointer-events: auto; display: flex; align-items: center; gap: 22px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 8px 8px 8px 16px; }
+.barra { pointer-events: auto; display: flex; align-items: center; gap: 28px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 8px 8px 8px 16px; }
 .barra .logo img { height: 22px; width: auto; }
-.barra nav { display: flex; gap: 18px; font-size: 15px; }
+.barra nav { display: flex; gap: 32px; font-size: 15px; }
 .barra nav a, .barra .ayuda { text-decoration: none; color: var(--tinta-2); font-size: 15px; }
 .barra nav a:hover, .barra .ayuda:hover { color: var(--tinta); }
 .barra .sep { width: 1px; height: 20px; background: var(--filete); }
