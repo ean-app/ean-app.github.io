@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /nueva-contrasena/
+
+Sitemap: https://ean-app.github.io/sitemap.xml
