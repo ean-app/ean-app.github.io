@@ -243,38 +243,19 @@ document.querySelectorAll('details.idioma').forEach(menu => {
     h.querySelector('.cal-sem').textContent = DIAS[hoy.getDay()];
   });
 
-  // Los imanes se cogen y se mueven por la nevera (como en el editor de imanes de la app). No salen de la puerta.
-  document.querySelectorAll('.nevera').forEach(nevera => {
-    nevera.querySelectorAll('[data-iman]').forEach(iman => {
-      let ini = null;
-      iman.addEventListener('pointerdown', e => {
-        if (e.button !== 0) return;
-        const r = nevera.getBoundingClientRect();
-        ini = { px: e.clientX, py: e.clientY, x: parseFloat(iman.style.getPropertyValue('--x')), y: parseFloat(iman.style.getPropertyValue('--y')), w: r.width, h: r.height };
-        iman.setPointerCapture(e.pointerId); iman.classList.add('cogido'); e.preventDefault();
-        nevera.appendChild(iman);                                   // lo cogido va encima de lo demás
-      });
-      iman.addEventListener('pointermove', e => {
-        if (!ini) return;
-        const x = Math.min(94, Math.max(6, ini.x + (e.clientX - ini.px) / ini.w * 100));
-        const y = Math.min(95, Math.max(3, ini.y + (e.clientY - ini.py) / ini.h * 100));
-        iman.style.setProperty('--x', x.toFixed(2) + '%'); iman.style.setProperty('--y', y.toFixed(2) + '%');
-      });
-      const suelta = () => { ini = null; iman.classList.remove('cogido'); };
-      iman.addEventListener('pointerup', suelta); iman.addEventListener('pointercancel', suelta);
-    });
-  });
-
-  // La demo del escáner: código, fecha y la tarjeta del producto, en bucle; los pasos de al lado se encienden a la vez
-  const demo = document.querySelector('.escaner-demo');
-  if (demo) {
-    const pasos = [...document.querySelectorAll('.pasos-linea li')];
-    const DURA = [2400, 2400, 3600];
+  // El escaneo en cuatro pasos: se van encendiendo uno detrás de otro, y la línea verde avanza entre ellos
+  const proceso = document.querySelector('[data-proceso]');
+  if (proceso) {
+    const pasos = [...proceso.children];
+    const DURA = [2600, 2600, 2400, 3200];
     let paso = 0, t = 0, visible = false;
-    const pon = n => { demo.dataset.paso = n; pasos.forEach(li => li.classList.toggle('activo', Number(li.dataset.paso) === n)); };
-    const sigue = () => { clearTimeout(t); if (!visible || quieto) return; t = setTimeout(() => { paso = (paso + 1) % 3; pon(paso); sigue(); }, DURA[paso]); };
-    pon(quieto ? 2 : 0);
-    if (quieto) pasos.forEach(li => li.classList.add('activo'));
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { paso = 0; pon(0); } sigue(); }, { threshold: .35 }).observe(demo);
+    const pon = n => pasos.forEach((li, k) => { li.classList.toggle('activo', k === n); li.classList.toggle('hecho', k < n); });
+    const sigue = () => {
+      clearTimeout(t);
+      if (!visible || quieto) return;
+      t = setTimeout(() => { paso = (paso + 1) % (pasos.length + 1); if (paso === pasos.length) { pasos.forEach(li => { li.classList.remove('activo'); li.classList.add('hecho'); }); } else pon(paso); sigue(); }, paso === pasos.length ? 1800 : DURA[paso]);
+    };
+    if (quieto) pasos.forEach(li => li.classList.add('hecho'));
+    new IntersectionObserver(([en]) => { const antes = visible; visible = en.isIntersecting; if (visible && !antes && !quieto) { paso = 0; pon(0); } sigue(); }, { threshold: .3 }).observe(proceso);
   }
 })();

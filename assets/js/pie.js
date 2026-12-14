@@ -1,5 +1,5 @@
 // Ean, el pie que se juega (14/12, idea de Lander).
-// La palabra Ean dos veces y Barri (su pose del pliego, con los ojos > <) sueltos en el fondo del pie. Caen al
+// La palabra Ean tres veces y Barri (su pose del pliego, con los ojos > <) sueltos en el fondo del pie. Caen al
 // llegar, el ratón los empuja al pasar, se pueden coger y lanzar, y si suben demasiado rebotan contra el techo
 // POR DEBAJO del texto. En el móvil, un toque les da un empujón (arrastrar se queda para hacer scroll).
 // La física es Matter.js (MIT), que se carga solo cuando el pie se acerca. Si no carga, o si el sistema pide
@@ -12,7 +12,7 @@
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ASPECTO = { e: 40.998 / 52.759, a: 44.829 / 41.256, n: 44.242 / 41.255, barri: 119.45 / 158.55 };
   // de izquierda a derecha: dónde cae cada pieza (fracción del ancho) y su giro, como en el pliego
-  const SITIO = [[.08, -9], [.22, 14], [.36, -6], [.52, 8.5], [.64, -16], [.8, 11], [.93, -5]];
+  const SITIO = [[.06, -9], [.15, 14], [.24, -6], [.36, 7], [.46, -16], [.56, 11], [.68, -4], [.78, 18], [.88, -12], [.95, 8.5]];
 
   let W = 0, H = 0, suelo = 0, alto = 0, cajas = [];
   function medir() {
@@ -20,9 +20,9 @@
     W = r.width; H = r.height;
     const ra = abajo.getBoundingClientRect();
     suelo = ra.top < r.bottom && ra.top > r.top ? ra.top - r.top : H;   // las piezas se apoyan encima del pie legal
-    alto = Math.max(64, Math.min(W * (W < 600 ? .24 : .19), suelo * .5));   // alto de una letra: no caben en fila y se amontonan
+    alto = Math.max(46, Math.min(W * (W < 600 ? .13 : .088), suelo * .34));   // alto de una letra: no caben en fila y se amontonan
     cajas = piezas.map(el => {
-      const k = el.dataset.pieza, h = k === 'barri' ? alto * 1.05 : k === 'e' ? alto : alto * .78;
+      const k = el.dataset.pieza, h = k === 'barri' ? alto * .92 : k === 'e' ? alto : alto * .78;
       const w = h * ASPECTO[k];
       el.style.width = w + 'px'; el.style.height = h + 'px';
       return { el, w, h };
@@ -40,7 +40,8 @@
   if (quieto) { addEventListener('resize', () => { medir(); quietas(); }); return; }
 
   // ---- la física, solo cuando el pie se acerca
-  let M = null, motor = null, cuerpos = [], corriendo = false, visto = false, ultimo = 0;
+  let M = null, motor = null, cuerpos = [], corriendo = false, visto = false, ultimo = 0, acumulado = 0;
+  const PASO = 1000 / 60;
   new IntersectionObserver(([en]) => {
     visto = en.isIntersecting;
     if (visto && !M) carga(); else if (visto) despierta();
@@ -59,7 +60,8 @@
   function monta(caer) {
     const { Engine, Bodies, Composite } = M;
     if (!motor) {
-      motor = Engine.create({ enableSleeping: true });
+      // más pasadas de posición y velocidad: con pocas, un montón apretado se queda vibrando
+      motor = Engine.create({ enableSleeping: true, positionIterations: 14, velocityIterations: 10, constraintIterations: 4 });
       motor.gravity.y = 1.1;
     }
     Composite.clear(motor.world, false);
@@ -71,7 +73,7 @@
       Bodies.rectangle(-G / 2, H / 2, G, H * 4, { isStatic: true }),
       Bodies.rectangle(W + G / 2, H / 2, G, H * 4, { isStatic: true }),
     ];
-    const opciones = g => ({ angle: g * Math.PI / 180, restitution: .28, friction: .5, frictionAir: .012, density: .0016 });
+    const opciones = g => ({ angle: g * Math.PI / 180, restitution: .2, friction: .6, frictionStatic: .9, frictionAir: .014, density: .0016, slop: .02 });
     Composite.add(motor.world, paredes);
     cuerpos = cajas.map((c, i) => {
       const [fx, g] = SITIO[i];
@@ -79,23 +81,32 @@
     });
     if (!caer) { Composite.add(motor.world, cuerpos); despierta(); return; }
     // caen de una en una desde arriba, en un orden revuelto: así se amontonan torcidas y no quedan en fila
-    const orden = [0, 5, 1, 6, 2, 4, 3];   // Barri, el último: cae encima del montón
+    const orden = [0, 7, 3, 5, 1, 8, 4, 2, 6, 9];   // Barri, el último: cae encima del montón
     orden.forEach((i, k) => setTimeout(() => {
       const b = cuerpos[i], c = cajas[i];
       M.Body.setPosition(b, { x: SITIO[i][0] * W, y: c.h * .6 + 6 });
       M.Body.setAngularVelocity(b, (k % 2 ? 1 : -1) * .04);
       Composite.add(motor.world, b);
       despierta();
-    }, k * 260));
+    }, k * 200));
     cuerpos.forEach((b, i) => pinta(i, b.position.x, -9999, 0));
     despierta();
   }
 
-  function despierta() { if (!motor || corriendo || !visto) return; corriendo = true; ultimo = performance.now(); requestAnimationFrame(paso); }
+  function despierta() { if (!motor || corriendo || !visto) return; corriendo = true; ultimo = performance.now(); acumulado = 0; requestAnimationFrame(paso); }
   function paso(t) {
     if (!visto) { corriendo = false; return; }
-    const dt = Math.min(32, t - ultimo); ultimo = t;
-    M.Engine.update(motor, dt);
+    // paso FIJO de 1/60 s: con el paso variable del navegador las piezas apiladas tiemblan
+    acumulado = Math.min(acumulado + (t - ultimo), 100); ultimo = t;
+    while (acumulado >= PASO) {
+      M.Engine.update(motor, PASO);
+      acumulado -= PASO;
+      cuerpos.forEach(b => {   // tope de velocidad: nada sale disparado ni atraviesa una pared
+        const v = b.velocity, s = Math.hypot(v.x, v.y);
+        if (s > 28) M.Body.setVelocity(b, { x: v.x * 28 / s, y: v.y * 28 / s });
+        if (Math.abs(b.angularVelocity) > .25) M.Body.setAngularVelocity(b, Math.sign(b.angularVelocity) * .25);
+      });
+    }
     let todos = true;
     cuerpos.forEach((b, i) => { pinta(i, b.position.x, b.position.y, b.angle); if (!b.isSleeping) todos = false; });
     if (todos && !agarre) { corriendo = false; return; }   // todo quieto: deja de pintar
@@ -105,13 +116,15 @@
   // ---- el ratón: empuja al pasar, coge y lanza
   let agarre = null, previo = null;
   const punto = e => { const r = juego.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  // el punto del que se tira no sale de la caja: si saliera, la pieza se aplastaría contra la pared y temblaría
+  const dentro = p => { const m = alto * .45; return { x: Math.min(W - m, Math.max(m, p.x)), y: Math.min(suelo - m, Math.max(m, p.y)) }; };
   const bajo = p => M && M.Query ? M.Query.point(cuerpos, p)[0] : null;
   const sobreEnlace = e => e.target.closest && e.target.closest('a, button, summary');
 
   caja.addEventListener('pointermove', e => {
     if (!M || !M.Engine) return;
     const p = punto(e);
-    if (agarre) { agarre.pointA = p; despierta(); return; }
+    if (agarre) { agarre.pointA = dentro(p); despierta(); return; }
     if (e.pointerType !== 'mouse') return;
     caja.classList.toggle('sobre-pieza', !sobreEnlace(e) && !!bajo(p));
     if (previo) {
@@ -144,13 +157,15 @@
       despierta(); return;
     }
     const local = M.Vector.rotate(M.Vector.sub(p, b.position), -b.angle);
-    agarre = M.Constraint.create({ pointA: p, bodyB: b, pointB: local, stiffness: .18, damping: .08, length: 0 });
+    agarre = M.Constraint.create({ pointA: dentro(p), bodyB: b, pointB: local, stiffness: .1, damping: .2, length: 0 });
+    b.frictionAir = .06;   // la que llevas en la mano va más amortiguada: no oscila
     M.Composite.add(motor.world, agarre);
     caja.classList.add('arrastrando'); caja.setPointerCapture(e.pointerId); e.preventDefault();
     despierta();
   });
   const suelta = () => {
     if (!agarre) return;
+    agarre.bodyB.frictionAir = .014;
     M.Composite.remove(motor.world, agarre); agarre = null;
     caja.classList.remove('arrastrando'); despierta();
   };

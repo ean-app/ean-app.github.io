@@ -341,7 +341,7 @@
 
   function leer() {
     alto = escena.clientHeight || innerHeight;
-    objetivo = clamp((scrollY - sec.offsetTop) / alto, 0, (sec.offsetHeight - alto) / alto);
+    objetivo = clamp((scrollY - sec.offsetTop) / alto, 0, (sec.offsetHeight - alto) / alto + 1);   // +1: la salida sigue mientras la escena se va
   }
   function bucle(t) {
     const dt = Math.min(0.05, ultimo ? (t - ultimo) / 1000 : 0.016); ultimo = t;
