@@ -65,7 +65,7 @@ PORTADA = [
     ('<h2>Tu nevera</h2><p>Lo que compras, colocado en su balda. Lo que caduca antes, a la vista.</p>', '<h2>Your fridge</h2><p>What you buy, on its shelf. What expires first, in plain sight.</p>'),
     ('<h2>Recetas</h2><p>Barri cocina con lo que tienes y empieza por lo que se va a estropear.</p>', '<h2>Recipes</h2><p>Barri cooks with what you have, starting with what is about to go off.</p>'),
     ('<h2>Imanes</h2><p>Decora la puerta de tu nevera. Los imanes se ganan usando la app.</p>', '<h2>Magnets</h2><p>Decorate your fridge door. You earn magnets by using the app.</p>'),
-    ('Descargar<svg viewBox="0 0 24 24"', 'Download<svg viewBox="0 0 24 24"'),
+    ('<span>Ver el proyecto</span>', '<span>See the project</span>'),
     ('Escanea en el súper.<br>Ean se acuerda de lo que caduca.', 'Scan at the supermarket.<br>Ean remembers what expires.'),
     ('Pasas el código de barras y el producto entra solo en tu nevera, con su fecha. Antes de que se ponga malo te avisa, y Barri te propone algo para cocinarlo.',
      'Scan the barcode and the product goes straight into your fridge, with its date. Ean tells you before it goes off, and Barri suggests something to cook with it.'),

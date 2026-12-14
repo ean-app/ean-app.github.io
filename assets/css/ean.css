@@ -65,7 +65,10 @@ h1, h2, h3 { font-weight: 500; }
    toca en la cabecera acaba llevando a Descargar. El
    enlace de la sección en la que estás se marca con la raya verde: sabes
    dónde estás y cuánto queda, y eso tira de ti hacia abajo. */
-.cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; row-gap: 12px; pointer-events: none; }
+.cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; row-gap: 12px; pointer-events: none; transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .35s; }
+/* Dentro del escaparate la cabecera se aparta (la escena es el móvil) y vuelve al salir de él */
+.cabecera.fuera { transform: translateY(calc(-100% - 24px)); opacity: 0; }
+.cabecera.fuera .barra { pointer-events: none; }
 .barra { position: relative; z-index: 2; pointer-events: auto; display: flex; align-items: center; gap: 32px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 10px 10px 10px 20px; }
 .barra .logo { position: relative; display: block; line-height: 0; }
 .logo-ean { display: block; height: 26px; width: auto; fill: var(--tinta); }
@@ -104,13 +107,14 @@ h1, h2, h3 { font-weight: 500; }
    y el nombre gigante, en Murs Gothic, cruza por detrás. Solo transform, opacity y el viewBox (escaparate.js). */
 .escaparate { position: relative; height: calc(100svh + 520svh); }
 .esc-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--blanco);
-  --mh: min(calc(100svh - 150px), 760px); --mw: calc(var(--mh) * .474); --my: calc(50svh + 34px); }
+  --mh: min(calc(100svh - 170px), 720px); --mw: calc(var(--mh) * .5); --my: calc(50svh + 30px); --lado: clamp(24px, 4.5vw, 80px); }
 .esc-fondos i { position: absolute; inset: 0; opacity: 0; }
 .f-verde { background: var(--verde); } .f-noche { background: var(--verde-noche); } .f-gris { background: var(--gris); } .f-blanco { background: var(--blanco); }
-.esc-patron { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--verde); shape-rendering: crispEdges; }
+.esc-patron { position: absolute; inset: 0; width: 100%; height: 100%; fill: #EFEFF0; shape-rendering: crispEdges; }
+.esc-patron .eje { fill: var(--verde); }   /* la pieza de detrás del móvil: la que crece hasta llenarlo todo de verde */
 .esc-patron rect { animation: modulo .3s steps(2, jump-end) both; }
 @keyframes modulo { from { opacity: 0; } to { opacity: 1; } }
-.esc-nombres span { position: absolute; left: 50%; top: var(--my); white-space: nowrap; font-family: "Murs Gothic", "Space Grotesk", sans-serif; font-weight: 400; font-size: clamp(72px, 11.5vw, 210px); letter-spacing: 0; line-height: 1; opacity: 0; transform: translate(-50%, -50%); will-change: transform, opacity; }
+.esc-nombres span { position: absolute; left: 50%; top: var(--my); white-space: nowrap; font-family: "Murs Gothic", "Space Grotesk", sans-serif; font-weight: 400; font-size: clamp(96px, 15vw, 290px); text-transform: uppercase; letter-spacing: 0; line-height: 1; opacity: 0; transform: translate(-50%, -50%); will-change: transform, opacity; }
 .esc-nombres span:nth-child(1) { color: var(--verde-noche); }
 .esc-nombres span:nth-child(2) { color: var(--verde); }
 .esc-nombres span:nth-child(3) { color: var(--tinta); }
@@ -129,39 +133,52 @@ h1, h2, h3 { font-weight: 500; }
   box-shadow: inset 0 0 0 1.5px #3b3b3e, inset 0 0 0 3px #111113; }
 .esc-pantalla { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--r) - var(--mh) * .0227); background: var(--blanco); }
 .esc-camara { position: absolute; left: 50%; top: calc(var(--mh) * .036); width: calc(var(--mh) * .016); height: calc(var(--mh) * .016); margin-left: calc(var(--mh) * -.008); border-radius: 50%; background: #050506; box-shadow: 0 0 0 2px #1a1a1c; }
-.esc-brillo { position: absolute; inset: 0; border-radius: var(--r); pointer-events: none; background: linear-gradient(118deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 26%, rgba(255,255,255,0) 42%); background-size: 200% 100%; background-position: var(--bx, 30%) 0; opacity: var(--bo, .8); mix-blend-mode: screen; }
+/* El brillo del cristal: un reflejo fijo arriba a la izquierda y una franja de luz que cruza la pantalla cuando
+   el móvil gira con el scroll (y al cambiar de capítulo). Sobre el blanco de la app se lee por su filo gris. */
+.esc-brillo { position: absolute; inset: 0; border-radius: var(--r); pointer-events: none; overflow: hidden;
+  background: linear-gradient(118deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 24%, rgba(255,255,255,0) 40%); }
+.esc-brillo::after { content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 70%; transform: translate3d(var(--bx, 160%), 0, 0) skewX(-18deg); opacity: var(--bo, 0);
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(23,23,24,.035) 30%, rgba(255,255,255,.55) 46%, rgba(255,255,255,.75) 50%, rgba(255,255,255,.55) 54%, rgba(23,23,24,.03) 70%, rgba(255,255,255,0) 100%); will-change: transform; }
 .esc-sombra { position: absolute; left: 6%; right: 6%; bottom: -5%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(12,45,39,.30), rgba(12,45,39,0)); transform: translate3d(var(--sx, 0), 0, 0) scaleX(var(--ss, 1)); will-change: transform; }
 .esc-p { position: absolute; inset: 0; transform: translate3d(0, 102%, 0); will-change: transform; }
 .esc-p:first-child { transform: none; }
 .esc-p video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Portada: titular abajo a la izquierda, insignia y QR abajo a la derecha (como arcord) */
-.esc-portada { position: absolute; left: 0; right: 0; bottom: clamp(28px, 5svh, 56px); display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; will-change: transform, opacity; }
-.esc-texto { max-width: min(30em, calc(50vw - var(--mw) / 2 - var(--margen) - 60px)); }
+.esc-portada { position: absolute; left: var(--lado); right: var(--lado); bottom: clamp(28px, 5svh, 56px); display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; will-change: transform, opacity; }
+.esc-texto { max-width: 30em; }
 .esc-portada h1 { font-size: clamp(26px, 2.5vw, 38px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 500; }
 .esc-portada .lead { margin-top: 14px; font-size: 16px; }
-.esc-portada .hero-acciones { margin: 0; flex-direction: column; align-items: flex-start; gap: 18px; max-width: calc(50vw - var(--mw) / 2 - var(--margen) - 60px); }
+.esc-portada .hero-acciones { margin: 0; flex-direction: column; align-items: flex-end; gap: 18px; }
+.esc-portada .qr { flex-direction: row-reverse; text-align: right; }
 /* Pies de cada capítulo, con la barra de avance */
-.esc-pies { position: absolute; left: 0; right: 0; bottom: clamp(28px, 5svh, 56px); height: 120px; pointer-events: none; }
-.esc-pie { position: absolute; left: var(--margen); bottom: 18px; max-width: min(24em, calc(50vw - var(--mw) / 2 - var(--margen) - 60px)); opacity: 0; will-change: transform, opacity; }
+.esc-pies { position: absolute; left: var(--lado); right: var(--lado); bottom: clamp(28px, 5svh, 56px); height: 120px; pointer-events: none; }
+.esc-pie { position: absolute; left: 0; bottom: 18px; max-width: min(24em, calc(50vw - var(--mw) / 2 - var(--lado) - 56px)); opacity: 0; will-change: transform, opacity; }
 .esc-pie h2 { font-size: 24px; letter-spacing: -0.02em; margin: 6px 0 6px; }
 .esc-pie p { margin: 0; font-size: 15px; line-height: 1.45; }
 .esc-num { font-size: 12px !important; letter-spacing: .12em; font-weight: 700; opacity: .7; }
 .esc-pie:nth-child(1) { color: var(--verde-noche); } .esc-pie:nth-child(2) { color: var(--blanco); }
 .esc-pie:nth-child(3), .esc-pie:nth-child(4) { color: var(--tinta); }
-.esc-boton { position: absolute; right: var(--margen); bottom: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; font-size: 15px; font-weight: 500; text-decoration: none; color: inherit; border: 1.5px solid currentColor; opacity: 0; pointer-events: none; transition: background-color .2s, color .2s; }
-.esc-boton svg { width: 18px; height: 18px; }
+.esc-boton { position: absolute; right: 0; bottom: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; font-size: 15px; font-weight: 500; text-decoration: none; color: inherit; border: 1.5px solid currentColor; opacity: 0; pointer-events: none; transition: background-color .2s, color .2s; }
+.esc-boton svg { width: 18px; height: 18px; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+/* Al pasar por encima se rellena del color del texto y el texto toma el del fondo: no hay duda de que se va a pulsar */
+.esc-boton.activo:hover, .esc-boton:focus-visible { background-color: currentColor; }
+.esc-boton > * { transition: color .2s; }
+.esc-boton.activo:hover > *, .esc-boton:focus-visible > * { color: var(--fondo, #fff); }
+.esc-boton.activo:hover svg { transform: translateX(4px); }
+.esc-boton:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .esc-boton.activo { pointer-events: auto; }
-.esc-barra { position: absolute; left: var(--margen); right: var(--margen); bottom: 0; height: 2px; opacity: 0; }
+.esc-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; opacity: 0; }
 .esc-barra::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .2; }
 .esc-barra i { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
 @media (max-width: 1100px) {
   .esc-escena { --mh: min(calc(100svh - 360px), 600px); --my: calc(108px + var(--mh) / 2); }
-  .esc-portada .hero-acciones { flex-direction: row; align-items: center; max-width: none; }
+  .esc-portada .hero-acciones { flex-direction: row; align-items: center; }
+  .esc-portada .qr { flex-direction: row; text-align: left; }
   .esc-texto, .esc-pie { max-width: 30em; }
 }
 @media (max-width: 760px) {
   .esc-escena { --mh: min(calc(100svh - 400px), 470px); --my: calc(96px + var(--mh) / 2); }
-  .esc-nombres span { font-size: 17vw; }
+  .esc-nombres span { font-size: 21vw; }
   .esc-portada { flex-direction: column; align-items: flex-start; gap: 16px; }
   .esc-portada h1 { font-size: 25px; }
   .esc-portada .lead { font-size: 15px; margin-top: 10px; }

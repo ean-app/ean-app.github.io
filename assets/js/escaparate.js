@@ -25,20 +25,22 @@
 
   const O = 1.1, D = 1.0, N = 4;                       // pantallas de scroll: apertura y cada capítulo
   const TINTAS = ['#0C2D27', '#FFFFFF', '#171718', '#171718'];   // color del pie y la barra en cada capítulo
+  const FONDOS = ['#00B56B', '#0C2D27', '#F1F1F2', '#FFFFFF'];   // el fondo de cada capítulo (el botón lo toma al pasar)
+  const cabecera = document.querySelector('.cabecera');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const suave = t => t * t * (3 - 2 * t);
 
-  // ---- el canto del móvil: capas finas apiladas hacia atrás (5,8 % del alto, como un Pixel de 8,9 mm).
+  // ---- el canto del móvil: capas finas apiladas hacia atrás (4 % del alto: un canto fino, que no pese).
   // El tono de cada capa dibuja el aluminio redondeado: oscuro en los bordes, una luz en el centro del grosor.
-  const CAPAS = 22;
+  const CAPAS = 16;
   for (let i = 0; i < CAPAS; i++) {
     const c = document.createElement('i'), f = i / (CAPAS - 1);
     const luz = Math.sin(f * Math.PI);
     const g = Math.round(22 + 46 * Math.pow(luz, 1.6));
     c.style.setProperty('--c', `rgb(${g},${g},${g + 3})`);
-    c.style.setProperty('--z', `calc(var(--mh) * ${(-0.058 * f).toFixed(4)})`);
-    if (i > 3 && i < CAPAS - 4) c.className = 'boton';
+    c.style.setProperty('--z', `calc(var(--mh) * ${(-0.04 * f).toFixed(4)})`);
+    if (i > 2 && i < CAPAS - 3) c.className = 'boton';
     canto.appendChild(c);
   }
 
@@ -70,7 +72,7 @@
     const mr = movil.getBoundingClientRect(), pr = portada.getBoundingClientRect(), aire = 56;
     const izq = mr.left - mr.width * 0.06 - pr.left - aire, der = pr.right - (mr.right + mr.width * 0.06) - aire;
     texto.style.maxWidth = Math.max(260, Math.min(540, izq)) + 'px';
-    acciones.style.maxWidth = Math.max(220, der) + 'px';
+    if (der < acciones.offsetWidth) acciones.style.maxWidth = Math.max(220, der) + 'px';
     portada.style.transform = prev;
   }
 
@@ -78,7 +80,7 @@
     encajar();
     const r0 = escena.getBoundingClientRect();
     W = r0.width; H = r0.height;
-    M = Math.round(clamp(Math.min(W, H) / 24, 22, 40));
+    M = Math.round(clamp(Math.min(W, H) / 18, 30, 56));   // módulo grande: el patrón acompaña, no compite
     const cols = Math.ceil(W / M) + 1, filas = Math.ceil(H / M) + 1;
     // lo que hay que leer y pulsar queda libre, con un módulo de margen
     const prev = portada.style.transform; portada.style.transform = 'none';
@@ -94,11 +96,14 @@
     zMax = 1.5 * Math.hypot(W, H) / M;
     const r = semilla(7), ent = (a, b) => a + Math.floor(r() * (b - a + 1));
     const ocupado = new Set(), reservado = new Set(), piezas = [];
-    const poner = cs => { piezas.push(cs); cs.forEach(([x, y]) => { ocupado.add(x + ',' + y); for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) reservado.add((x + dx) + ',' + (y + dy)); }); };
-    poner(trazo(7, false).map(([x, y]) => [cx - 3 + x, cy + y]));
-    const meta = 0.18 * cols * filas;
-    for (let k = 0; k < 40000 && ocupado.size < meta; k++) {
-      const p = pieza(r, ent), ox = ent(-6, cols + 2), oy = ent(-6, filas + 2);
+    // la densidad se cuenta sobre lo que se VE y se puede pintar (fuera de pantalla y bajo los textos no cuenta)
+    let dentro = 0, libresN = 0;
+    for (let x = 0; x < cols; x++) for (let y = 0; y < filas; y++) if (!prohibido(x, y)) libresN++;
+    const poner = cs => { piezas.push(cs); cs.forEach(([x, y]) => { ocupado.add(x + ',' + y); if (x >= 0 && x < cols && y >= 0 && y < filas) dentro++; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) reservado.add((x + dx) + ',' + (y + dy)); }); };
+    poner(trazo(5, false).map(([x, y]) => [cx - 2 + x, cy + y]));
+    const meta = 0.42 * libresN;
+    for (let k = 0; k < 60000 && dentro < meta; k++) {
+      const p = pieza(r, ent), ox = ent(-4, cols), oy = ent(-4, filas);
       const cs = p.map(([x, y]) => [ox + x, oy + y]);
       if (cs.some(([x, y]) => reservado.has(x + ',' + y) || prohibido(x, y))) continue;
       poner(cs);
@@ -109,7 +114,7 @@
     piezas.forEach((cs, n) => {
       const s = new Set(cs.map(c => c + '')), vistos = new Set();
       const d = Math.hypot(cs[0][0] - cx, cs[0][1] - cy) / Math.hypot(cols, filas);
-      const estilo = anima ? ` style="animation-delay:${n === 0 ? 0 : (0.2 + d * 0.9).toFixed(3)}s"` : ' style="animation:none"';
+      const estilo = (n === 0 ? ' class="eje"' : '') + (anima ? ` style="animation-delay:${n === 0 ? 0 : (0.2 + d * 0.9).toFixed(3)}s"` : ' style="animation:none"');
       cs.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0]).forEach(([x, y]) => {
         if (vistos.has(x + ',' + y)) return;
         let x1 = x; while (s.has((x1 + 1) + ',' + y)) x1++;
@@ -156,8 +161,14 @@
     const g = 1 - suave(clamp(u / 0.8));                 // 1 = portada, 0 = de frente
     const rotY = -17 * g + rx * 7, rotX = 5 * g - ry * 4, rotZ = 2.2 * g;
     pon(giro, 'transform', `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`);
-    pon(brillo, '--bx', `${(30 - rotY * 2.2).toFixed(1)}%`);
-    pon(brillo, '--bo', (0.55 + Math.min(0.45, Math.abs(rotY) / 30)).toFixed(3));
+    // la franja de luz cruza la pantalla mientras el móvil gira y otra vez en cada cambio de capítulo
+    let barrido = clamp(u / 0.85), fuerza = Math.sin(Math.PI * barrido) * 0.95;
+    for (let j = 1; j < pantallas.length; j++) {
+      const sc = clamp((x - (O + (j - 1) * D) + 0.32) / 0.45);
+      if (sc > 0 && sc < 1) { barrido = sc; fuerza = Math.sin(Math.PI * sc) * 0.6; }
+    }
+    pon(brillo, '--bx', `${(150 - 260 * barrido + rx * 12).toFixed(1)}%`);
+    pon(brillo, '--bo', fuerza.toFixed(3));
     pon(sombra, '--sx', `${(-rotY * 1.6).toFixed(1)}px`);
     pon(sombra, '--ss', (1 - Math.abs(rotY) / 90).toFixed(3));
 
@@ -182,6 +193,7 @@
     }
     const conPie = clamp((x - O + 0.1) / 0.2);
     pon(piesCaja, 'color', TINTAS[Math.max(0, cap)]);
+    pon(boton, '--fondo', FONDOS[Math.max(0, cap)]);
     pon(boton, 'opacity', conPie.toFixed(3));
     pon(barra, 'opacity', conPie.toFixed(3));
     boton.classList.toggle('activo', conPie > 0.5);
@@ -213,7 +225,12 @@
   }
   const despierta = () => { if (!corriendo && visible) { corriendo = true; requestAnimationFrame(bucle); } };
 
-  addEventListener('scroll', () => { leer(); despierta(); }, { passive: true });
+  // la cabecera se aparta en cuanto se entra en el escaparate y vuelve cuando la escena se suelta
+  function cabeceraSegun() {
+    const y = scrollY - sec.offsetTop;
+    if (cabecera) cabecera.classList.toggle('fuera', y > alto * 0.04 && y < sec.offsetHeight - alto * 1.02);
+  }
+  addEventListener('scroll', () => { leer(); cabeceraSegun(); despierta(); }, { passive: true });
   let espera = 0, anchoPrevio = innerWidth;
   addEventListener('resize', () => {
     clearTimeout(espera);
@@ -234,7 +251,7 @@
     else { activo = -1; leer(); despierta(); }
   })).observe(sec);
 
-  dibujarPatron(); leer(); actual = objetivo; pinta();
+  dibujarPatron(); leer(); actual = objetivo; pinta(); cabeceraSegun();
   if (document.fonts) document.fonts.ready.then(() => { dibujarPatron(); pinta(); });   // el titular ya mide lo que mide
   sec.pintarYa = () => { leer(); actual = objetivo; pinta(); };   // pinta el fotograma del scroll actual sin esperar (para revisarlo)
 })();
