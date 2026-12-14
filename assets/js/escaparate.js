@@ -142,7 +142,27 @@
     portada.style.transform = prev;
   }
 
+  // En el móvil (pantalla estrecha) la portada lleva el titular debajo del móvil; cuando se va, el móvil baja al
+  // centro del hueco que queda (entre arriba, donde la cabecera ya se ha escondido, y los textos de cada capítulo)
+  // y crece un poco. Se mide sin transformación y se aplica con transform: nada de recalcular el diseño al bajar.
+  const estrecho = matchMedia('(max-width: 760px)');
+  let llegada = { dy: 0, s: 1 };
+  function medirLlegada() {
+    llegada = { dy: 0, s: 1 };
+    if (!estrecho.matches) return;
+    const mr = movil.getBoundingClientRect(), r0 = escena.getBoundingClientRect();
+    const prevP = pies.map(e => e.style.transform); pies.forEach(e => { e.style.transform = 'none'; });
+    const techo = pies.map(e => e.getBoundingClientRect().top).filter(t => t > 0);
+    pies.forEach((e, k) => { e.style.transform = prevP[k]; });
+    const arriba = r0.top + 24, abajo = (techo.length ? Math.min(...techo) : r0.bottom) - 32;
+    const s = clamp((abajo - arriba) / mr.height, 1, 1.18);
+    // apoyado sobre los textos: baja todo lo que puede y lo que crece, crece hacia arriba
+    llegada = { dy: abajo - mr.height * s / 2 - (mr.top + mr.height / 2), s };
+  }
+
   function dibujarPatron() {
+    const prevM = movil.style.transform; movil.style.transform = 'none';
+    medirLlegada();
     encajar();
     const r0 = escena.getBoundingClientRect();
     W = r0.width; H = r0.height;
@@ -196,6 +216,7 @@
     });
     patron.innerHTML = svg;
     cache.delete(patron);
+      movil.style.transform = prevM;
   }
 
   // Lo que se escribe en el DOM solo se escribe si cambia (sin trabajo de estilo en fotogramas quietos)
@@ -237,6 +258,9 @@
     const g = 1 - suave(clamp(u / 0.8));                 // 1 = portada, 0 = de frente
     const rotY = -11 * g + rx * 5, rotX = 3.5 * g - ry * 3, rotZ = 1.2 * g;
     pon(giro, 'transform', `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`);
+    const lleg = suave(clamp(u / 0.5));
+    pon(movil, 'transform', llegada.dy || llegada.s !== 1
+      ? `translate3d(0, ${(llegada.dy * lleg).toFixed(1)}px, 0) scale(${lerp(1, llegada.s, lleg).toFixed(4)})` : 'none');
     // la franja de luz cruza la pantalla SOLO mientras el móvil pasa de girado a de frente, y discreta
     const barrido = clamp(u / 0.8), fuerza = Math.sin(Math.PI * barrido) * 0.7;
     pon(brillo, '--bx', `${(150 - 260 * barrido + rx * 12).toFixed(1)}%`);
@@ -251,7 +275,7 @@
       const entra = clamp((v + 0.05) / 0.2), sale = ultimoCap ? 1 : clamp((D - v - 0.05) / 0.2);
       pon(nombres[k], 'opacity', (entra * sale).toFixed(3));
       const recorrido = clamp((v + 0.3) / (D + 0.6));
-      pon(nombres[k], 'transform', `translate(calc(-50% + ${lerp(40, -40, recorrido).toFixed(2)}vw), -50%)`);
+      pon(nombres[k], 'transform', `translate(calc(-50% + ${lerp(40, -40, recorrido).toFixed(2)}vw), calc(-50% + ${(llegada.dy * lleg).toFixed(1)}px))`);   // detrás del móvil, también cuando baja
       if (k > 0) pon(fondos[k], 'opacity', clamp((v + 0.15) / 0.3).toFixed(3));
       const pe = clamp((v + 0.02) / 0.18), ps = ultimoCap ? 1 : clamp((D - v - 0.04) / 0.18);
       pon(pies[k], 'opacity', (pe * ps).toFixed(3));
@@ -334,5 +358,6 @@
 
   dibujarPatron(); leer(); actual = objetivo; escaner(); pinta(); cabeceraSegun();
   if (document.fonts) document.fonts.ready.then(() => { dibujarPatron(); pinta(); });   // el titular ya mide lo que mide
+  estrecho.addEventListener('change', () => { dibujarPatron(); pinta(); });   // al girar una tableta o estrechar la ventana
   sec.pintarYa = () => { leer(); actual = objetivo; pinta(); };   // pinta el fotograma del scroll actual sin esperar (para revisarlo)
 })();
