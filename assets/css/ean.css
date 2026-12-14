@@ -59,7 +59,7 @@ h1, h2, h3 { font-weight: 500; }
 .btn-chico { min-height: 40px; padding: 10px 16px; font-size: 15px; }
 
 /* ---------- Cabecera flotante + cinta ---------- */
-.cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; pointer-events: none; }
+.cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; row-gap: 12px; pointer-events: none; }
 .barra { pointer-events: auto; display: flex; align-items: center; gap: 22px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 8px 8px 8px 16px; }
 .barra .logo img { height: 22px; width: auto; }
 .barra nav { display: flex; gap: 18px; font-size: 15px; }
