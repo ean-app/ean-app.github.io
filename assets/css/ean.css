@@ -61,7 +61,7 @@ h1, h2, h3 { font-weight: 500; }
 
 /* ---------- Cabecera flotante + cinta ----------
    Un poco más grande que la de Tirus y con UNA salida clara: todo lo que se
-   toca en la cabecera acaba llevando a Descargar (la cinta también). El
+   toca en la cabecera acaba llevando a Descargar. La cinta solo se lee (no se pincha). El
    enlace de la sección en la que estás se marca con la raya verde: sabes
    dónde estás y cuánto queda, y eso tira de ti hacia abajo. */
 .cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; row-gap: 12px; pointer-events: none; }
@@ -74,10 +74,8 @@ h1, h2, h3 { font-weight: 500; }
 .barra nav a:hover::after, .barra nav a[aria-current="true"]::after { transform: scaleX(1); }
 .barra .btn-chico { min-height: 46px; padding: 12px 20px; font-size: 16px; }
 .barra .sep { width: 1px; height: 22px; background: var(--filete); }
-.cinta { display: block; text-decoration: none; pointer-events: auto; overflow: hidden; width: 0; min-width: 100%; background: var(--verde); color: var(--blanco); font-size: 13px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; transition: opacity .3s, transform .3s, background-color .2s; }
-.cinta:hover { background: var(--verde-hover); }
-.cinta:hover .cinta-pista { animation-play-state: paused; }
-.cinta.oculta { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+.cinta { display: block; pointer-events: none; user-select: none; overflow: hidden; width: 0; min-width: 100%; background: var(--verde); color: var(--blanco); font-size: 13px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; transition: opacity .3s, transform .3s, background-color .2s; }
+.cinta.oculta, .cabecera:has(.idioma[open]) .cinta { opacity: 0; transform: translateY(-8px); }  /* con el menú de idioma abierto la cinta se aparta: no se pisan */
 .cinta-pista { display: inline-flex; animation: cinta 26s linear infinite; }
 .cinta-pista span { display: inline-flex; align-items: center; gap: 30px; padding: 8px 30px 8px 0; }
 .cinta-pista img { width: 13px; height: 11px; }
@@ -89,8 +87,8 @@ h1, h2, h3 { font-weight: 500; }
 .hero .t-hero { max-width: 15em; margin: 0 auto; }
 .hero .lead { max-width: 34em; margin: 26px auto 0; }
 .hero-acciones { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 38px; flex-wrap: wrap; }
-.qr { display: flex; align-items: center; gap: 12px; text-align: left; font-size: 12px; color: var(--tinta-3); max-width: 190px; line-height: 1.35; }
-.qr img { width: 56px; height: 56px; }
+.qr { display: flex; align-items: center; gap: 14px; text-align: left; font-size: 13px; color: var(--tinta-3); max-width: 250px; line-height: 1.4; }
+.qr img { width: 96px; height: 96px; flex: none; }
 @media (max-width: 700px) { .qr { display: none; } }
 
 .platos { overflow-x: clip; position: relative; height: clamp(150px, 20vw, 250px); margin-top: 56px; }

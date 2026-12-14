@@ -59,7 +59,6 @@ PORTADA = [
     ('"inLanguage": "es"', '"inLanguage": "en"'),
     ('"description": "Escanea la compra en el súper, guarda tu nevera con sus fechas de caducidad y cocina con lo que caduca antes. Nevera compartida con tu casa."',
      '"description": "Scan your shopping at the supermarket, keep your fridge with its expiry dates and cook what expires first. One fridge shared with your household."'),
-    ('aria-label="Ya en Google Play. Gratis y sin anuncios. Descargar Ean"', 'aria-label="Now on Google Play. Free, no ads. Download Ean"'),
     ('YA EN GOOGLE PLAY', 'NOW ON GOOGLE PLAY'),
     ('ESCANEA, GUARDA Y COCINA', 'SCAN, STORE, COOK'),
     ('GRATIS Y SIN ANUNCIOS', 'FREE AND NO ADS'),
