@@ -73,39 +73,44 @@
 
 <main>
 
-  <!-- 1 · Portada -->
-  <section class="hero">
-    <div class="wrap entrada">
-      <h1 class="t-hero">Escanea en el súper.<br>Ean se acuerda de lo que caduca.</h1>
-      <p class="lead">Pasas el código de barras y el producto entra solo en tu nevera, con su fecha. Antes de que se ponga malo te avisa, y Barri te propone algo para cocinarlo.</p>
-      <div class="hero-acciones">
-        <a class="insignia" href="https://play.google.com/store/apps/details?id=com.ean.app"><img src="assets/img/google-play-es.png" alt="Disponible en Google Play" width="184" height="55"></a>
-        <div class="qr"><img src="assets/img/qr-ean.svg" alt="Código QR de Ean en Google Play" width="76" height="76"><p><b>¿Estás en el ordenador?</b><br>Escanéalo con el móvil y descárgala.</p></div>
+  <!-- 1 · Escaparate (estudiado de arcord.studio): el trazo del QR de Ean detrás del móvil; al bajar crece
+       hasta que todo es verde, el móvil se pone de frente y cada capítulo cambia el vídeo, el fondo y el nombre. -->
+  <section class="escaparate" id="escaparate">
+    <div class="esc-escena">
+      <div class="esc-fondos" aria-hidden="true"><i class="f-verde"></i><i class="f-noche"></i><i class="f-gris"></i><i class="f-blanco"></i></div>
+      <div class="esc-trazo" aria-hidden="true">
+        <svg class="t-ancho" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" data-vb="0 0 1600 900" data-o="800 270"><path d="M300 560V270H1080V610H1800"/></svg>
+        <svg class="t-alto" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice" data-vb="0 0 900 1600" data-o="450 430"><path d="M150 760V430H730V900H1100"/></svg>
       </div>
-    </div>
-
-    <div class="wrap aparece">
-      <div class="demo">
-        <div class="video" id="reproductor">
-          <video id="video" src="assets/video/ean-capitulo-1.mp4" poster="assets/video/ean-capitulo-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: cómo funciona Ean, de la lista de la compra al escáner"></video>
-          <div class="controles">
-            <button class="ctl" id="play" type="button" aria-label="Pausar">
-              <span class="dos" aria-hidden="true">
-                <svg class="uno" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg>
-                <svg class="otro" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
-              </span>
-            </button>
-            <button class="ctl ctl-negro" id="sonido" type="button" aria-pressed="false" aria-label="Sonido">
-              <span class="dos" aria-hidden="true">
-                <svg class="uno" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6"/></svg>
-                <svg class="otro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13"/></svg>
-              </span>
-              <span class="dos ctl-texto" aria-hidden="true"><span class="uno">Con sonido</span><span class="otro">Sin sonido</span></span>
-            </button>
-            <button class="ctl" id="pantalla" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      <div class="esc-nombres" aria-hidden="true"><span>Escanea</span><span>Tu nevera</span><span>Recetas</span><span>Imanes</span></div>
+      <div class="esc-movil" aria-hidden="true">
+        <div class="esc-giro">
+          <div class="esc-pantalla">
+            <div class="esc-p"><video src="assets/video/movil/0-inicio.mp4" poster="assets/video/movil/0-inicio.jpg" muted loop playsinline preload="auto"></video></div>
+            <div class="esc-p"><video src="assets/video/movil/1-escanea.mp4" poster="assets/video/movil/1-escanea.jpg" muted loop playsinline preload="auto"></video></div>
+            <div class="esc-p"><video src="assets/video/movil/2-nevera.mp4" poster="assets/video/movil/2-nevera.jpg" muted loop playsinline preload="metadata"></video></div>
+            <div class="esc-p"><video src="assets/video/movil/3-recetas.mp4" poster="assets/video/movil/3-recetas.jpg" muted loop playsinline preload="metadata"></video></div>
+            <div class="esc-p"><video src="assets/video/movil/4-imanes.mp4" poster="assets/video/movil/4-imanes.jpg" muted loop playsinline preload="metadata"></video></div>
           </div>
-          <div class="progreso" aria-hidden="true"><i id="avance"></i></div>
         </div>
+      </div>
+      <div class="esc-portada wrap entrada">
+        <div class="esc-texto">
+          <h1>Escanea en el súper.<br>Ean se acuerda de lo que caduca.</h1>
+          <p class="lead">Pasas el código de barras y el producto entra solo en tu nevera, con su fecha. Antes de que se ponga malo te avisa, y Barri te propone algo para cocinarlo.</p>
+        </div>
+        <div class="hero-acciones">
+          <a class="insignia" href="https://play.google.com/store/apps/details?id=com.ean.app"><img src="assets/img/google-play-es.png" alt="Disponible en Google Play" width="184" height="55"></a>
+          <div class="qr"><img src="assets/img/qr-ean.svg" alt="Código QR de Ean en Google Play" width="76" height="76"><p><b>¿Estás en el ordenador?</b><br>Escanéalo con el móvil y descárgala.</p></div>
+        </div>
+      </div>
+      <div class="esc-pies wrap">
+        <div class="esc-pie"><p class="esc-num">01 / 04</p><h2>Escanea</h2><p>Pasas el código y el producto entra en el carrito, con su fecha si el envase la trae.</p></div>
+        <div class="esc-pie"><p class="esc-num">02 / 04</p><h2>Tu nevera</h2><p>Lo que compras, colocado en su balda. Lo que caduca antes, a la vista.</p></div>
+        <div class="esc-pie"><p class="esc-num">03 / 04</p><h2>Recetas</h2><p>Barri cocina con lo que tienes y empieza por lo que se va a estropear.</p></div>
+        <div class="esc-pie"><p class="esc-num">04 / 04</p><h2>Imanes</h2><p>Decora la puerta de tu nevera. Los imanes se ganan usando la app.</p></div>
+        <a class="esc-boton" href="https://play.google.com/store/apps/details?id=com.ean.app">Descargar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="esc-barra" aria-hidden="true"><i></i></div>
       </div>
     </div>
   </section>
@@ -341,22 +346,6 @@
 </footer>
 
 <script>
-  // Vídeo: pausa, sonido, pantalla completa y la raya del tiempo. Activar el sonido NO reinicia el vídeo:
-  // sigue donde estaba. Los iconos y el texto de cada botón están los dos dentro y solo se cruzan.
-  const video = document.getElementById('video'), sonido = document.getElementById('sonido'), play = document.getElementById('play');
-  const pintarPlay = () => { play.classList.toggle('pausado', video.paused); play.setAttribute('aria-label', video.paused ? 'Reproducir' : 'Pausar'); };
-  play.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
-  video.addEventListener('play', pintarPlay); video.addEventListener('pause', pintarPlay);
-  sonido.addEventListener('click', () => {
-    video.muted = !video.muted;
-    if (!video.muted && video.paused) video.play();
-    sonido.setAttribute('aria-pressed', String(!video.muted));
-  });
-  document.getElementById('pantalla').addEventListener('click', () => {
-    if (video.requestFullscreen) video.requestFullscreen(); else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-  });
-  const avance = document.getElementById('avance');
-  (function raya() { if (video.duration) avance.style.transform = `scaleX(${video.currentTime / video.duration})`; requestAnimationFrame(raya); })();
   // La cinta se esconde al bajar
   const cinta = document.getElementById('cinta');
   addEventListener('scroll', () => cinta.classList.toggle('oculta', scrollY > 80), { passive: true });
@@ -380,6 +369,7 @@
   const puntos = document.getElementById('puntos'); let n = 0;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { n = (n + 1) % 4; puntos.textContent = '.'.repeat(n); }, 400);
 </script>
+<script src="assets/js/escaparate.js" defer></script>
 <script src="assets/js/web.js" defer></script>
 </body>
 </html>

@@ -34,7 +34,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 120px; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-body { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 18px; line-height: 1.4; color: var(--tinta); background: var(--blanco); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 18px; line-height: 1.4; color: var(--tinta); background: var(--blanco); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -90,9 +90,6 @@ h1, h2, h3 { font-weight: 500; }
 @media (max-width: 960px) { .barra nav, .barra .sep, .barra .ayuda { display: none; } .barra { gap: 12px; } }
 
 /* ---------- Portada ---------- */
-.hero { padding-top: 170px; text-align: center; position: relative; }
-.hero .t-hero { max-width: 15em; margin: 0 auto; }
-.hero .lead { max-width: 34em; margin: 26px auto 0; }
 .hero-acciones { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 38px; flex-wrap: wrap; }
 .qr { display: flex; align-items: center; gap: 16px; text-align: left; }
 .qr img { width: 76px; height: 76px; flex: none; }
@@ -103,32 +100,66 @@ h1, h2, h3 { font-weight: 500; }
 @media (max-width: 700px) { .qr { display: none; } }
 
 
-.demo { position: relative; max-width: 980px; margin: 72px auto 0; border: 1px solid var(--filete); box-shadow: var(--sombra); }
-.video { position: relative; overflow: hidden; background: var(--gris); }
-.video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-/* Controles como los de Tirus, pero rectos: salen al pasar por encima. Van a la
-   derecha y no al centro porque abajo en el centro van los subtítulos del vídeo. */
-.controles { position: absolute; right: 16px; bottom: 18px; transform: translateY(8px); display: flex; gap: 4px; padding: 5px; background: var(--blanco); box-shadow: var(--sombra); opacity: 0; transition: opacity .25s, transform .25s; }
-.video:hover .controles, .video:focus-within .controles { opacity: 1; transform: none; }
-@media (hover: none) { .controles { opacity: 1; transform: none; } }
-.ctl { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; height: 40px; padding: 0 10px; font-size: 15px; font-weight: 500; color: var(--tinta); transition: background-color .2s; }
-.ctl:hover { background: var(--gris); }
-.ctl svg { width: 18px; height: 18px; }
-.ctl-negro { background: var(--tinta); color: var(--blanco); padding: 0 16px; }
-.ctl-negro:hover { background: #000; }
-/* Dos estados apilados en la misma caja: el botón mide siempre lo del más ancho y no salta al cambiar.
-   .uno es el estado de partida (sin sonido / reproduciendo) y .otro el contrario. */
-.dos { display: grid; place-items: center; }
-.dos > * { grid-area: 1 / 1; transition: opacity .22s ease, transform .22s ease; }
-.dos > .otro { opacity: 0; transform: scale(.6); }
-[aria-pressed="true"] .dos > .uno, .pausado .dos > .uno { opacity: 0; transform: scale(.6); }
-[aria-pressed="true"] .dos > .otro, .pausado .dos > .otro { opacity: 1; transform: none; }
-.ctl-texto { place-items: center start; }
-.ctl-texto > .otro { transform: translateY(8px); }
-[aria-pressed="true"] .ctl-texto > .uno { transform: translateY(-8px); }
-
-.progreso { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(23, 23, 24, .12); }
-.progreso i { display: block; height: 100%; background: var(--verde); transform: scaleX(0); transform-origin: left; }
+/* ---------- Escaparate (estudiado de arcord.studio) ----------
+   Una escena fija mientras se recorren unas seis pantallas de scroll. Arriba, la portada en blanco con el
+   TRAZO del QR de Ean en verde y el móvil girado encima; al bajar, el trazo crece desde detrás del móvil
+   hasta que todo es verde (se amplía su viewBox, así que el borde siempre sale nítido), el móvil se pone de
+   frente y empiezan los capítulos: el vídeo sube dentro del móvil, el fondo se funde con el siguiente color de
+   la app y el nombre gigante cruza por detrás. Todo con transform y opacity, calculado en escaparate.js. */
+.escaparate { position: relative; height: calc(100svh + 520svh); }
+.esc-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--blanco); --mh: min(calc(100svh - 300px), 620px); }
+.esc-fondos i { position: absolute; inset: 0; opacity: 0; }
+.f-verde { background: var(--verde); } .f-noche { background: var(--verde-noche); } .f-gris { background: var(--gris); } .f-blanco { background: var(--blanco); }
+.esc-trazo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.esc-trazo path { fill: none; stroke: var(--verde); stroke-width: 170; stroke-linecap: butt; stroke-linejoin: miter; }
+.t-alto { display: none; }
+@media (max-aspect-ratio: 1/1) { .t-ancho { display: none; } .t-alto { display: block; } }
+.esc-nombres span { position: absolute; left: 50%; top: calc(124px + var(--mh) / 2); white-space: nowrap; font-size: clamp(96px, 16vw, 280px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; opacity: 0; transform: translate(-50%, -50%); will-change: transform, opacity; }
+.esc-nombres span:nth-child(1) { color: var(--verde-noche); }
+.esc-nombres span:nth-child(2) { color: var(--verde); }
+.esc-nombres span:nth-child(3) { color: var(--tinta); }
+.esc-nombres span:nth-child(4) { color: var(--verde); }
+/* El móvil: la caja de fuera fija la perspectiva y la de dentro gira. Marco negro, pantalla con el vídeo. */
+.esc-movil { position: absolute; left: 50%; top: 124px; width: calc(var(--mh) * .4494 + 20px); height: calc(var(--mh) + 20px); margin-left: calc((var(--mh) * .4494 + 20px) / -2); perspective: 1800px; }
+.esc-giro { position: absolute; inset: 0; border-radius: 34px; background: var(--tinta); padding: 10px; transform-origin: 50% 50%; will-change: transform;
+  box-shadow: 0 2px 0 1px #2c2c2e inset, 0 40px 80px -30px rgba(12, 45, 39, .55), 0 18px 30px -18px rgba(23, 23, 24, .5); }
+.esc-giro::after { content: ""; position: absolute; left: 50%; top: 18px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #000; box-shadow: 0 0 0 2px #1f1f21; }
+.esc-pantalla { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 25px; background: var(--blanco); }
+.esc-p { position: absolute; inset: 0; transform: translate3d(0, 102%, 0); will-change: transform; }
+.esc-p:first-child { transform: none; }
+.esc-p video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Portada: titular abajo a la izquierda, insignia y QR abajo a la derecha (como arcord) */
+.esc-portada { position: absolute; left: 0; right: 0; bottom: clamp(28px, 5svh, 56px); display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; will-change: transform, opacity; }
+.esc-texto { max-width: min(34em, calc(50vw - var(--mh) * .225 - 96px)); }
+.esc-portada h1 { font-size: clamp(28px, 2.7vw, 42px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 500; }
+.esc-portada .lead { margin-top: 14px; font-size: 16px; max-width: 30em; }
+.esc-portada .hero-acciones { margin: 0; flex-wrap: nowrap; gap: 24px; }
+/* Pies de cada capítulo, con la barra de avance */
+.esc-pies { position: absolute; left: 0; right: 0; bottom: clamp(28px, 5svh, 56px); height: 120px; pointer-events: none; }
+.esc-pie { position: absolute; left: 0; bottom: 18px; max-width: 26em; opacity: 0; will-change: transform, opacity; }
+.esc-pie h2 { font-size: 26px; letter-spacing: -0.02em; margin: 6px 0 6px; }
+.esc-pie p { margin: 0; font-size: 15px; line-height: 1.45; }
+.esc-num { font-size: 12px !important; letter-spacing: .12em; font-weight: 700; opacity: .7; }
+.esc-pie:nth-child(1) { color: var(--verde-noche); } .esc-pie:nth-child(2) { color: var(--blanco); }
+.esc-pie:nth-child(3), .esc-pie:nth-child(4) { color: var(--tinta); }
+.esc-boton { position: absolute; right: 0; bottom: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; font-size: 15px; font-weight: 500; text-decoration: none; color: inherit; border: 1.5px solid currentColor; opacity: 0; pointer-events: none; transition: background-color .2s, color .2s; }
+.esc-boton svg { width: 18px; height: 18px; }
+.esc-boton.activo { pointer-events: auto; }
+.esc-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor; opacity: 0; }
+.esc-barra i { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
+@media (max-width: 760px) {
+  .esc-escena { --mh: min(46svh, 520px); }
+  .esc-texto { max-width: none; }
+  .esc-movil { top: 112px; }
+  .esc-nombres span { top: calc(112px + var(--mh) / 2); font-size: 23vw; }
+  .esc-portada { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .esc-portada h1 { font-size: 27px; }
+  .esc-portada .lead { font-size: 15px; margin-top: 10px; }
+  .esc-portada .insignia img { height: 46px; width: auto; }
+  .esc-pie h2 { font-size: 22px; }
+  .esc-boton { display: none; }
+}
+@media (max-width: 760px) and (max-height: 700px) { .esc-portada .lead { display: none; } }
 
 /* ---------- Secciones ---------- */
 .sec { padding: clamp(96px, 11vw, 150px) 0 0; }
