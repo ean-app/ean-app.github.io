@@ -32,7 +32,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 body { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 18px; line-height: 1.4; color: var(--tinta); background: var(--blanco); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img, video { display: block; max-width: 100%; height: auto; }
@@ -74,7 +74,6 @@ h1, h2, h3 { font-weight: 500; }
 .barra nav a:hover::after, .barra nav a[aria-current="true"]::after { transform: scaleX(1); }
 .barra .btn-chico { min-height: 46px; padding: 12px 20px; font-size: 16px; }
 .barra .sep { width: 1px; height: 22px; background: var(--filete); }
-.barra .idioma { font-size: 15px; color: var(--tinta-3); padding-right: 10px; }
 .cinta { display: block; text-decoration: none; pointer-events: auto; overflow: hidden; width: 0; min-width: 100%; background: var(--verde); color: var(--blanco); font-size: 13px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; transition: opacity .3s, transform .3s, background-color .2s; }
 .cinta:hover { background: var(--verde-hover); }
 .cinta:hover .cinta-pista { animation-play-state: paused; }
@@ -83,7 +82,7 @@ h1, h2, h3 { font-weight: 500; }
 .cinta-pista span { display: inline-flex; align-items: center; gap: 30px; padding: 8px 30px 8px 0; }
 .cinta-pista img { width: 13px; height: 11px; }
 @keyframes cinta { to { transform: translateX(-50%); } }
-@media (max-width: 960px) { .barra nav, .barra .sep, .barra .ayuda, .barra .idioma { display: none; } .barra { gap: 16px; } }
+@media (max-width: 960px) { .barra nav, .barra .sep, .barra .ayuda { display: none; } .barra { gap: 12px; } }
 
 /* ---------- Portada ---------- */
 .hero { padding-top: 170px; text-align: center; position: relative; }
@@ -94,7 +93,7 @@ h1, h2, h3 { font-weight: 500; }
 .qr img { width: 56px; height: 56px; }
 @media (max-width: 700px) { .qr { display: none; } }
 
-.platos { position: relative; height: clamp(150px, 20vw, 250px); margin-top: 56px; }
+.platos { overflow-x: clip; position: relative; height: clamp(150px, 20vw, 250px); margin-top: 56px; }
 .platos img { position: absolute; width: clamp(150px, 19vw, 250px); bottom: -40px; }
 .platos .p1 { left: 50%; margin-left: calc(clamp(150px, 19vw, 250px) * -1.85); bottom: -70px; z-index: 1; }
 .platos .p2 { left: 50%; margin-left: calc(clamp(150px, 19vw, 250px) * -0.5); bottom: -20px; z-index: 3; }
@@ -346,3 +345,21 @@ h1, h2, h3 { font-weight: 500; }
 .insignia img { height: 56px; width: auto; }
 .cierre .insignia { margin-top: 30px; }
 .platos img { mix-blend-mode: multiply; }  /* el fondo casi blanco de la foto se funde con la página */
+
+/* La flecha de Descargar baja y sube mientras el ratón está encima */
+.btn .flecha { transform-box: fill-box; }
+.btn:hover .flecha, .btn:focus-visible .flecha { animation: flecha-baja .9s ease-in-out infinite; }
+@keyframes flecha-baja { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+
+/* Idioma: el mundo de Lucide y un menú recto, como las hojas de la app */
+.idioma { position: relative; }
+.idioma summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 10px; font-size: 15px; font-weight: 500; color: var(--tinta-2); transition: background-color .2s, color .2s; }
+.idioma summary::-webkit-details-marker { display: none; }
+.idioma summary svg { width: 18px; height: 18px; }
+.idioma summary:hover, .idioma[open] summary { color: var(--tinta); background: var(--gris); }
+.idioma-menu { position: absolute; right: 0; top: calc(100% + 10px); min-width: 170px; display: grid; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); }
+.idioma-menu a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; font-size: 15px; text-decoration: none; color: var(--tinta-2); }
+.idioma-menu a + a { border-top: 1px solid var(--filete); }
+.idioma-menu a:hover { background: var(--gris); color: var(--tinta); }
+.idioma-menu a[aria-current] { color: var(--tinta); font-weight: 500; }
+.idioma-menu svg { width: 16px; height: 16px; color: var(--verde); }

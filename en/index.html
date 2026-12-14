@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ean, the fridge app: scan your groceries and cook what expires first</title>
+  <meta name="description" content="Ean is a free Android app. Scan your shopping at the supermarket, it goes into your fridge with its expiry date, and Barri suggests recipes with what expires first. One fridge shared with your household.">
+  <link rel="canonical" href="https://ean-app.github.io/en/">
+  <meta name="theme-color" content="#00B56B">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/icono_app_ean.png">
+  <meta property="og:title" content="Ean, the fridge app">
+  <meta property="og:description" content="Scan your shopping, Ean remembers what expires and Barri cooks with what you have.">
+  <meta property="og:image" content="https://ean-app.github.io/assets/img/og.png">
+  <meta property="og:url" content="https://ean-app.github.io/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Ean",
+    "alternateName": "Ean app",
+    "operatingSystem": "Android",
+    "applicationCategory": "LifestyleApplication",
+    "inLanguage": "en",
+    "description": "Scan your shopping at the supermarket, keep your fridge with its expiry dates and cook what expires first. One fridge shared with your household.",
+    "url": "https://ean-app.github.io/en/",
+    "image": "https://ean-app.github.io/assets/img/icono_app_ean.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "author": { "@type": "Person", "name": "Lander Martínez Sanz" }
+  }
+  </script>
+  <link rel="preload" href="../assets/fonts/space-grotesk-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" hreflang="es" href="https://ean-app.github.io/">
+  <link rel="alternate" hreflang="en" href="https://ean-app.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://ean-app.github.io/">
+  <link rel="stylesheet" href="../assets/css/ean.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="barra">
+    <a class="logo" href="./" aria-label="Ean, home"><img src="../assets/img/ean_base_negro.svg" alt="Ean" width="60" height="22"></a>
+    <nav aria-label="Main">
+      <a href="#how-it-works">How it works</a>
+      <a href="#your-data">Your data</a>
+      <a href="#free">Free</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="sep" aria-hidden="true"></span>
+    <a class="ayuda" href="mailto:eanapp.hola@gmail.com">Help</a>
+    <a class="btn btn-verde btn-chico" href="#download">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path class="flecha" d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>Download
+    </a>
+    <details class="idioma">
+      <summary aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>EN</summary>
+      <div class="idioma-menu">
+        <a href="../" lang="es" hreflang="es">Español</a>
+        <a href="./" lang="en" hreflang="en" aria-current="true">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></a>
+      </div>
+    </details>
+  </div>
+  <a class="cinta" id="cinta" href="#download" aria-label="Coming soon to Google Play. Free, no ads. Go to download">
+    <div class="cinta-pista" aria-hidden="true">
+      <span>COMING SOON TO GOOGLE PLAY <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>FREE AND NO ADS <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>COMING SOON TO GOOGLE PLAY <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>FREE AND NO ADS <img src="../assets/img/isotipo_blanco.svg" alt=""></span>
+      <span>COMING SOON TO GOOGLE PLAY <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>FREE AND NO ADS <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>COMING SOON TO GOOGLE PLAY <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>FREE AND NO ADS <img src="../assets/img/isotipo_blanco.svg" alt=""></span>
+    </div>
+  </a>
+</header>
+
+<main>
+
+  <!-- 1 · Portada -->
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="t-hero">Scan at the supermarket.<br>Ean remembers what expires.</h1>
+      <p class="lead">Scan the barcode and the product goes straight into your fridge, with its date. Ean tells you before it goes off, and Barri suggests something to cook with it.</p>
+      <div class="hero-acciones">
+        <a class="insignia" href="#download"><img src="../assets/img/google-play-es.png" alt="Disponible en Google Play" width="184" height="55"></a>
+        <div class="qr"><img src="../assets/img/qr-web.svg" alt="QR code for the Ean website" width="56" height="56"><span>On a computer? Scan it and carry on on your phone.</span></div>
+      </div>
+    </div>
+
+    <div class="platos" aria-hidden="true">
+            <img class="p1" src="../assets/img/plato-ensalada-caprese.webp" alt="" width="560" height="560">
+      <img class="p2" src="../assets/img/plato-tortilla-de-patatas.webp" alt="" width="560" height="560">
+      <img class="p3" src="../assets/img/plato-tostadas-aguacate-huevo.webp" alt="" width="560" height="560">
+    </div>
+
+    <div class="wrap">
+      <div class="demo">
+        <div class="demo-cabeza">
+          <img src="../assets/img/ean_base_verde.svg" alt="Ean" width="49" height="18">
+          <button class="sonido" id="sonido" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="onda" d="M16 9l5 6M21 9l-5 6"/></svg>
+            <span>Sound on</span>
+          </button>
+        </div>
+        <video id="video" src="../assets/video/ean-capitulo-1.mp4" poster="../assets/video/ean-capitulo-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: how Ean works, from the shopping list to the scanner"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · El problema -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-cabeza aparece">
+        <h2 class="t-sec">Food lives in your fridge, until you forget it.</h2>
+        <p class="texto-gris">The yogurt at the back, Tuesday's chicken, half an onion. By the time you remember, it's for the bin, and you buy it again.</p>
+      </div>
+      <div class="mural aparece" aria-hidden="true">
+        <img class="tarjeta" src="../assets/img/tarjeta-yogur.webp" alt="" style="left:6%;top:16%">
+        <img class="tarjeta" src="../assets/img/tarjeta-pollo.webp" alt="" style="left:22%;top:44%">
+        <div class="papel" style="left:40%;top:10%">Don't eat the cheese, it's for Sunday.<small>Ane, 2 days ago</small></div>
+        <img class="tarjeta" src="../assets/img/tarjeta-leche.webp" alt="" style="left:58%;top:38%">
+        <img class="tarjeta" src="../assets/img/tarjeta-tomates.webp" alt="" style="left:76%;top:12%">
+        <img class="tarjeta" src="../assets/img/tarjeta-lechuga.webp" alt="" style="left:84%;top:52%">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Cómo funciona -->
+  <section class="sec" id="how-it-works">
+    <div class="wrap">
+      <div class="ficha-grande aparece">
+        <h2 class="t-card">Scan as usual. Ean does the rest.</h2>
+        <p class="texto-gris">It reads the barcode and the date on the pack, puts it on its shelf, ticks it off your list and warns you in time.</p>
+        <div class="paneles">
+          <div class="panel panel-foto" role="img" aria-label="A hand holds a pack of yogurts up to the phone camera in the dairy aisle">
+            <span class="pildora">You scan the code</span>
+          </div>
+          <div class="panel panel-gris">
+            <span class="pildora">Ean sorts it out</span>
+            <div class="reparto">
+              <div class="origen">
+                <img src="../assets/img/producto-yogur.webp" alt="">
+                <div>Greek yogurt<small>Hacendado, 4 × 125 g</small></div>
+              </div>
+              <svg viewBox="0 0 64 220" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 110 H20 V24 H64" fill="none" stroke="#00B56B" stroke-width="2"/>
+                <path d="M0 110 H20 V82 H64" fill="none" stroke="#F59E0B" stroke-width="2"/>
+                <path d="M0 110 H20 V140 H64" fill="none" stroke="#0C2D27" stroke-width="2"/>
+                <path d="M0 110 H20 V198 H64" fill="none" stroke="#71717A" stroke-width="2"/>
+              </svg>
+              <ul>
+                <li>Fridge, dairy shelf <span class="etq etq-verde">SAVED</span></li>
+                <li>Expires 18 Dec, read from the pack <span class="etq etq-ambar">4 DAYS</span></li>
+                <li>Ticked off your Mercadona list <span class="etq etq-negra">LIST</span></li>
+                <li>Idea: tzatziki with the cucumber <span class="etq etq-gris">BARRI</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Lo que tienes y lo que caduca -->
+  <section class="sec">
+    <div class="wrap carrusel-sec">
+      <div class="aparece">
+        <h2 class="t-sec">Know what you have.<br>And what expires first.</h2>
+        <p class="texto-gris">Your fridge and your cupboard, drawn shelf by shelf. What needs eating comes first, in red, and everyone at home sees the same.</p>
+        <div class="flechas">
+          <button type="button" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="carrusel" id="carrusel">
+        <figure class="diapo"><img class="pantalla" src="../assets/img/pantalla-nevera.webp" alt="The virtual fridge open, with products on their shelves" loading="lazy"><p>Open a door and see what's on each shelf.</p></figure>
+        <figure class="diapo"><img class="pantalla" src="../assets/img/pantalla-home.webp" alt="Ean home screen with what expires soon" loading="lazy"><p>What expires first, as soon as you open it.</p></figure>
+        <figure class="diapo"><img class="pantalla" src="../assets/img/pantalla-agenda.webp" alt="Calendar with what expires each day of the month" loading="lazy"><p>Your calendar: what expires each day.</p></figure>
+        <figure class="diapo"><img class="pantalla" src="../assets/img/pantalla-lista.webp" alt="Shopping list with a photo of each product" loading="lazy"><p>One list per supermarket, ticked off as you scan.</p></figure>
+        <figure class="diapo"><img class="pantalla" src="../assets/img/pantalla-receta.webp" alt="Spanish omelette recipe with ingredients and steps" loading="lazy"><p>Recipes with what you have, and a timer.</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Tus datos -->
+  <section class="sec" id="your-data">
+    <div class="wrap datos-sec">
+      <div class="aparece">
+        <h2 class="t-sec">Your fridge is yours.</h2>
+        <a class="btn btn-borde btn-chico" href="privacy/">Read exactly what is stored</a>
+        <div class="avisos" aria-hidden="true">
+          <div class="aviso-n"><img src="../assets/img/barri-none.webp" alt=""><div>Today, 18:00<small>Whole milk expires tomorrow. What should I cook?</small></div></div>
+          <div class="aviso-n"><img src="../assets/img/barri-chef.webp" alt=""><div>Yesterday, 20:15<small>Enjoy your meal! You used 3 things from the fridge.</small></div></div>
+        </div>
+      </div>
+      <ul class="ticks aparece">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg>The camera reads the barcode and the date on the phone itself. No photo is stored or sent.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg>What you don't eat (allergies, intolerances, diet) stays on your phone. It only travels with the recipe you ask for, so the recipe respects it.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg>Your fridge is stored on servers in the European Union, and only your household sees it.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg>No ads, and no data sold to anyone.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg>Delete your account whenever you like, in the app or on this website, and everything goes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 · Para quién -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-cabeza aparece">
+        <div>
+          <h2 class="t-sec">For your weekly shop.</h2>
+          <p class="texto-gris" style="margin-top:14px">Whether you live alone, as a couple or in a shared flat.</p>
+          <a class="insignia" href="#download" style="margin-top:22px"><img src="../assets/img/google-play-es.png" alt="Disponible en Google Play" width="184" height="55"></a>
+        </div>
+        <p class="texto-gris">One fridge for the whole household. If one of you buys milk, the other doesn't buy it again, and everyone can keep a shelf for their own things.</p>
+      </div>
+      <div class="dos-fotos aparece">
+        <div class="foto-super"><img src="../assets/img/pantalla-casa.webp" alt="Your home screen: who lives here and how to invite" loading="lazy"></div>
+        <div class="foto-icono" aria-hidden="true"><div class="muelle"><span></span><img src="../assets/img/icono_app_ean.png" alt=""><span></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Banda: lo que caduca esta semana -->
+  <section class="banda">
+    <div class="wrap">
+      <div class="sec-cabeza aparece">
+        <h2 class="t-sec">See what expires this week, at a glance.</h2>
+        <p class="texto-gris">Stick a calendar on your fridge door. Green is fine, amber is getting close, red is for today.</p>
+      </div>
+      <div class="calendarios aparece">
+        <div class="cal">
+          <div class="cal-cabeza"><span>TODAY</span><span class="chapa">2</span></div>
+          <div class="cal-cuerpo cal-dia">
+            <strong>14</strong><span>Sunday, December</span>
+            <ul class="cal-lista"><li>Greek yogurt <b style="color:var(--rojo)">Today</b></li><li>Chicken breast <b style="color:var(--rojo)">Today</b></li></ul>
+          </div>
+        </div>
+        <div class="cal">
+          <div class="cal-cabeza"><span>THIS WEEK</span><span class="chapa">6</span></div>
+          <div class="cal-cuerpo">
+            <div class="sem"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              <b class="u-r hoy">14</b><b class="u-a">15</b><b>16</b><b class="u-a">17</b><b class="u-v">18</b><b>19</b><b class="u-v">20</b></div>
+            <ul class="cal-lista"><li>Whole milk <b>Tomorrow</b></li><li>Tomatoes <b>Wednesday</b></li></ul>
+          </div>
+        </div>
+        <div class="cal">
+          <div class="cal-cabeza"><span>DECEMBER</span><span class="chapa">11</span></div>
+          <div class="cal-cuerpo">
+            <div class="mes"><i class="u-g"></i><i></i><i class="u-g"></i><i></i><i></i><i class="u-v"></i><i></i><i></i><i class="u-v"></i><i></i><i></i><i class="u-a"></i><i></i><i class="u-r hoy"></i><i class="u-a"></i><i></i><i class="u-a"></i><i class="u-v"></i><i></i><i class="u-v"></i><i></i><i></i><i class="u-v"></i><i></i><i></i><i></i><i class="u-v"></i><i></i><i></i><i></i><i></i></div>
+            <div class="leyenda"><span style="--c:var(--verde)">Plenty of time</span><span style="--c:var(--ambar)">Soon</span><span style="--c:var(--rojo)">Today</span><span style="--c:var(--tinta-3)">Forgotten</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Why I made Ean. PROVISIONAL TEXT: Lander has to write or approve it -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="autor aparece">
+        <h2 class="t-card">Why I made Ean</h2>
+        <blockquote>At home something always ended up in the bin without anyone noticing. It wasn't carelessness, nobody remembers what's at the back of the fridge. I wanted an app that fills itself while I shop, without writing anything down. I designed it as my final degree project.</blockquote>
+        <div class="firma"><img src="../assets/img/barri-chef.webp" alt="">Lander, designer of Ean</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · Gratis -->
+  <section class="sec precio-sec" id="free">
+    <div class="wrap">
+      <h2 class="t-sec aparece">Free to start.<br>Free to keep.</h2>
+      <div class="precios aparece">
+        <div class="precio">
+          <h3>Ean</h3>
+          <div class="cifra">€0<small>forever</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>Unlimited scanning<small>With the date from the pack when it is printed</small></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>Fridge, cupboard and lists<small>Shared with your household</small></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>Barri's recipes<small>Up to 15 a day with AI, and his notebook of 67 with no limit</small></span></li>
+          </ul>
+        </div>
+        <div class="precio destacada">
+          <h3>What you won’t find</h3>
+          <div class="cifra">0<small>small print</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>No ads<small>Not now, not later</small></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>Your data is not for sale<small>To anyone, for anything</small></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>No card needed<small>Sign up with your email and that’s it</small></span></li>
+          </ul>
+        </div>
+      </div>
+      <a class="insignia aparece" href="#download" style="margin-top:32px"><img src="../assets/img/google-play-es.png" alt="Disponible en Google Play" width="184" height="55"></a>
+      <p class="nota-precio">For Android 8 or later. You need an account to keep your fridge and share it.</p>
+    </div>
+  </section>
+
+  <!-- 10 · Preguntas -->
+  <section class="sec" id="faq">
+    <div class="wrap preguntas">
+      <h2>Questions</h2>
+      <div>
+        <details open><summary>What is Ean?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></svg></summary><p>An Android app that puts your fridge on your phone. Scan what you buy, it is saved with its expiry date, it warns you before it goes off and it suggests recipes with what you have. The app is in Spanish for now.</p></details>
+        <details><summary>How does it know when something expires?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></svg></summary><p>If the code on the pack carries the date, it reads it from there. If the date is printed, it reads it with the camera. If neither works, it estimates it from the type of product and tells you it is approximate. You can change it whenever you like.</p></details>
+        <details><summary>Does it work offline?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></svg></summary><p>Yes. Your fridge and your lists live on your phone. With no signal it recognises what you have bought before, and you can type in the rest. When the connection comes back it syncs on its own.</p></details>
+        <details><summary>Is it free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></svg></summary><p>Yes, and there are no ads. AI recipes are limited to 15 a day per person, and Barri's notebook has no limit.</p></details>
+        <details><summary>Which AI does it use and what does it see?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></svg></summary><p>Recipes are written by Google Gemini and dish photos are made by Magnific. They see the ingredients, what you don't eat and what you ask for in the form. Never your email or your name. It can make mistakes, so check the allergens before cooking.</p></details>
+        <details><summary>How do I share the fridge?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></svg></summary><p>From the fridge, tap the people icon and send an invitation to whoever lives with you. Once they join, you both see the same fridge, the same cupboard and the same lists.</p></details>
+        <details><summary>Do I need an account?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></svg></summary><p>Yes, with your email and a password. That way your fridge isn't lost if you change phones, and you can share it.</p></details>
+        <details><summary>Is there an iPhone version?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></svg></summary><p>Only Android for now.</p></details>
+        <details><summary>Who is Barri?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></svg></summary><p>Ean's mascot, a barcode who loves cooking with whatever there is. He speaks his own language ("bip bip") and the app translates. He earns outfits as you use the app.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · Cierre -->
+  <section class="cierre" id="download">
+    <div class="wrap">
+      <h2 class="t-hero aparece">Open the fridge knowing what to cook.</h2>
+      <a class="insignia" href="#download"><img src="../assets/img/google-play-es.png" alt="Disponible en Google Play" width="184" height="55"></a>
+    </div>
+    <div class="escena" aria-hidden="true">
+      <img class="plato pi" src="../assets/img/plato-macarrones-bolonesa.webp" alt="" loading="lazy">
+      <img class="plato pd" src="../assets/img/plato-salmon-horno-patatas.webp" alt="" loading="lazy">
+      <div class="telefono"><div class="pantalla"><img src="../assets/img/barri_cocinando.webp" alt="" loading="lazy"><p>Cooking<span id="puntos">...</span></p></div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap pie-cols">
+    <p class="legal">Final degree project by Lander Martínez Sanz. BA in Graphic Design, IDArte (Vitoria-Gasteiz), 2025/26. Supervisor: Ohiane Romarate.<br><br>Product data from <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, ODbL licence.</p>
+    <div><h4>Ean</h4><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#your-data">Your data</a></li><li><a href="#free">Free</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="mailto:eanapp.hola@gmail.com">eanapp.hola@gmail.com</a></li><li><a href="privacy/">Privacy</a></li><li><a href="delete-account/">Delete my account</a></li></ul></div>
+    <div><h4>Language</h4><ul><li><a href="../" lang="es" hreflang="es">Español</a></li><li><a href="./" hreflang="en">English</a></li></ul></div>
+    <div><h4>Project</h4><ul><li>IDArte, 2026</li></ul></div>
+  </div>
+  <div class="marca-gigante"><img src="../assets/img/ean_base_verde.svg" alt="Ean" width="143" height="53"></div>
+</footer>
+
+<script>
+  // Sonido del vídeo
+  const video = document.getElementById('video'), sonido = document.getElementById('sonido');
+  sonido.addEventListener('click', () => {
+    video.muted = !video.muted;
+    if (!video.muted) { video.currentTime = 0; video.play(); }
+    sonido.setAttribute('aria-pressed', String(!video.muted));
+    sonido.querySelector('span').textContent = video.muted ? 'Sound on' : 'Sound off';
+    document.getElementById('onda').setAttribute('d', video.muted ? 'M16 9l5 6M21 9l-5 6' : 'M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13');
+  });
+  // La cinta se esconde al bajar
+  const cinta = document.getElementById('cinta');
+  addEventListener('scroll', () => cinta.classList.toggle('oculta', scrollY > 80), { passive: true });
+  // La sección en la que estás se marca en la barra
+  const enlaces = [...document.querySelectorAll('.barra nav a')];
+  const secciones = enlaces.map(a => document.querySelector(a.getAttribute('href')));
+  const marcar = () => {
+    const y = scrollY + innerHeight * 0.35;
+    let actual = -1;
+    secciones.forEach((sec, i) => { if (sec && sec.offsetTop <= y) actual = i; });
+    if (actual >= 0 && secciones[actual].offsetTop + secciones[actual].offsetHeight < y) actual = -1;
+    enlaces.forEach((a, i) => { if (i === actual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', marcar, { passive: true }); marcar();
+  // Carrusel
+  const carrusel = document.getElementById('carrusel');
+  document.querySelectorAll('.flechas button').forEach(b => b.addEventListener('click', () => {
+    carrusel.scrollBy({ left: Number(b.dataset.dir) * (carrusel.firstElementChild.offsetWidth + 14), behavior: 'smooth' });
+  }));
+  // Puntos de "Cocinando", como en la app
+  const puntos = document.getElementById('puntos'); let n = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { n = (n + 1) % 4; puntos.textContent = '.'.repeat(n); }, 400);
+  // Aparecer al entrar en pantalla
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+</script>
+<script src="../assets/js/web.js" defer></script>
+</body>
+</html>

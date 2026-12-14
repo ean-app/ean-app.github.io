@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete my account, Ean</title>
+  <meta name="description" content="How to delete your Ean account and everything you have stored.">
+  <meta name="theme-color" content="#00B56B">
+  <link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+  <link rel="alternate" hreflang="es" href="https://ean-app.github.io/borrar-cuenta/">
+  <link rel="alternate" hreflang="en" href="https://ean-app.github.io/en/delete-account/">
+  <link rel="alternate" hreflang="x-default" href="https://ean-app.github.io/borrar-cuenta/">
+  <link rel="stylesheet" href="../../assets/css/ean.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="barra">
+    <a class="logo" href="../" aria-label="Ean, home"><img src="../../assets/img/ean_base_negro.svg" alt="Ean" width="60" height="22"></a>
+    <nav aria-label="Main">
+      <a href="../#how-it-works">How it works</a>
+      <a href="../#your-data">Your data</a>
+      <a href="../#free">Free</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+    <span class="sep" aria-hidden="true"></span>
+    <a class="ayuda" href="mailto:eanapp.hola@gmail.com">Help</a>
+    <a class="btn btn-verde btn-chico" href="../#download">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path class="flecha" d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>Download
+    </a>
+    <details class="idioma">
+      <summary aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>EN</summary>
+      <div class="idioma-menu">
+        <a href="../../borrar-cuenta/" lang="es" hreflang="es">Español</a>
+        <a href="./" lang="en" hreflang="en" aria-current="true">English<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main class="pagina">
+  <div class="contenedor">
+    <aside class="indice" aria-label="On this page">
+      <p class="versalitas" style="color:var(--verde-oscuro)">Your account</p>
+      <ol>
+        <li><a href="#que-se-borra">What is deleted</a></li>
+        <li><a href="#borrar">Delete my account</a></li>
+        <li><a href="../privacy/">Privacy</a></li>
+      </ol>
+    </aside>
+    <article class="texto">
+      <h1>Delete my account</h1>
+      <p class="entradilla">You can also do it in the app: Perfil, Tu cuenta, Borrar mi cuenta (Profile, Your account, Delete my account).</p>
+
+      <h2 id="que-se-borra">What is deleted</h2>
+      <ul>
+        <li>Your account, your email and your name.</li>
+        <li>Your fridge, your cupboard and your shopping lists.</li>
+        <li>If you share a household and you were the owner, it passes to the person who has been in it longest. If you lived alone, the whole household is deleted.</li>
+      </ul>
+      <p>It is deleted right away and cannot be undone. If you have the app on a phone, uninstall it afterwards so nothing is left on it.</p>
+
+      <h2 id="borrar">Delete my account</h2>
+      <form class="ficha" id="formulario" novalidate>
+        <div class="campo">
+          <label for="correo">Email</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label for="contrasena">Password</label>
+          <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+        </div>
+        <label class="casilla"><input type="checkbox" id="entiendo" required><span>I understand that everything is deleted and it cannot be undone.</span></label>
+        <button class="boton boton-rojo" type="submit" id="boton">Delete my account</button>
+        <p class="aviso" id="aviso" role="status" hidden></p>
+      </form>
+      <p class="aviso aviso-ok" id="hecho" role="status" hidden>Your account has been deleted. Thanks for trying Ean. You can uninstall the app whenever you like.</p>
+      <p class="nota" style="margin-top:24px">Forgot your password? Ask for a new one in the app: Entrar, "¿Has olvidado la contraseña?" (Sign in, Forgot your password?).</p>
+    </article>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="wrap pie-cols">
+    <p class="legal">Final degree project by Lander Martínez Sanz. BA in Graphic Design, IDArte (Vitoria-Gasteiz), 2025/26. Supervisor: Ohiane Romarate.<br><br>Product data from <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, ODbL licence.</p>
+    <div><h4>Ean</h4><ul><li><a href="../#how-it-works">How it works</a></li><li><a href="../#your-data">Your data</a></li><li><a href="../#free">Free</a></li><li><a href="../#faq">FAQ</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="mailto:eanapp.hola@gmail.com">eanapp.hola@gmail.com</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../delete-account/">Delete my account</a></li></ul></div>
+    <div><h4>Language</h4><ul><li><a href="../../borrar-cuenta/" lang="es" hreflang="es">Español</a></li><li><a href="./" hreflang="en">English</a></li></ul></div>
+    <div><h4>Project</h4><ul><li>IDArte, 2026</li></ul></div>
+  </div>
+  <div class="marca-gigante"><img src="../../assets/img/ean_base_verde.svg" alt="Ean" width="143" height="53"></div>
+</footer>
+
+<script type="module">
+  import { supabase, avisar, textoDeError } from "../../assets/js/cuenta.js";
+  const form = document.getElementById("formulario");
+  const boton = document.getElementById("boton");
+  const aviso = document.getElementById("aviso");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    aviso.hidden = true;
+    const email = form.correo.value.trim();
+    const password = form.contrasena.value;
+    if (!email || !password) return avisar(aviso, "error", "Type your email and your password.");
+    if (!document.getElementById("entiendo").checked) return avisar(aviso, "error", "Tick the box to confirm you want to delete it.");
+    boton.disabled = true; boton.textContent = "Deleting…";
+    try {
+      const entrada = await supabase.auth.signInWithPassword({ email, password });
+      if (entrada.error) throw entrada.error;
+      const borrado = await supabase.rpc("delete_my_account");
+      if (borrado.error) throw borrado.error;
+      await supabase.auth.signOut({ scope: "local" });
+      form.hidden = true;
+      document.getElementById("hecho").hidden = false;
+    } catch (err) {
+      avisar(aviso, "error", textoDeError(err));
+      boton.disabled = false; boton.textContent = "Delete my account";
+    }
+  });
+</script>
+<script src="../../assets/js/web.js" defer></script>
+</body>
+</html>

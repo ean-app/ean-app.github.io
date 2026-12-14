@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /nueva-contrasena/
+Disallow: /en/new-password/
 
 Sitemap: https://ean-app.github.io/sitemap.xml
