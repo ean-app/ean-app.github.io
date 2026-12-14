@@ -243,19 +243,24 @@ document.querySelectorAll('details.idioma').forEach(menu => {
     h.querySelector('.cal-sem').textContent = DIAS[hoy.getDay()];
   });
 
-  // El escaneo en cuatro pasos: se van encendiendo uno detrás de otro, y la línea verde avanza entre ellos
-  const proceso = document.querySelector('[data-proceso]');
-  if (proceso) {
-    const pasos = [...proceso.children];
-    const DURA = [2600, 2600, 2400, 3200];
-    let paso = 0, t = 0, visible = false;
-    const pon = n => pasos.forEach((li, k) => { li.classList.toggle('activo', k === n); li.classList.toggle('hecho', k < n); });
-    const sigue = () => {
-      clearTimeout(t);
-      if (!visible || quieto) return;
-      t = setTimeout(() => { paso = (paso + 1) % (pasos.length + 1); if (paso === pasos.length) { pasos.forEach(li => { li.classList.remove('activo'); li.classList.add('hecho'); }); } else pon(paso); sigue(); }, paso === pasos.length ? 1800 : DURA[paso]);
-    };
-    if (quieto) pasos.forEach(li => li.classList.add('hecho'));
-    new IntersectionObserver(([en]) => { const antes = visible; visible = en.isIntersecting; if (visible && !antes && !quieto) { paso = 0; pon(0); } sigue(); }, { threshold: .3 }).observe(proceso);
-  }
+  // Las preguntas se abren y se cierran con su altura, no de golpe
+  document.querySelectorAll('.preguntas details').forEach(d => {
+    const s = d.querySelector('summary'), cuerpo = d.querySelector(':scope > p');
+    if (!s || !cuerpo) return;
+    let anim = null;
+    s.addEventListener('click', e => {
+      if (quieto) return;
+      e.preventDefault();
+      if (anim) anim.cancel();
+      const abrir = !d.open;
+      if (abrir) d.open = true;
+      const alto = cuerpo.scrollHeight;
+      const mb = getComputedStyle(cuerpo).marginTop;
+      anim = cuerpo.animate(abrir
+        ? [{ height: '0px', opacity: 0, marginTop: '0px' }, { height: alto + 'px', opacity: 1, marginTop: mb }]
+        : [{ height: alto + 'px', opacity: 1, marginTop: mb }, { height: '0px', opacity: 0, marginTop: '0px' }],
+        { duration: 260, easing: 'cubic-bezier(.4,0,.2,1)' });
+      anim.onfinish = () => { anim = null; if (!abrir) d.open = false; };
+    });
+  });
 })();
