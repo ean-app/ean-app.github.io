@@ -63,34 +63,30 @@
       </div>
     </details>
   </div>
-  <div class="cinta" id="cinta" aria-hidden="true">
-    <div class="cinta-pista">
-      <span>NOW ON GOOGLE PLAY <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>FREE AND NO ADS <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>SCAN, STORE, COOK <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>NOW ON GOOGLE PLAY <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>FREE AND NO ADS <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>SCAN, STORE, COOK <img src="../assets/img/isotipo_blanco.svg" alt=""></span>
-      <span>NOW ON GOOGLE PLAY <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>FREE AND NO ADS <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>SCAN, STORE, COOK <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>NOW ON GOOGLE PLAY <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>FREE AND NO ADS <img src="../assets/img/isotipo_blanco.svg" alt=""></span><span>SCAN, STORE, COOK <img src="../assets/img/isotipo_blanco.svg" alt=""></span>
-    </div>
-  </div>
 </header>
 
 <main>
 
-  <!-- 1 · Escaparate (estudiado de arcord.studio): el trazo del QR de Ean detrás del móvil; al bajar crece
-       hasta que todo es verde, el móvil se pone de frente y cada capítulo cambia el vídeo, el fondo y el nombre. -->
+  <!-- 1 · Escaparate (estudiado de arcord.studio): el patrón del QR de Ean detrás del móvil; al bajar se
+       acerca hasta que todo es verde, el móvil se pone de frente y cada capítulo cambia el vídeo, el fondo y el nombre. -->
   <section class="escaparate" id="escaparate">
     <div class="esc-escena">
       <div class="esc-fondos" aria-hidden="true"><i class="f-verde"></i><i class="f-noche"></i><i class="f-gris"></i><i class="f-blanco"></i></div>
-      <div class="esc-trazo" aria-hidden="true">
-        <svg class="t-ancho" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" data-vb="0 0 1600 900" data-o="800 270"><path d="M300 560V270H1080V610H1800"/></svg>
-        <svg class="t-alto" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice" data-vb="0 0 900 1600" data-o="450 430"><path d="M150 760V430H730V900H1100"/></svg>
-      </div>
+      <svg class="esc-patron" aria-hidden="true"></svg>
       <div class="esc-nombres" aria-hidden="true"><span>Scan</span><span>Your fridge</span><span>Recipes</span><span>Magnets</span></div>
       <div class="esc-movil" aria-hidden="true">
+        <div class="esc-sombra"></div>
         <div class="esc-giro">
+          <div class="esc-canto"></div>
+          <div class="esc-frente">
           <div class="esc-pantalla">
             <div class="esc-p"><video src="../assets/video/movil/0-inicio.mp4" poster="../assets/video/movil/0-inicio.jpg" muted loop playsinline preload="auto"></video></div>
             <div class="esc-p"><video src="../assets/video/movil/1-escanea.mp4" poster="../assets/video/movil/1-escanea.jpg" muted loop playsinline preload="auto"></video></div>
             <div class="esc-p"><video src="../assets/video/movil/2-nevera.mp4" poster="../assets/video/movil/2-nevera.jpg" muted loop playsinline preload="metadata"></video></div>
             <div class="esc-p"><video src="../assets/video/movil/3-recetas.mp4" poster="../assets/video/movil/3-recetas.jpg" muted loop playsinline preload="metadata"></video></div>
             <div class="esc-p"><video src="../assets/video/movil/4-imanes.mp4" poster="../assets/video/movil/4-imanes.jpg" muted loop playsinline preload="metadata"></video></div>
+          </div>
+          <i class="esc-camara"></i><i class="esc-brillo"></i>
           </div>
         </div>
       </div>
@@ -346,9 +342,6 @@
 </footer>
 
 <script>
-  // La cinta se esconde al bajar
-  const cinta = document.getElementById('cinta');
-  addEventListener('scroll', () => cinta.classList.toggle('oculta', scrollY > 80), { passive: true });
   // La sección en la que estás se marca en la barra
   const enlaces = [...document.querySelectorAll('.barra nav a')];
   const secciones = enlaces.map(a => document.querySelector(a.getAttribute('href')));

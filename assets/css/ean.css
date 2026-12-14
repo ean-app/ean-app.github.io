@@ -9,6 +9,7 @@
 @font-face { font-family: "Space Grotesk"; font-weight: 400; font-display: swap; src: url("../fonts/space-grotesk-regular.woff2") format("woff2"); }
 @font-face { font-family: "Space Grotesk"; font-weight: 500; font-display: swap; src: url("../fonts/space-grotesk-medium.woff2") format("woff2"); }
 @font-face { font-family: "Space Grotesk"; font-weight: 600; font-display: swap; src: url("../fonts/space-grotesk-semibold.woff2") format("woff2"); }
+@font-face { font-family: "Murs Gothic"; font-weight: 400; font-display: swap; src: url("../fonts/murs-gothic-widedark.woff2") format("woff2"); }   /* titular grande de la marca (OFL) */
 @font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("../fonts/space-grotesk-bold.woff2") format("woff2"); }
 
 :root {
@@ -59,9 +60,9 @@ h1, h2, h3 { font-weight: 500; }
 .btn-borde:hover, .btn-borde:active { background: var(--gris); }
 .btn-chico { min-height: 40px; padding: 10px 16px; font-size: 15px; }
 
-/* ---------- Cabecera flotante + cinta ----------
+/* ---------- Cabecera flotante ----------
    Un poco más grande que la de Tirus y con UNA salida clara: todo lo que se
-   toca en la cabecera acaba llevando a Descargar. La cinta solo se lee (no se pincha). El
+   toca en la cabecera acaba llevando a Descargar. El
    enlace de la sección en la que estás se marca con la raya verde: sabes
    dónde estás y cuánto queda, y eso tira de ti hacia abajo. */
 .cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; row-gap: 12px; pointer-events: none; }
@@ -81,12 +82,6 @@ h1, h2, h3 { font-weight: 500; }
 .barra nav a:hover::after, .barra nav a[aria-current="true"]::after { transform: scaleX(1); }
 .barra .btn-chico { min-height: 46px; padding: 12px 20px; font-size: 16px; }
 .barra .sep { width: 1px; height: 22px; background: var(--filete); }
-.cinta { position: relative; z-index: 1; display: block; pointer-events: none; user-select: none; overflow: hidden; width: 0; min-width: 100%; background: var(--verde); color: var(--blanco); font-size: 13px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; transition: opacity .3s, transform .3s, background-color .2s; }
-.cinta.oculta { opacity: 0; transform: translateY(-8px); }
-.cinta-pista { display: inline-flex; animation: cinta 26s linear infinite; }
-.cinta-pista span { display: inline-flex; align-items: center; gap: 30px; padding: 8px 30px 8px 0; }
-.cinta-pista img { width: 13px; height: 11px; }
-@keyframes cinta { to { transform: translateX(-50%); } }
 @media (max-width: 960px) { .barra nav, .barra .sep, .barra .ayuda { display: none; } .barra { gap: 12px; } }
 
 /* ---------- Portada ---------- */
@@ -102,64 +97,79 @@ h1, h2, h3 { font-weight: 500; }
 
 /* ---------- Escaparate (estudiado de arcord.studio) ----------
    Una escena fija mientras se recorren unas seis pantallas de scroll. Arriba, la portada en blanco con el
-   TRAZO del QR de Ean en verde y el móvil girado encima; al bajar, el trazo crece desde detrás del móvil
-   hasta que todo es verde (se amplía su viewBox, así que el borde siempre sale nítido), el móvil se pone de
-   frente y empiezan los capítulos: el vídeo sube dentro del móvil, el fondo se funde con el siguiente color de
-   la app y el nombre gigante cruza por detrás. Todo con transform y opacity, calculado en escaparate.js. */
+   PATRÓN del QR de Ean en verde (piezas sueltas de un módulo de grueso, con un módulo de aire entre ellas)
+   y el móvil en el centro; al bajar, la cámara se acerca a la pieza que hay detrás del móvil hasta que todo
+   es verde (se estrecha el viewBox, así que el borde siempre sale nítido), el móvil se pone de frente y
+   empiezan los capítulos: el vídeo sube dentro del móvil, el fondo se funde con el siguiente color de la app
+   y el nombre gigante, en Murs Gothic, cruza por detrás. Solo transform, opacity y el viewBox (escaparate.js). */
 .escaparate { position: relative; height: calc(100svh + 520svh); }
-.esc-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--blanco); --mh: min(calc(100svh - 320px), 600px); }
+.esc-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--blanco);
+  --mh: min(calc(100svh - 150px), 760px); --mw: calc(var(--mh) * .474); --my: calc(50svh + 34px); }
 .esc-fondos i { position: absolute; inset: 0; opacity: 0; }
 .f-verde { background: var(--verde); } .f-noche { background: var(--verde-noche); } .f-gris { background: var(--gris); } .f-blanco { background: var(--blanco); }
-.esc-trazo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.esc-trazo path { fill: none; stroke: var(--verde); stroke-width: 170; stroke-linecap: butt; stroke-linejoin: miter; }
-.t-alto { display: none; }
-@media (max-aspect-ratio: 1/1) { .t-ancho { display: none; } .t-alto { display: block; } }
-.esc-nombres span { position: absolute; left: 50%; top: calc(144px + var(--mh) / 2); white-space: nowrap; font-size: clamp(96px, 16vw, 280px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; opacity: 0; transform: translate(-50%, -50%); will-change: transform, opacity; }
+.esc-patron { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--verde); shape-rendering: crispEdges; }
+.esc-patron rect { animation: modulo .3s steps(2, jump-end) both; }
+@keyframes modulo { from { opacity: 0; } to { opacity: 1; } }
+.esc-nombres span { position: absolute; left: 50%; top: var(--my); white-space: nowrap; font-family: "Murs Gothic", "Space Grotesk", sans-serif; font-weight: 400; font-size: clamp(72px, 11.5vw, 210px); letter-spacing: 0; line-height: 1; opacity: 0; transform: translate(-50%, -50%); will-change: transform, opacity; }
 .esc-nombres span:nth-child(1) { color: var(--verde-noche); }
 .esc-nombres span:nth-child(2) { color: var(--verde); }
 .esc-nombres span:nth-child(3) { color: var(--tinta); }
 .esc-nombres span:nth-child(4) { color: var(--verde); }
-/* El móvil: la caja de fuera fija la perspectiva y la de dentro gira. Marco negro, pantalla con el vídeo. */
-.esc-movil { position: absolute; left: 50%; top: 144px; width: calc(var(--mh) * .4494 + 20px); height: calc(var(--mh) + 20px); margin-left: calc((var(--mh) * .4494 + 20px) / -2); perspective: 1800px; }
-.esc-giro { position: absolute; inset: 0; border-radius: 34px; background: var(--tinta); padding: 10px; transform-origin: 50% 50%; will-change: transform;
-  box-shadow: 0 2px 0 1px #2c2c2e inset, 0 40px 80px -30px rgba(12, 45, 39, .55), 0 18px 30px -18px rgba(23, 23, 24, .5); }
-.esc-giro::after { content: ""; position: absolute; left: 50%; top: 18px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #000; box-shadow: 0 0 0 2px #1f1f21; }
-.esc-pantalla { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 25px; background: var(--blanco); }
+/* El móvil, en 3D de verdad: el frente (cristal negro y pantalla) delante y el CANTO detrás, hecho de capas
+   finas apiladas en profundidad (escaparate.js las crea), como un Pixel de 8,9 mm. El tono de cada capa
+   dibuja el aluminio redondeado: oscuro en los bordes, una luz en el centro del grosor. */
+.esc-movil { position: absolute; left: 50%; top: var(--my); width: var(--mw); height: var(--mh); margin: calc(var(--mh) / -2) 0 0 calc(var(--mw) / -2); perspective: 2400px; perspective-origin: 50% 40%; }
+.esc-giro { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; --r: calc(var(--mh) * .062); }
+.esc-canto { position: absolute; inset: 0; transform-style: preserve-3d; }
+.esc-canto i { position: absolute; inset: 0; border-radius: var(--r); background: var(--c); transform: translateZ(var(--z)); }
+.esc-canto i.boton::before, .esc-canto i.boton::after { content: ""; position: absolute; right: -2px; width: 4px; border-radius: 2px; background: inherit; }
+.esc-canto i.boton::before { top: 19%; height: 6%; }
+.esc-canto i.boton::after { top: 29%; height: 12%; }
+.esc-frente { position: absolute; inset: 0; border-radius: var(--r); background: #0b0b0c; transform: translateZ(1px); padding: calc(var(--mh) * .0227);
+  box-shadow: inset 0 0 0 1.5px #3b3b3e, inset 0 0 0 3px #111113; }
+.esc-pantalla { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--r) - var(--mh) * .0227); background: var(--blanco); }
+.esc-camara { position: absolute; left: 50%; top: calc(var(--mh) * .036); width: calc(var(--mh) * .016); height: calc(var(--mh) * .016); margin-left: calc(var(--mh) * -.008); border-radius: 50%; background: #050506; box-shadow: 0 0 0 2px #1a1a1c; }
+.esc-brillo { position: absolute; inset: 0; border-radius: var(--r); pointer-events: none; background: linear-gradient(118deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 26%, rgba(255,255,255,0) 42%); background-size: 200% 100%; background-position: var(--bx, 30%) 0; opacity: var(--bo, .8); mix-blend-mode: screen; }
+.esc-sombra { position: absolute; left: 6%; right: 6%; bottom: -5%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(12,45,39,.30), rgba(12,45,39,0)); transform: translate3d(var(--sx, 0), 0, 0) scaleX(var(--ss, 1)); will-change: transform; }
 .esc-p { position: absolute; inset: 0; transform: translate3d(0, 102%, 0); will-change: transform; }
 .esc-p:first-child { transform: none; }
 .esc-p video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Portada: titular abajo a la izquierda, insignia y QR abajo a la derecha (como arcord) */
 .esc-portada { position: absolute; left: 0; right: 0; bottom: clamp(28px, 5svh, 56px); display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; will-change: transform, opacity; }
-.esc-texto { max-width: min(34em, calc(50vw - var(--mh) * .225 - 96px)); }
-.esc-portada h1 { font-size: clamp(28px, 2.7vw, 42px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 500; }
-.esc-portada .lead { margin-top: 14px; font-size: 16px; max-width: 30em; }
-.esc-portada .hero-acciones { margin: 0; flex-wrap: nowrap; gap: 24px; }
+.esc-texto { max-width: min(30em, calc(50vw - var(--mw) / 2 - var(--margen) - 60px)); }
+.esc-portada h1 { font-size: clamp(26px, 2.5vw, 38px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 500; }
+.esc-portada .lead { margin-top: 14px; font-size: 16px; }
+.esc-portada .hero-acciones { margin: 0; flex-direction: column; align-items: flex-start; gap: 18px; max-width: calc(50vw - var(--mw) / 2 - var(--margen) - 60px); }
 /* Pies de cada capítulo, con la barra de avance */
 .esc-pies { position: absolute; left: 0; right: 0; bottom: clamp(28px, 5svh, 56px); height: 120px; pointer-events: none; }
-.esc-pie { position: absolute; left: 0; bottom: 18px; max-width: 26em; opacity: 0; will-change: transform, opacity; }
-.esc-pie h2 { font-size: 26px; letter-spacing: -0.02em; margin: 6px 0 6px; }
+.esc-pie { position: absolute; left: var(--margen); bottom: 18px; max-width: min(24em, calc(50vw - var(--mw) / 2 - var(--margen) - 60px)); opacity: 0; will-change: transform, opacity; }
+.esc-pie h2 { font-size: 24px; letter-spacing: -0.02em; margin: 6px 0 6px; }
 .esc-pie p { margin: 0; font-size: 15px; line-height: 1.45; }
 .esc-num { font-size: 12px !important; letter-spacing: .12em; font-weight: 700; opacity: .7; }
 .esc-pie:nth-child(1) { color: var(--verde-noche); } .esc-pie:nth-child(2) { color: var(--blanco); }
 .esc-pie:nth-child(3), .esc-pie:nth-child(4) { color: var(--tinta); }
-.esc-boton { position: absolute; right: 0; bottom: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; font-size: 15px; font-weight: 500; text-decoration: none; color: inherit; border: 1.5px solid currentColor; opacity: 0; pointer-events: none; transition: background-color .2s, color .2s; }
+.esc-boton { position: absolute; right: var(--margen); bottom: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; font-size: 15px; font-weight: 500; text-decoration: none; color: inherit; border: 1.5px solid currentColor; opacity: 0; pointer-events: none; transition: background-color .2s, color .2s; }
 .esc-boton svg { width: 18px; height: 18px; }
 .esc-boton.activo { pointer-events: auto; }
-.esc-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor; opacity: 0; }
+.esc-barra { position: absolute; left: var(--margen); right: var(--margen); bottom: 0; height: 2px; opacity: 0; }
+.esc-barra::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .2; }
 .esc-barra i { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
+@media (max-width: 1100px) {
+  .esc-escena { --mh: min(calc(100svh - 360px), 600px); --my: calc(108px + var(--mh) / 2); }
+  .esc-portada .hero-acciones { flex-direction: row; align-items: center; max-width: none; }
+  .esc-texto, .esc-pie { max-width: 30em; }
+}
 @media (max-width: 760px) {
-  .esc-escena { --mh: min(46svh, 520px); }
-  .esc-texto { max-width: none; }
-  .esc-movil { top: 112px; }
-  .esc-nombres span { top: calc(112px + var(--mh) / 2); font-size: 23vw; }
-  .esc-portada { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .esc-portada h1 { font-size: 27px; }
+  .esc-escena { --mh: min(calc(100svh - 400px), 470px); --my: calc(96px + var(--mh) / 2); }
+  .esc-nombres span { font-size: 17vw; }
+  .esc-portada { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .esc-portada h1 { font-size: 25px; }
   .esc-portada .lead { font-size: 15px; margin-top: 10px; }
   .esc-portada .insignia img { height: 46px; width: auto; }
-  .esc-pie h2 { font-size: 22px; }
+  .esc-pie h2 { font-size: 21px; }
   .esc-boton { display: none; }
 }
-@media (max-width: 760px) and (max-height: 700px) { .esc-portada .lead { display: none; } }
+@media (max-width: 760px) and (max-height: 720px) { .esc-portada .lead { display: none; } .esc-escena { --mh: min(calc(100svh - 300px), 470px); } }
 
 /* ---------- Secciones ---------- */
 .sec { padding: clamp(96px, 11vw, 150px) 0 0; }
@@ -321,22 +331,24 @@ h1, h2, h3 { font-weight: 500; }
 @media (max-width: 860px) { .pie-cols { grid-template-columns: 1fr 1fr; } .pie-cols > :first-child { grid-column: 1 / -1; } }
 
 /* Aparecer al hacer scroll (sin JS no se oculta nada) */
-/* Entradas (web.js): un bloque espera invisible hasta que entra en pantalla y entonces sus títulos barajan
-   letras, sus textos parpadean y sus imágenes destellan. Si web.js no llegara a cargar, a los 3 s todo se
+/* Entradas (web.js): un bloque espera invisible hasta que entra en pantalla y entonces sus títulos suben,
+   sus textos aparecen y sus imágenes cargan. Si web.js no llegara a cargar, a los 3 s todo se
    ve igual: nunca se queda nada escondido. */
 .js .aparece:not(.visto), .js .entrada:not(.visto) { opacity: 0; }
 .js:not(.anima) .aparece, .js:not(.anima) .entrada { animation: seguro 0s 3s forwards; }
 @keyframes seguro { to { opacity: 1; } }
 .letra.barajando { position: relative; -webkit-text-fill-color: transparent; }
 .letra.barajando::before { content: attr(data-g); position: absolute; left: 0; top: 0; -webkit-text-fill-color: currentColor; }
-.destello { animation: destello .76s both; }
-@keyframes destello {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  6.6% { opacity: .55; animation-timing-function: steps(1, end); }
-  13.2% { opacity: .1; animation-timing-function: steps(1, end); }
-  21.1% { opacity: .8; animation-timing-function: steps(1, end); }
-  27.6% { opacity: .3; animation-timing-function: cubic-bezier(.39, .575, .565, 1); }
-  100% { opacity: 1; }
+/* Entradas (Lander, 14/12: "que parezcan cargas, no errores"): los títulos suben palabra a palabra desde
+   detrás de su línea, los textos aparecen con un fundido corto y las imágenes CARGAN de arriba abajo en cinco
+   tramos, como una imagen que llega por la red. Todo con el mismo ritmo, ninguno al azar. */
+.palabra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.palabra > span { display: inline-block; animation: sube .75s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes sube { from { transform: translateY(105%); } to { transform: none; } }
+.aparece-texto { animation: aparece .6s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes aparece { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.carga { animation: carga .5s steps(5, jump-end) both; }
+@keyframes carga { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 }
 
 /* ---------- Cabecera y pie de las páginas de texto ---------- */

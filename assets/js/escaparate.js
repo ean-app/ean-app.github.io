@@ -2,19 +2,22 @@
 //
 // La escena se queda fija (sticky) mientras se baja unas cinco pantallas. Todo sale de UNA cifra, x: cuántas
 // pantallas llevas bajadas dentro de la sección, suavizada para que el movimiento no vaya a saltos.
-//   · Apertura (0 → O): el trazo verde del QR crece desde detrás del móvil hasta llenar la pantalla (se amplía
-//     el viewBox alrededor de un punto que está debajo del móvil, así que el borde sale nítido a cualquier
-//     tamaño), el fondo pasa a verde liso, el titular se va y el móvil, que estaba girado, se pone de frente.
+//   · Apertura (0 → O): la cámara se acerca al patrón del QR por la pieza que hay detrás del móvil hasta que
+//     un módulo llena la pantalla (se estrecha el viewBox, así que el borde siempre sale nítido), el fondo pasa
+//     a verde liso, el titular se va y el móvil, un poco girado, se pone de frente.
 //   · Capítulos (O + k·D): el vídeo nuevo sube dentro del móvil, el fondo se funde con el color siguiente de la
 //     app y el nombre gigante cruza por detrás, de derecha a izquierda; abajo, su pie y la barra de avance.
-// Solo transform, opacity y el viewBox: nada que obligue a recolocar la página. Solo suena (se reproduce) el
-// vídeo que se ve; con la sección fuera de pantalla no se calcula nada y los vídeos se paran.
+// El patrón es el de la marca (patron_qr.py, 24/11): trazos, esquinas, escalones, ojos y visores de un módulo
+// de grueso, nunca un cuadrado suelto y siempre un módulo de aire entre piezas. Con semilla fija: sale igual
+// en cada visita. No pisa el titular, la insignia ni el QR. Al llegar, sus piezas cargan desde el móvil hacia fuera.
+// Solo transform, opacity y el viewBox. Solo se reproduce el vídeo que se ve; fuera de pantalla no se calcula nada.
 (() => {
   const sec = document.getElementById('escaparate');
   if (!sec) return;
   const $ = s => sec.querySelector(s), $$ = s => [...sec.querySelectorAll(s)];
-  const escena = $('.esc-escena'), fondos = $$('.esc-fondos i'), trazo = $('.esc-trazo'), svgs = $$('.esc-trazo svg');
-  const nombres = $$('.esc-nombres span'), giro = $('.esc-giro'), pantallas = $$('.esc-p');
+  const escena = $('.esc-escena'), fondos = $$('.esc-fondos i'), patron = $('.esc-patron');
+  const nombres = $$('.esc-nombres span'), movil = $('.esc-movil'), giro = $('.esc-giro'), canto = $('.esc-canto');
+  const brillo = $('.esc-brillo'), sombra = $('.esc-sombra'), pantallas = $$('.esc-p');
   const videos = pantallas.map(p => p.querySelector('video'));
   const portada = $('.esc-portada'), pies = $$('.esc-pie'), piesCaja = $('.esc-pies');
   const boton = $('.esc-boton'), barra = $('.esc-barra'), barraI = barra.firstElementChild;
@@ -25,49 +28,138 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const suave = t => t * t * (3 - 2 * t);
-  const enEntrada = t => t * t * t;
+
+  // ---- el canto del móvil: capas finas apiladas hacia atrás (5,8 % del alto, como un Pixel de 8,9 mm).
+  // El tono de cada capa dibuja el aluminio redondeado: oscuro en los bordes, una luz en el centro del grosor.
+  const CAPAS = 22;
+  for (let i = 0; i < CAPAS; i++) {
+    const c = document.createElement('i'), f = i / (CAPAS - 1);
+    const luz = Math.sin(f * Math.PI);
+    const g = Math.round(22 + 46 * Math.pow(luz, 1.6));
+    c.style.setProperty('--c', `rgb(${g},${g},${g + 3})`);
+    c.style.setProperty('--z', `calc(var(--mh) * ${(-0.058 * f).toFixed(4)})`);
+    if (i > 3 && i < CAPAS - 4) c.className = 'boton';
+    canto.appendChild(c);
+  }
+
+  // ---- el patrón del QR (las mismas piezas y reglas que patron_qr.py)
+  const semilla = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const orientar = (cs, g) => { for (let k = 0; k < g % 4; k++) cs = cs.map(([x, y]) => [-y, x]); const mx = Math.min(...cs.map(c => c[0])), my = Math.min(...cs.map(c => c[1])); return cs.map(([x, y]) => [x - mx, y - my]); };
+  const trazo = (n, v) => Array.from({ length: n }, (_, i) => v ? [0, i] : [i, 0]);
+  const ele = (a, b, g) => orientar([...Array.from({ length: a }, (_, i) => [i, 0]), ...Array.from({ length: b - 1 }, (_, j) => [0, j + 1])], g);
+  const escalon = (a, b, c, g) => { const cs = []; for (let i = 0; i < a; i++) cs.push([i, 0]); for (let j = 1; j < b; j++) cs.push([a - 1, j]); for (let i = 1; i < c; i++) cs.push([a - 1 + i, b - 1]); return orientar(cs, g); };
+  const ojo = () => { const cs = []; for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) if (!(x === 1 && y === 1)) cs.push([x, y]); return cs; };
+  function pieza(r, ent) {
+    const v = r();
+    if (v < 0.40) return trazo(ent(3, 9), r() < 0.5);
+    if (v < 0.70) return ele(ent(3, 7), ent(3, 6), ent(0, 3));
+    if (v < 0.90) return escalon(ent(3, 6), ent(3, 5), ent(3, 6), ent(0, 3));
+    if (v < 0.95) return ojo();
+    const n = ent(4, 6); return ele(n, n, ent(0, 3));
+  }
+
+  const T0 = performance.now();
+  let W = 0, H = 0, M = 32, origen = [0, 0], zMax = 40;
+  // A los lados del móvil, el titular (izquierda) y la insignia con el QR (derecha) ocupan solo el hueco que
+  // de verdad queda, medido: el contenedor va centrado y el móvil cambia de tamaño con la pantalla.
+  const texto = portada.querySelector('.esc-texto'), acciones = portada.querySelector('.hero-acciones');
+  function encajar() {
+    texto.style.maxWidth = acciones.style.maxWidth = '';
+    if (getComputedStyle(portada).flexDirection === 'column' || innerWidth <= 1100) return;
+    const prev = portada.style.transform; portada.style.transform = 'none';
+    const mr = movil.getBoundingClientRect(), pr = portada.getBoundingClientRect(), aire = 56;
+    const izq = mr.left - mr.width * 0.06 - pr.left - aire, der = pr.right - (mr.right + mr.width * 0.06) - aire;
+    texto.style.maxWidth = Math.max(260, Math.min(540, izq)) + 'px';
+    acciones.style.maxWidth = Math.max(220, der) + 'px';
+    portada.style.transform = prev;
+  }
+
+  function dibujarPatron() {
+    encajar();
+    const r0 = escena.getBoundingClientRect();
+    W = r0.width; H = r0.height;
+    M = Math.round(clamp(Math.min(W, H) / 24, 22, 40));
+    const cols = Math.ceil(W / M) + 1, filas = Math.ceil(H / M) + 1;
+    // lo que hay que leer y pulsar queda libre, con un módulo de margen
+    const prev = portada.style.transform; portada.style.transform = 'none';
+    const libres = [...portada.querySelectorAll('.esc-texto, .insignia, .qr')].map(e => e.getBoundingClientRect())
+      .filter(b => b.width).map(b => [Math.floor((b.left - r0.left) / M) - 1, Math.floor((b.top - r0.top) / M) - 1, Math.ceil((b.right - r0.left) / M), Math.ceil((b.bottom - r0.top) / M)]);
+    portada.style.transform = prev;
+    const cabecera = Math.ceil(96 / M);
+    const prohibido = (x, y) => y < cabecera || libres.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
+    // la pieza de detrás del móvil: un trazo horizontal. Es la que la cámara agranda hasta llenar la pantalla.
+    const mr = movil.getBoundingClientRect();
+    const cx = Math.floor((mr.left + mr.width / 2 - r0.left) / M), cy = Math.floor((mr.top + mr.height * 0.42 - r0.top) / M);
+    origen = [(cx + 0.5) * M, (cy + 0.5) * M];
+    zMax = 1.5 * Math.hypot(W, H) / M;
+    const r = semilla(7), ent = (a, b) => a + Math.floor(r() * (b - a + 1));
+    const ocupado = new Set(), reservado = new Set(), piezas = [];
+    const poner = cs => { piezas.push(cs); cs.forEach(([x, y]) => { ocupado.add(x + ',' + y); for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) reservado.add((x + dx) + ',' + (y + dy)); }); };
+    poner(trazo(7, false).map(([x, y]) => [cx - 3 + x, cy + y]));
+    const meta = 0.18 * cols * filas;
+    for (let k = 0; k < 40000 && ocupado.size < meta; k++) {
+      const p = pieza(r, ent), ox = ent(-6, cols + 2), oy = ent(-6, filas + 2);
+      const cs = p.map(([x, y]) => [ox + x, oy + y]);
+      if (cs.some(([x, y]) => reservado.has(x + ',' + y) || prohibido(x, y))) continue;
+      poner(cs);
+    }
+    // a rectángulos (tramos horizontales seguidos). La primera vez cargan desde el móvil hacia fuera.
+    const anima = !quieto && performance.now() - T0 < 2500;
+    let svg = '';
+    piezas.forEach((cs, n) => {
+      const s = new Set(cs.map(c => c + '')), vistos = new Set();
+      const d = Math.hypot(cs[0][0] - cx, cs[0][1] - cy) / Math.hypot(cols, filas);
+      const estilo = anima ? ` style="animation-delay:${n === 0 ? 0 : (0.2 + d * 0.9).toFixed(3)}s"` : ' style="animation:none"';
+      cs.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0]).forEach(([x, y]) => {
+        if (vistos.has(x + ',' + y)) return;
+        let x1 = x; while (s.has((x1 + 1) + ',' + y)) x1++;
+        for (let k = x; k <= x1; k++) vistos.add(k + ',' + y);
+        svg += `<rect x="${x * M}" y="${y * M}" width="${(x1 - x + 1) * M}" height="${M}"${estilo}/>`;
+      });
+    });
+    patron.innerHTML = svg;
+    cache.delete(patron);
+  }
 
   // Lo que se escribe en el DOM solo se escribe si cambia (sin trabajo de estilo en fotogramas quietos)
   const cache = new WeakMap();
   const pon = (el, prop, val) => {
     let c = cache.get(el); if (!c) cache.set(el, c = {});
     if (c[prop] === val) return; c[prop] = val;
-    if (prop === 'vb') el.setAttribute('viewBox', val); else el.style[prop] = val;
+    if (prop === 'vb') el.setAttribute('viewBox', val);
+    else if (prop.startsWith('--')) el.style.setProperty(prop, val);
+    else el.style[prop] = val;
   };
 
-  let alto = innerHeight, svgActivo = null, base = null, origen = null, zMax = 40;
-  function medir() {
-    alto = escena.clientHeight || innerHeight;
-    svgActivo = svgs.find(s => getComputedStyle(s).display !== 'none') || svgs[0];
-    base = svgActivo.dataset.vb.split(' ').map(Number);
-    origen = svgActivo.dataset.o.split(' ').map(Number);
-    const r = escena.getBoundingClientRect();
-    const k = Math.max(r.width / base[2], r.height / base[3]);          // px por unidad (preserveAspectRatio slice)
-    zMax = Math.max(8, 1.7 * Math.hypot(r.width, r.height) / (170 * k)); // el trazo, más ancho que la diagonal
-    svgs.forEach(s => cache.delete(s));
-  }
-
-  let objetivo = 0, actual = 0, ratonX = 0, ratonY = 0, rx = 0, ry = 0, ultimo = 0, corriendo = false, visible = true, activo = -1;
+  let alto = innerHeight, objetivo = 0, actual = 0, ratonX = 0, ratonY = 0, rx = 0, ry = 0;
+  let ultimo = 0, corriendo = false, visible = true, activo = -1;
 
   function pinta() {
     const x = actual;
-    // ---- apertura
+    // ---- apertura: la cámara entra en el patrón por la pieza de detrás del móvil
     const u = clamp(x / O);
-    const z = Math.pow(zMax, enEntrada(clamp(u / 0.92)));
-    const [bx, by, bw, bh] = base, [ox, oy] = origen;
-    pon(svgActivo, 'vb', `${(ox - (ox - bx) / z).toFixed(3)} ${(oy - (oy - by) / z).toFixed(3)} ${(bw / z).toFixed(3)} ${(bh / z).toFixed(3)}`);
-    const verde = clamp((u - 0.55) / 0.3);
-    pon(fondos[0], 'opacity', verde.toFixed(3));
-    pon(trazo, 'visibility', verde >= 1 ? 'hidden' : 'visible');
+    const z = Math.pow(zMax, Math.pow(clamp(u / 0.9), 2.4));
+    const [ox, oy] = origen;
+    pon(patron, 'vb', `${(ox - ox / z).toFixed(2)} ${(oy - oy / z).toFixed(2)} ${(W / z).toFixed(2)} ${(H / z).toFixed(2)}`);
+    // en cuanto el módulo agrandado tapa la pantalla entera, el fondo pasa a verde liso de golpe (no se nota:
+    // ya era todo verde) y el patrón se deja de pintar. Sin fundidos: un verde a media opacidad sería lavado.
+    const media = z * M / 2, tapa = media >= Math.max(ox, W - ox) && media >= Math.max(oy, H - oy);
+    pon(fondos[0], 'opacity', tapa ? '1' : '0');
+    pon(patron, 'visibility', tapa ? 'hidden' : 'visible');
 
-    const fuera = clamp(u / 0.3);
+    const fuera = clamp(u / 0.32);
     pon(portada, 'opacity', (1 - fuera).toFixed(3));
-    pon(portada, 'transform', `translate3d(0, ${(-fuera * 70).toFixed(1)}px, 0)`);
+    pon(portada, 'transform', `translate3d(0, ${(-fuera * 48).toFixed(1)}px, 0)`);
     pon(portada, 'visibility', fuera >= 1 ? 'hidden' : 'visible');
 
-    const g = 1 - suave(clamp(u / 0.85));                // 1 = girado (portada), 0 = de frente
-    const tx = 14 * g - ry * 5 * g, ty = -30 * g + rx * 7 * g, tz = 9 * g;
-    pon(giro, 'transform', `rotateX(${tx.toFixed(2)}deg) rotateY(${ty.toFixed(2)}deg) rotateZ(${tz.toFixed(2)}deg)`);
+    // ---- el móvil: girado lo justo para que se vea el canto, y de frente al bajar. El ratón lo mueve un poco.
+    const g = 1 - suave(clamp(u / 0.8));                 // 1 = portada, 0 = de frente
+    const rotY = -17 * g + rx * 7, rotX = 5 * g - ry * 4, rotZ = 2.2 * g;
+    pon(giro, 'transform', `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`);
+    pon(brillo, '--bx', `${(30 - rotY * 2.2).toFixed(1)}%`);
+    pon(brillo, '--bo', (0.55 + Math.min(0.45, Math.abs(rotY) / 30)).toFixed(3));
+    pon(sombra, '--sx', `${(-rotY * 1.6).toFixed(1)}px`);
+    pon(sombra, '--ss', (1 - Math.abs(rotY) / 90).toFixed(3));
 
     // ---- capítulos
     let cap = -1;
@@ -76,11 +168,11 @@
       const entra = clamp((v + 0.05) / 0.2), sale = ultimoCap ? 1 : clamp((D - v - 0.05) / 0.2);
       pon(nombres[k], 'opacity', (entra * sale).toFixed(3));
       const recorrido = clamp((v + 0.3) / (D + 0.6));
-      pon(nombres[k], 'transform', `translate(calc(-50% + ${lerp(48, -48, recorrido).toFixed(2)}vw), -50%)`);
+      pon(nombres[k], 'transform', `translate(calc(-50% + ${lerp(40, -40, recorrido).toFixed(2)}vw), -50%)`);
       if (k > 0) pon(fondos[k], 'opacity', clamp((v + 0.15) / 0.3).toFixed(3));
       const pe = clamp((v + 0.02) / 0.18), ps = ultimoCap ? 1 : clamp((D - v - 0.04) / 0.18);
       pon(pies[k], 'opacity', (pe * ps).toFixed(3));
-      pon(pies[k], 'transform', `translate3d(0, ${((1 - pe) * 16).toFixed(1)}px, 0)`);
+      pon(pies[k], 'transform', `translate3d(0, ${((1 - pe) * 14).toFixed(1)}px, 0)`);
       if (v >= -0.1) cap = k;
     }
     for (let j = 1; j < pantallas.length; j++) {
@@ -101,28 +193,36 @@
     for (let j = 1; j < pantallas.length; j++) if (x - (O + (j - 1) * D) + 0.32 > 0.25) ve = j;
     if (ve !== activo) {
       activo = ve;
-      videos.forEach((vd, j) => { if (j === ve && visible) { vd.play().catch(() => {}); } else vd.pause(); });
+      videos.forEach((vd, j) => { if (j === ve && visible) vd.play().catch(() => {}); else vd.pause(); });
     }
   }
 
   function leer() {
-    const y = scrollY - sec.offsetTop;
-    objetivo = clamp(y / alto, 0, (sec.offsetHeight - alto) / alto);
+    alto = escena.clientHeight || innerHeight;
+    objetivo = clamp((scrollY - sec.offsetTop) / alto, 0, (sec.offsetHeight - alto) / alto);
   }
   function bucle(t) {
     const dt = Math.min(0.05, ultimo ? (t - ultimo) / 1000 : 0.016); ultimo = t;
-    const f = quieto ? 1 : 1 - Math.exp(-dt / 0.085);
+    const f = quieto ? 1 : 1 - Math.exp(-dt / 0.09);
     actual += (objetivo - actual) * f;
-    rx += (ratonX - rx) * f; ry += (ratonY - ry) * f;
+    rx += (ratonX - rx) * f * 0.6; ry += (ratonY - ry) * f * 0.6;
     if (Math.abs(objetivo - actual) < 0.0004) actual = objetivo;
     pinta();
-    if (actual !== objetivo || Math.abs(ratonX - rx) > 0.001 || Math.abs(ratonY - ry) > 0.001) requestAnimationFrame(bucle);
+    if (actual !== objetivo || Math.abs(ratonX - rx) > 0.002 || Math.abs(ratonY - ry) > 0.002) requestAnimationFrame(bucle);
     else { corriendo = false; ultimo = 0; }
   }
   const despierta = () => { if (!corriendo && visible) { corriendo = true; requestAnimationFrame(bucle); } };
 
   addEventListener('scroll', () => { leer(); despierta(); }, { passive: true });
-  addEventListener('resize', () => { medir(); leer(); pinta(); });
+  let espera = 0, anchoPrevio = innerWidth;
+  addEventListener('resize', () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      // en el móvil la barra del navegador cambia el alto al hacer scroll: solo se rehace si cambia de verdad
+      if (innerWidth !== anchoPrevio || Math.abs(escena.clientHeight - H) > 120) { anchoPrevio = innerWidth; dibujarPatron(); }
+      leer(); pinta();
+    }, 150);
+  });
   if (!quieto && matchMedia('(hover: hover)').matches) {
     addEventListener('pointermove', e => {
       ratonX = e.clientX / innerWidth * 2 - 1; ratonY = e.clientY / innerHeight * 2 - 1; despierta();
@@ -134,6 +234,7 @@
     else { activo = -1; leer(); despierta(); }
   })).observe(sec);
 
-  medir(); leer(); actual = objetivo; pinta();
+  dibujarPatron(); leer(); actual = objetivo; pinta();
+  if (document.fonts) document.fonts.ready.then(() => { dibujarPatron(); pinta(); });   // el titular ya mide lo que mide
   sec.pintarYa = () => { leer(); actual = objetivo; pinta(); };   // pinta el fotograma del scroll actual sin esperar (para revisarlo)
 })();
