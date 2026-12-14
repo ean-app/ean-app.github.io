@@ -79,6 +79,8 @@ PORTADA = [
     ('<span class="ec-guardar">Guardar en nevera</span>', '<span class="ec-guardar">Save to fridge</span>'),
     ('<span>Ver el proyecto</span>', '<span>See the project</span>'),
     ('<span>Descargar gratis</span>', '<span>Download free</span>'),
+    ('¿Cómo la instalo?', 'How do I install it?'),
+    ('<p>Desde el móvil, búscala en Google Play como Ean o entra en <a href="https://play.google.com/store/apps/details?id=com.ean.app">su página de Google Play</a>. Si estás en el ordenador, escanea con la cámara del móvil el código que hay arriba del todo.</p>', '<p>On your phone, search for Ean on Google Play or go to <a href="https://play.google.com/store/apps/details?id=com.ean.app">its Google Play page</a>. On a computer, scan the code at the top of this page with your phone camera.</p>'),
     ('<p class="descarga-nota">Gratis y sin anuncios. Para Android 8 o superior.</p>', '<p class="descarga-nota">Free and ad-free. For Android 8 or later.</p>'),
     ('<p class="solo-android">Ean es solo para Android, de momento. En iPhone todavía no está.</p>', '<p class="solo-android">Ean is Android only for now. There is no iPhone version yet.</p>'),
     ('<p class="solo-android">Solo para Android, de momento.</p>', '<p class="solo-android">Android only, for now.</p>'),

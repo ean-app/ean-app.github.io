@@ -298,7 +298,9 @@ h1, h2, h3 { font-weight: 500; }
 .diapo p { position: absolute; left: 14px; right: 14px; bottom: 14px; background: var(--blanco); border: 1px solid var(--filete); padding: 12px 14px; font-size: 16px; line-height: 1.3; text-align: center; }
 .flechas { display: flex; gap: 8px; margin-top: 16px; }
 .flechas button { width: 40px; height: 40px; border: 1px solid var(--filete-2); display: grid; place-items: center; background: var(--blanco); }
-.flechas button:hover { background: var(--gris); }
+.flechas button { cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.flechas button:hover:not(:disabled) { background: var(--gris); }
+.flechas button:disabled { cursor: default; color: var(--filete-2); border-color: var(--filete); }
 .flechas svg { width: 18px; height: 18px; }
 @media (max-width: 860px) { .carrusel-sec { grid-template-columns: 1fr; } }
 
@@ -548,8 +550,9 @@ html.ios .solo-android { display: block; }
 .insignia:focus-visible { outline: 2px solid var(--verde-oscuro); outline-offset: 4px; }
 
 /* Preguntas: como el botón terciario del sistema, gris al pasar */
-.preguntas summary { transition: background-color .2s; }
+.preguntas summary { transition: background-color .2s; padding-left: 12px; padding-right: 12px; margin: 0 -12px; }   /* el gris respira a los lados sin mover el texto */
 .preguntas summary:hover { background: var(--gris); }
+.preguntas summary:focus-visible { outline: 2px solid var(--verde-oscuro); outline-offset: -2px; }
 
 /* El botón del escaparate: "Ver el proyecto" mientras hay capítulos, "Descargar gratis" en el último */
 /* el de descargar es el primario del sistema: verde relleno, un tono más oscuro al pasar */
@@ -559,7 +562,7 @@ html.ios .solo-android { display: block; }
 .esc-boton.esc-descarga.activo:hover svg { transform: translateY(2px); }
 .esc-boton.esc-descarga:focus-visible { outline-color: var(--verde-oscuro); }
 @media (max-width: 760px) {
-  .esc-boton.esc-descarga { display: inline-flex; top: -6px; bottom: auto; min-height: 40px; padding: 0 14px; font-size: 14px; }
+  .esc-boton.esc-descarga { display: inline-flex; top: -6px; bottom: auto; min-height: 44px; padding: 0 14px; font-size: 14px; }
 }
 
 /* Ventana de descarga en el ordenador: el QR grande y Google Play como segunda opción */
@@ -577,3 +580,12 @@ html.ios .solo-android { display: block; }
 .vd-cerrar:hover { background: var(--gris); }
 .vd-cerrar svg { width: 22px; height: 22px; }
 @media (prefers-reduced-motion: reduce) { .ventana-descarga[open] { animation: none; } .insignia:hover { transform: none; } }
+
+/* Con el dedo, todo lo que se toca mide al menos 44 px */
+@media (pointer: coarse) {
+  .flechas button { width: 44px; height: 44px; }
+  .btn-chico { min-height: 44px; }
+  .esc-boton { min-height: 44px; }
+  .pie-cols a { display: inline-block; padding: 8px 0; }   /* sin solaparse: una línea cada 44 px */
+  .barra .logo { padding: 9px 0; margin: -9px 0; }
+}
