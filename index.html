@@ -36,7 +36,7 @@
   <link rel="alternate" hreflang="es" href="https://ean-app.github.io/">
   <link rel="alternate" hreflang="en" href="https://ean-app.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://ean-app.github.io/">
-  <link rel="stylesheet" href="assets/css/ean.css?v=20261214t">
+  <link rel="stylesheet" href="assets/css/ean.css?v=20261214u">
   <script>document.documentElement.classList.add('js')</script>
 <script>/* iPhone y iPad: Ean es solo Android, y se dice junto a cada botón de descarga */
 if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');</script>
@@ -205,10 +205,7 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
             <div class="ev-resultado"><span class="ev-dia"><b>20</b>oct</span><span><b>Caduca el 20 de octubre</b><small>Leída del envase</small></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Exacta</em></div>
           </div>
           <div class="ev ev-balda" data-vista="balda">
-            <div class="ev-estante">
-              <div class="ev-estante-hueco"><span class="nv-card"><img src="assets/img/productos/leche.webp" alt=""><span class="nv-chip verde">9d</span><span class="nv-nom">Leche</span></span><span class="nv-card ev-entra"><img src="assets/img/productos/yogur.webp" alt=""><span class="nv-chip ambar">6d</span><span class="nv-nom">Yogur griego</span></span><span class="nv-card"><img src="assets/img/productos/queso.webp" alt=""><span class="nv-chip verde">12d</span><span class="nv-nom">Queso</span></span></div>
-              <span class="ev-labio">Lácteos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span>
-            </div>
+            <div class="ventana-nv"><div class="vn-dentro"><img class="vn-cuerpo" src="assets/img/nevera/cuerpo.svg" alt="" draggable="false"><div class="nv-balda" style="--y:761.08"><div class="nv-hueco" style="--c:0;--f:0"><span class="nv-card"><img src="assets/img/productos/leche.webp" alt=""><span class="nv-chip verde">9d</span><span class="nv-nom">Leche</span></span></div><div class="nv-hueco" style="--c:1;--f:0"><span class="nv-card ev-entra"><img src="assets/img/productos/yogur.webp" alt=""><span class="nv-chip ambar">6d</span><span class="nv-nom">Yogur griego</span></span></div><div class="nv-hueco" style="--c:2;--f:0"><span class="nv-card"><img src="assets/img/productos/queso.webp" alt=""><span class="nv-chip verde">12d</span><span class="nv-nom">Queso</span></span></div><div class="nv-hueco" style="--c:0;--f:1"><span class="nv-card"><img src="assets/img/productos/huevos.webp" alt=""><span class="nv-chip verde">15d</span><span class="nv-nom">Huevos</span></span></div></div><span class="nv-nombre" style="--y:761.08"><span>Lácteos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span></div></div>
           </div>
           <div class="ev ev-aviso" data-vista="aviso">
             <div class="ev-noti">
@@ -251,11 +248,14 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
         <p class="texto-gris">Comparte Ean con quien vive contigo. Todos veis la misma nevera, el mismo armario y las mismas listas. Si uno compra leche, el otro ya lo sabe.</p>
       </div>
       <div class="demo" data-demo="casa">
+        <div class="demo-col">
+        <p class="demo-pista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9 11V3h3v9M12 9h3v4M15 10h3v6l-3 5H9l-4-6 2-2 2 2"/></svg>Toca cada una para verla.</p>
         <div class="demo-lista" role="tablist" aria-label="Qué se comparte">
           <button type="button" role="tab" class="demo-op" data-vista="invitar" aria-selected="true"><b class="demo-num">1</b><span class="demo-op-texto"><b>Invita a tu casa</b><span>Mandas un enlace y quien lo abre entra en tu casa.</span></span><i class="demo-barra"></i></button>
           <button type="button" role="tab" class="demo-op" data-vista="balda" aria-selected="false"><b class="demo-num">2</b><span class="demo-op-texto"><b>Cada uno, su balda</b><span>Resérvate una balda para lo tuyo. Los demás la ven con tu color.</span></span><i class="demo-barra"></i></button>
           <button type="button" role="tab" class="demo-op" data-vista="nota" aria-selected="false"><b class="demo-num">3</b><span class="demo-op-texto"><b>Notas en la comida</b><span>Pega una nota a un producto y la ve toda la casa.</span></span><i class="demo-barra"></i></button>
           <button type="button" role="tab" class="demo-op" data-vista="lista" aria-selected="false"><b class="demo-num">4</b><span class="demo-op-texto"><b>Listas de todos</b><span>Cualquiera apunta lo que falta, y se ve quién fue.</span></span><i class="demo-barra"></i></button>
+        </div>
         </div>
         <div class="demo-escena casa-escena">
           <p class="cs-pista" aria-live="polite"></p>
@@ -279,18 +279,13 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
           </div>
           <div class="ev cs-balda" data-vista="balda" data-pista="Toca Reservármela.">
             <div class="cs-mueble">
-              <div class="cs-espacio" hidden><img src="assets/img/barri-chef.png" alt=""><b>Lander</b></div>
-              <div class="ev-estante"><div class="ev-estante-hueco"><span class="nv-card"><img src="assets/img/productos/leche.webp" alt=""><span class="nv-chip verde">9d</span><span class="nv-nom">Leche</span></span><span class="nv-card"><img src="assets/img/productos/yogur.webp" alt=""><span class="nv-chip ambar">6d</span><span class="nv-nom">Yogur griego</span></span><span class="nv-card"><img src="assets/img/productos/queso.webp" alt=""><span class="nv-chip verde">12d</span><span class="nv-nom">Queso</span></span></div><span class="ev-labio">Lácteos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span></div>
+              <div class="ventana-nv"><div class="vn-dentro"><img class="vn-cuerpo" src="assets/img/nevera/cuerpo.svg" alt="" draggable="false"><div class="cs-espacio" hidden><img src="assets/img/barri-chef.png" alt=""><b>Lander</b></div><div class="nv-balda" style="--y:761.08"><div class="nv-hueco" style="--c:0;--f:0"><span class="nv-card"><img src="assets/img/productos/leche.webp" alt=""><span class="nv-chip verde">9d</span><span class="nv-nom">Leche</span></span></div><div class="nv-hueco" style="--c:1;--f:0"><span class="nv-card"><img src="assets/img/productos/yogur.webp" alt=""><span class="nv-chip ambar">6d</span><span class="nv-nom">Yogur griego</span></span></div><div class="nv-hueco" style="--c:2;--f:0"><span class="nv-card"><img src="assets/img/productos/queso.webp" alt=""><span class="nv-chip verde">12d</span><span class="nv-nom">Queso</span></span></div><div class="nv-hueco" style="--c:0;--f:1"><span class="nv-card"><img src="assets/img/productos/huevos.webp" alt=""><span class="nv-chip verde">15d</span><span class="nv-nom">Huevos</span></span></div></div><span class="nv-nombre" style="--y:761.08"><span>Lácteos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span></div></div>
             </div>
             <button type="button" class="cs-boton" data-accion="reservar">Reservármela</button>
           </div>
           <div class="ev cs-nota" data-vista="nota" data-pista="Toca la nota del queso, o pega una al yogur.">
             <div class="cs-mueble">
-              <div class="ev-estante"><div class="ev-estante-hueco">
-                <span class="nv-card"><img src="assets/img/productos/leche.webp" alt=""><span class="nv-chip verde">9d</span><span class="nv-nom">Leche</span></span>
-                <span class="cs-con-nota"><span class="nv-card"><img src="assets/img/productos/yogur.webp" alt=""><span class="nv-chip ambar">6d</span><span class="nv-nom">Yogur griego</span></span><button type="button" class="cs-postit cs-postit-mia" data-accion="leer-mia" hidden aria-label="Leer tu nota"><i></i><i></i><i></i></button></span>
-                <span class="cs-con-nota"><span class="nv-card"><img src="assets/img/productos/queso.webp" alt=""><span class="nv-chip verde">12d</span><span class="nv-nom">Queso</span></span><button type="button" class="cs-postit" data-accion="leer" aria-label="Leer la nota del queso"><i></i><i></i><i></i></button></span>
-              </div><span class="ev-labio">Lácteos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span></div>
+              <div class="ventana-nv"><div class="vn-dentro"><img class="vn-cuerpo" src="assets/img/nevera/cuerpo.svg" alt="" draggable="false"><div class="nv-balda" style="--y:761.08"><div class="nv-hueco" style="--c:0;--f:0"><span class="nv-card"><img src="assets/img/productos/leche.webp" alt=""><span class="nv-chip verde">9d</span><span class="nv-nom">Leche</span></span></div><div class="nv-hueco" style="--c:1;--f:0"><span class="nv-card"><img src="assets/img/productos/yogur.webp" alt=""><span class="nv-chip ambar">6d</span><span class="nv-nom">Yogur griego</span></span><button type="button" class="cs-postit cs-postit-mia" data-accion="leer-mia" hidden aria-label="Leer tu nota"><i></i><i></i><i></i></button></div><div class="nv-hueco" style="--c:2;--f:0"><span class="nv-card"><img src="assets/img/productos/queso.webp" alt=""><span class="nv-chip verde">12d</span><span class="nv-nom">Queso</span></span><button type="button" class="cs-postit" data-accion="leer" aria-label="Leer la nota del queso"><i></i><i></i><i></i></button></div><div class="nv-hueco" style="--c:0;--f:1"><span class="nv-card"><img src="assets/img/productos/huevos.webp" alt=""><span class="nv-chip verde">15d</span><span class="nv-nom">Huevos</span></span></div></div><span class="nv-nombre" style="--y:761.08"><span>Lácteos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span></div></div>
             </div>
             <button type="button" class="cs-boton" data-accion="pegar">Pegar una nota al yogur</button>
             <div class="cs-nota-abierta" data-nota="ane" hidden><p>No te comas el queso, que es para el domingo.</p><span><img src="assets/img/barri-mermaid.png" alt="">Ane, hace 2 días</span></div>
@@ -336,7 +331,7 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
   <section class="sec">
     <div class="wrap">
       <figure class="autor aparece">
-        <div class="autor-foto"><img class="autor-cara" src="assets/img/lander.png" alt="Lander Martínez Sanz" width="192" height="192"><img class="autor-barri" src="assets/img/barri-spider.png" alt="" width="128" height="200"></div>
+        <div class="autor-foto"><img class="autor-cara" src="assets/img/lander.png" alt="Lander Martínez Sanz" width="192" height="192"><img class="autor-barri" src="assets/img/barri-none.png" alt="" width="128" height="200"></div>
         <div class="autor-texto">
           <h2 class="autor-titulo">Por qué hice Ean</h2>
           <blockquote>En casa siempre acababa algo en la basura sin que nadie se diera cuenta. No era descuido, es que nadie se acuerda de lo que hay al fondo de la nevera. Quería una app que se llenara sola mientras hago la compra, sin tener que apuntar nada. La diseñé como Trabajo de Fin de Estudios.</blockquote>
@@ -473,9 +468,9 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
   };
   carrusel.addEventListener('scroll', extremos, { passive: true }); addEventListener('resize', extremos); extremos();
 </script>
-<script src="assets/js/escaparate.js?v=20261214t" defer></script>
-<script src="assets/js/web.js?v=20261214t" defer></script>
-<script src="assets/js/nevera.js?v=20261214t" defer></script>
-<script src="assets/js/pie.js?v=20261214t" defer></script>
+<script src="assets/js/escaparate.js?v=20261214u" defer></script>
+<script src="assets/js/web.js?v=20261214u" defer></script>
+<script src="assets/js/nevera.js?v=20261214u" defer></script>
+<script src="assets/js/pie.js?v=20261214u" defer></script>
 </body>
 </html>

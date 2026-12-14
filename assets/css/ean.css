@@ -285,11 +285,11 @@ h1, h2, h3 { font-weight: 500; }
 
 /* Por qué hice Ean: cita de autor. Tu foto con Barri subido al hombro, el texto grande al lado y la firma debajo */
 .autor { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px clamp(40px, 6vw, 88px); align-items: center; max-width: 1000px; margin: 0; }
-.autor-foto { position: relative; width: clamp(160px, 17vw, 216px); background: var(--gris); }
+.autor-foto { position: relative; width: clamp(220px, 24vw, 320px); background: var(--blanco); }
 .autor-cara { display: block; width: 100%; height: auto; }
-/* Barri de pie en tu hombro: pequeño, un pelín girado y con su sombra en la camiseta */
-.autor-barri { position: absolute; right: 4%; bottom: 18.6%; width: 17%; height: auto; image-rendering: pixelated; rotate: -5deg; transform-origin: bottom center;
-  filter: drop-shadow(0 1px 0 rgba(0,0,0,.45)) drop-shadow(-2px 4px 4px rgba(0,0,0,.28)); }
+/* Barri de pie en tu hombro, con su sombra en la camiseta */
+.autor-barri { position: absolute; right: 9%; bottom: 13.5%; width: 14%; height: auto; image-rendering: pixelated; transform-origin: bottom center;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(-2px 3px 3px rgba(0,0,0,.25)); }
 .autor-titulo { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--verde-oscuro); }
 .autor blockquote { margin-top: 16px; font-size: clamp(22px, 2.3vw, 30px); font-weight: 400; line-height: 1.35; letter-spacing: -.01em; color: var(--tinta); }
 .autor figcaption { margin-top: 24px; font-size: 16px; }
@@ -727,6 +727,20 @@ img.iman { height: auto; }
   .demo { grid-template-columns: 1fr; margin-top: 36px; }
   .demo-escena { order: -1; }
 }
+/* casa: sin filetes; cada apartado es una pieza que se toca, gris al pasar y gris fijo la elegida */
+.demo-col { display: grid; gap: 14px; align-content: center; }
+.demo-pista { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--tinta-3); }
+.demo-pista svg { width: 18px; height: 18px; flex: none; }
+.demo[data-demo="casa"] .demo-lista { border-top: 0; gap: 6px; }
+.demo[data-demo="casa"] .demo-op { grid-template-columns: 32px 1fr 14px; align-items: start; padding: 18px 18px 20px; border-bottom: 0; transition: background-color .2s; }
+.demo[data-demo="casa"] .demo-op::after { content: ""; align-self: center; width: 8px; height: 8px; border: solid var(--tinta-3); border-width: 2px 2px 0 0; rotate: 45deg; transition: translate .2s, border-color .2s; }
+.demo[data-demo="casa"] .demo-op:hover { background: var(--gris); }
+.demo[data-demo="casa"] .demo-op:hover::after { translate: 3px 0; border-color: var(--tinta); }
+.demo[data-demo="casa"] .demo-op[aria-selected="true"] { background: var(--gris); }
+.demo[data-demo="casa"] .demo-op[aria-selected="true"]::after { border-color: var(--verde-oscuro); }
+.demo[data-demo="casa"] .demo-op[aria-selected="true"]::before { display: none; }
+.demo[data-demo="casa"] .demo-op[aria-selected="true"] .demo-num, .demo[data-demo="casa"] .demo-op .demo-num { background: var(--blanco); }
+.demo[data-demo="casa"] .demo-op[aria-selected="true"] .demo-num { background: var(--verde); }
 /* en el móvil la escena es estrecha: todo lo de dentro crece un 30 % y la escena se hace cuadrada */
 @media (max-width: 600px) {
   .demo-escena { --e: 1.3cqw; aspect-ratio: 1; }
@@ -764,11 +778,7 @@ img.iman { height: auto; }
 .ev-dia { display: grid; place-items: center; width: calc(var(--e) * 9); height: calc(var(--e) * 9); background: var(--gris); font-size: calc(var(--e) * 2.4); line-height: 1; color: var(--tinta-2); text-transform: uppercase; }
 .ev-dia b { font-size: calc(var(--e) * 4); color: var(--tinta); }
 /* 3 · la balda de lácteos de la nevera, en grande y con sus colores, y el yogur que entra */
-.ev-estante { --u: calc(calc(var(--e) * 76) / 940); position: relative; width: calc(var(--e) * 76); }
-.ev-estante-hueco { position: relative; height: calc(var(--u) * 240); background: #73DCD8; box-shadow: inset calc(var(--u) * 58) 0 0 #8BC6C4, inset calc(var(--u) * -58) 0 0 #8BC6C4; display: flex; justify-content: center; gap: calc(var(--u) * 16); padding-top: calc(var(--u) * 50); }
-.ev-estante .nv-card { flex: 0 0 calc(var(--u) * 235); height: calc(var(--u) * 142); cursor: default; }
-.ev-labio { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 13); height: calc(var(--u) * 80); background: #B1F6F6; clip-path: polygon(calc(var(--u) * 58) 0, calc(100% - var(--u) * 58) 0, 100% 100%, 0 100%); font-size: calc(var(--u) * 29.4); color: #173A3D; }
-.ev-labio svg, .nv-nombre svg { width: calc(var(--u) * 29); height: calc(var(--u) * 29); opacity: .55; }
+.nv-nombre svg { width: calc(var(--u) * 29); height: calc(var(--u) * 29); opacity: .55; }
 .ev-entra { opacity: 0; transform: translateY(-170%); }
 .ev.corre .ev-entra { animation: entra .65s cubic-bezier(.2,.8,.2,1.15) .35s forwards; }
 @keyframes entra { to { opacity: 1; transform: none; } }
@@ -825,19 +835,22 @@ img.iman { height: auto; }
 .cs-apps button:hover .cs-app { filter: brightness(.93); }
 /* su balda y las notas: la balda de la nevera y debajo el botón */
 .cs-balda, .cs-nota { align-content: center; gap: calc(var(--e) * 5); }
-.cs-mueble { position: relative; width: calc(var(--e) * 76); display: grid; justify-items: center; }
-.cs-mueble .ev-estante { width: 100%; }
+/* un trozo del mueble de la app: el mismo cuerpo.svg de la nevera de arriba, recortado alrededor de la balda de lácteos */
+.ventana-nv { --u: calc(calc(var(--e) * 84) / 1016.81); position: relative; width: calc(var(--e) * 84); height: calc(var(--u) * 580); overflow: hidden; }
+.vn-dentro { position: absolute; left: 0; top: calc(var(--u) * -650); width: 100%; height: calc(var(--u) * 1300); }
+.vn-cuerpo { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; pointer-events: none; }
+.ventana-nv .nv-card { cursor: default; }
+.ventana-nv .nv-nombre { cursor: default; }
+.cs-mueble { position: relative; width: calc(var(--e) * 84); display: grid; justify-items: center; }
 .cs-boton { justify-self: center; padding: calc(var(--e) * 2.2) calc(var(--e) * 4); border: 1px solid var(--tinta); background: var(--blanco); font: inherit; font-size: calc(var(--e) * 3); font-weight: 500; cursor: pointer; transition: background-color .15s; }
 .cs-boton:hover { background: var(--gris); }
 /* el marco del espacio (SpaceFrame): borde de 3 dp en su color, su Barri de pie encima y su nombre en un cubo */
-.cs-espacio { --u: calc(calc(var(--e) * 76) / 940); position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--u) * 240); z-index: 2; border: calc(var(--u) * 8) solid #2F6FED; pointer-events: none; animation: marco-espacio .4s cubic-bezier(.2,.8,.2,1); }
+.cs-espacio { position: absolute; left: calc(var(--u) * 123.67); top: calc(var(--u) * 761.08); width: calc(var(--u) * 769.46); height: calc(var(--u) * 368.17); z-index: 2; border: calc(var(--u) * 8) solid #2F6FED; pointer-events: none; animation: marco-espacio .4s cubic-bezier(.2,.8,.2,1); }
 .cs-espacio[hidden] { display: none; }
 @keyframes marco-espacio { from { opacity: 0; transform: scale(1.04); } }
 .cs-espacio img { position: absolute; left: calc(var(--u) * 26); bottom: 100%; height: calc(var(--u) * 92); width: auto; image-rendering: pixelated; animation: cae .45s cubic-bezier(.3,1.4,.5,1) .15s both; }
 @keyframes cae { from { transform: translateY(-40%); opacity: 0; } }
 .cs-espacio b { position: absolute; right: calc(var(--u) * -8); bottom: 100%; padding: calc(var(--u) * 6) calc(var(--u) * 20); background: #2F6FED; color: var(--blanco); font-size: calc(var(--u) * 30); font-weight: 400; }
-.cs-con-nota { position: relative; flex: 0 0 calc(var(--u) * 235); display: block; }
-.cs-con-nota .nv-card { width: 100%; height: calc(var(--u) * 142); }
 .cs-postit { position: absolute; left: calc(var(--u) * -10); top: calc(var(--u) * -14); z-index: 2; width: calc(var(--u) * 62); height: calc(var(--u) * 62); display: grid; align-content: start; gap: calc(var(--u) * 7); padding: calc(var(--u) * 11) calc(var(--u) * 9); border: 0; background: #FDECCE; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%); rotate: -4deg; }
 .cs-postit::after { content: ""; position: absolute; right: 0; bottom: 0; width: 30%; height: 30%; background: #E8CE9A; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .cs-postit i { display: block; height: calc(var(--u) * 4.5); background: #6B4E14; opacity: .55; }

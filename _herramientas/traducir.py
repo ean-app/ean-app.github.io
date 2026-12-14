@@ -64,6 +64,8 @@ COMUN = [
 # ---------- Portada ----------
 PORTADA = [
     # nevera, escaneo, compartir (14/12)
+    ('<span>Lácteos</span><svg', '<span>Dairy</span><svg'),
+    ('Toca cada una para verla.', 'Tap each one to see it.'),
     ('data-pista="Toca la nota del queso, o pega una al yogur."', 'data-pista="Tap the note on the cheese, or stick one on the yoghurt."'),
     ('data-pista="Toca Invitar y manda el enlace."', 'data-pista="Tap Invite and send the link."'),
     ('data-pista="Toca Reservármela."', 'data-pista="Tap Keep it for me."'),
@@ -78,7 +80,6 @@ PORTADA = [
     ('Caduca el 20 de octubre', 'Use by 20 October'),
     ('>Exacta</em>', '>Exact</em>'),
     ('<b>Yogur griego natural</b><small>', '<b>Natural Greek yoghurt</b><small>'),
-    ('<span class="ev-labio">Lácteos', '<span class="ev-labio">Dairy'),
     ('Comparte Ean con quien vive contigo. Todos veis la misma nevera, el mismo armario y las mismas listas. Si uno compra leche, el otro ya lo sabe.', 'Share Ean with the people you live with. You all see the same fridge, the same cupboard and the same lists. If one of you buys milk, the other already knows.'),
     ('Mandas un enlace y quien lo abre entra en tu casa.', 'You send a link and whoever opens it joins your home.'),
     ('Resérvate una balda para lo tuyo. Los demás la ven con tu color.', 'Keep a shelf for your things. The others see it in your colour.'),
