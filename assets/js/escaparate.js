@@ -19,6 +19,23 @@
   const nombres = $$('.esc-nombres span'), movil = $('.esc-movil'), giro = $('.esc-giro'), canto = $('.esc-canto');
   const brillo = $('.esc-brillo'), sombra = $('.esc-sombra'), pantallas = $$('.esc-p');
   const videos = pantallas.map(p => p.querySelector('video'));
+  // Las grabaciones empiezan con un segundo y pico de pantalla quieta antes de que pase nada (medido fotograma a
+  // fotograma): se arrancan justo antes de la acción y van un poco más deprisa. Al final se quedan quietas más de
+  // dos segundos: se deja algo más de uno para leer el resultado y se vuelve a la acción, no al 0.
+  const INICIO = [0, 1.5, 0, 1.2, 1.0], FIN = [0, 4.6, 0, 10.2, 9.4], RITMO = 1.15;
+  function arranca(j) {
+    const vd = videos[j];
+    vd.playbackRate = j ? RITMO : 1;
+    try { vd.currentTime = INICIO[j]; } catch (e) {}
+    vd.play().catch(() => {});
+  }
+  videos.forEach((vd, j) => {
+    if (!j || j === 2) return;                                     // la portada no repite; el escáner va aparte
+    vd.loop = false;
+    vd.addEventListener('ended', () => { if (activo === j && visible) arranca(j); });
+    vd.addEventListener('timeupdate', () => { if (vd.currentTime >= FIN[j] && !vd.paused) arranca(j); });
+    vd.addEventListener('loadedmetadata', () => { if (vd.paused && vd.currentTime < INICIO[j]) vd.currentTime = INICIO[j]; });
+  });
   const portada = $('.esc-portada'), pies = $$('.esc-pie'), piesCaja = $('.esc-pies');
   const botones = [$('.esc-salta'), $('.esc-descarga')], barra = $('.esc-barra'), barraI = barra.firstElementChild;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -305,11 +322,12 @@
     pon(barraI, 'transform', `scaleX(${clamp((x - O) / (N * D)).toFixed(4)})`);
 
     // ---- solo se reproduce el vídeo que se ve
+    // arranca en cuanto la pantalla empieza a subir, no a mitad: cuando termina de entrar ya está pasando algo
     let ve = 0;
-    for (let j = 1; j < pantallas.length; j++) if (x - (O + (j - 1) * D) + 0.32 > 0.25) ve = j;
+    for (let j = 1; j < pantallas.length; j++) if (x - (O + (j - 1) * D) + 0.32 > 0.02) ve = j;
     if (ve !== activo) {
       activo = ve;
-      videos.forEach((vd, j) => { if (j === ESCANER) return; if (j === ve && visible) vd.play().catch(() => {}); else vd.pause(); });
+      videos.forEach((vd, j) => { if (j === ESCANER) return; if (j === ve && visible) arranca(j); else vd.pause(); });
       if (ve === ESCANER && visible) arrancaEscaner(); else paraEscaner();
     }
   }
