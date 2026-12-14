@@ -59,7 +59,7 @@ h1, h2, h3 { font-weight: 500; }
 .btn-chico { min-height: 40px; padding: 10px 16px; font-size: 15px; }
 
 /* ---------- Cabecera flotante + cinta ---------- */
-.cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; pointer-events: none; }
 .barra { pointer-events: auto; display: flex; align-items: center; gap: 22px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 8px 8px 8px 16px; }
 .barra .logo img { height: 22px; width: auto; }
 .barra nav { display: flex; gap: 18px; font-size: 15px; }
@@ -67,10 +67,10 @@ h1, h2, h3 { font-weight: 500; }
 .barra nav a:hover, .barra .ayuda:hover { color: var(--tinta); }
 .barra .sep { width: 1px; height: 20px; background: var(--filete); }
 .barra .idioma { font-size: 14px; color: var(--tinta-3); padding-right: 8px; }
-.cinta { pointer-events: auto; overflow: hidden; width: min(100%, 640px); background: var(--verde); color: var(--verde-noche); font-size: 12px; font-weight: 600; letter-spacing: .1em; white-space: nowrap; transition: opacity .3s, transform .3s; }
+.cinta { pointer-events: auto; overflow: hidden; width: 0; min-width: 100%; background: var(--verde); color: var(--verde-noche); font-size: 12px; font-weight: 600; letter-spacing: .1em; white-space: nowrap; transition: opacity .3s, transform .3s; }
 .cinta.oculta { opacity: 0; transform: translateY(-8px); pointer-events: none; }
 .cinta-pista { display: inline-flex; animation: cinta 26s linear infinite; }
-.cinta-pista span { display: inline-flex; align-items: center; gap: 12px; padding: 5px 12px 5px 0; }
+.cinta-pista span { display: inline-flex; align-items: center; gap: 28px; padding: 6px 28px 6px 0; }
 .cinta-pista img { width: 12px; height: 10px; }
 @keyframes cinta { to { transform: translateX(-50%); } }
 @media (max-width: 860px) { .barra nav, .barra .sep, .barra .ayuda, .barra .idioma { display: none; } .barra { gap: 12px; } }
