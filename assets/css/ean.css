@@ -66,20 +66,14 @@ h1, h2, h3 { font-weight: 500; }
    dónde estás y cuánto queda, y eso tira de ti hacia abajo. */
 .cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; row-gap: 12px; pointer-events: none; }
 .barra { pointer-events: auto; display: flex; align-items: center; gap: 32px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 10px 10px 10px 20px; }
-.barra .logo { display: block; line-height: 0; clip-path: inset(-11px -8px -6px -8px); }  /* los palos entran por el borde de la barra, no por el aire */
-.logo-ean { display: block; height: 26px; width: auto; overflow: visible; fill: var(--tinta); }
-/* La entrada de la app, en vector: cae un palo por letra y al tocar suelo se
-   convierte en la letra (E, a, n). Mismo dibujo que el vídeo del autor, pero
-   nítido a cualquier tamaño. */
-.logo-ean .palo { opacity: 0; }
-.logo-ean .letra { transform-box: fill-box; transform-origin: 50% 100%; }
-.formando .palo { animation: palo-cae .42s cubic-bezier(.55, 0, 1, .45) both; }
-.formando .letra { animation: letra-entra .26s cubic-bezier(.2, .8, .3, 1.2) both; }
-.formando .palo-a { animation-delay: .17s; } .formando .letra-e { animation-delay: .32s; }
-.formando .palo-n { animation-delay: .34s; } .formando .letra-a { animation-delay: .49s; }
-.formando .letra-n { animation-delay: .66s; }
-@keyframes palo-cae { 0% { opacity: 1; transform: translateY(-80px); } 76% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
-@keyframes letra-entra { 0% { opacity: 0; transform: scaleY(.35); } 55% { opacity: 1; transform: scaleY(1.06); } 100% { opacity: 1; transform: scaleY(1); } }
+.barra .logo { position: relative; display: block; line-height: 0; }
+.logo-ean { display: block; height: 26px; width: auto; fill: var(--tinta); }
+/* Al pasar el ratón se reproduce la animación ORIGINAL del logotipo (aep/EAN_logo.aep, la entrada de la app),
+   renderizada sin fondo y en tinta: un lienzo encima del logo que toca fotograma a fotograma. Los palos saltan
+   por encima de la barra y se ven enteros: no se recorta nada. */
+.logo-anim { position: absolute; left: -0.44px; top: -25.52px; width: 72.04px; height: 51.91px; pointer-events: none; visibility: hidden; }
+.logo.animando .logo-anim { visibility: visible; }
+.logo.animando .logo-ean { visibility: hidden; }
 .barra nav { display: flex; gap: 34px; }
 .barra nav a, .barra .ayuda { position: relative; text-decoration: none; color: var(--tinta-2); font-size: 16px; padding: 6px 0; transition: color .2s; }
 .barra nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--verde); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
@@ -113,11 +107,22 @@ h1, h2, h3 { font-weight: 500; }
 .controles { position: absolute; right: 16px; bottom: 18px; transform: translateY(8px); display: flex; gap: 4px; padding: 5px; background: var(--blanco); box-shadow: var(--sombra); opacity: 0; transition: opacity .25s, transform .25s; }
 .video:hover .controles, .video:focus-within .controles { opacity: 1; transform: none; }
 @media (hover: none) { .controles { opacity: 1; transform: none; } }
-.ctl { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; height: 40px; padding: 0 10px; font-size: 15px; font-weight: 500; color: var(--tinta); transition: background-color .2s; }
+.ctl { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; height: 40px; padding: 0 10px; font-size: 15px; font-weight: 500; color: var(--tinta); transition: background-color .2s; }
 .ctl:hover { background: var(--gris); }
 .ctl svg { width: 18px; height: 18px; }
 .ctl-negro { background: var(--tinta); color: var(--blanco); padding: 0 16px; }
 .ctl-negro:hover { background: #000; }
+/* Dos estados apilados en la misma caja: el botón mide siempre lo del más ancho y no salta al cambiar.
+   .uno es el estado de partida (sin sonido / reproduciendo) y .otro el contrario. */
+.dos { display: grid; place-items: center; }
+.dos > * { grid-area: 1 / 1; transition: opacity .22s ease, transform .22s ease; }
+.dos > .otro { opacity: 0; transform: scale(.6); }
+[aria-pressed="true"] .dos > .uno, .pausado .dos > .uno { opacity: 0; transform: scale(.6); }
+[aria-pressed="true"] .dos > .otro, .pausado .dos > .otro { opacity: 1; transform: none; }
+.ctl-texto { place-items: center start; }
+.ctl-texto > .otro { transform: translateY(8px); }
+[aria-pressed="true"] .ctl-texto > .uno { transform: translateY(-8px); }
+
 .progreso { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(23, 23, 24, .12); }
 .progreso i { display: block; height: 100%; background: var(--verde); transform: scaleX(0); transform-origin: left; }
 
