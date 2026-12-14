@@ -65,7 +65,7 @@ h1, h2, h3 { font-weight: 500; }
    enlace de la sección en la que estás se marca con la raya verde: sabes
    dónde estás y cuánto queda, y eso tira de ti hacia abajo. */
 .cabecera { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: grid; justify-content: center; row-gap: 12px; pointer-events: none; }
-.barra { pointer-events: auto; display: flex; align-items: center; gap: 32px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 10px 10px 10px 20px; }
+.barra { position: relative; z-index: 2; pointer-events: auto; display: flex; align-items: center; gap: 32px; background: var(--blanco); border: 1px solid var(--filete); box-shadow: var(--sombra); padding: 10px 10px 10px 20px; }
 .barra .logo { position: relative; display: block; line-height: 0; }
 .logo-ean { display: block; height: 26px; width: auto; fill: var(--tinta); }
 /* Al pasar el ratón se reproduce la animación ORIGINAL del logotipo (aep/EAN_logo.aep, la entrada de la app),
@@ -81,7 +81,7 @@ h1, h2, h3 { font-weight: 500; }
 .barra nav a:hover::after, .barra nav a[aria-current="true"]::after { transform: scaleX(1); }
 .barra .btn-chico { min-height: 46px; padding: 12px 20px; font-size: 16px; }
 .barra .sep { width: 1px; height: 22px; background: var(--filete); }
-.cinta { display: block; pointer-events: none; user-select: none; overflow: hidden; width: 0; min-width: 100%; background: var(--verde); color: var(--blanco); font-size: 13px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; transition: opacity .3s, transform .3s, background-color .2s; }
+.cinta { position: relative; z-index: 1; display: block; pointer-events: none; user-select: none; overflow: hidden; width: 0; min-width: 100%; background: var(--verde); color: var(--blanco); font-size: 13px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; transition: opacity .3s, transform .3s, background-color .2s; }
 .cinta.oculta { opacity: 0; transform: translateY(-8px); }
 .cinta-pista { display: inline-flex; animation: cinta 26s linear infinite; }
 .cinta-pista span { display: inline-flex; align-items: center; gap: 30px; padding: 8px 30px 8px 0; }
@@ -94,8 +94,12 @@ h1, h2, h3 { font-weight: 500; }
 .hero .t-hero { max-width: 15em; margin: 0 auto; }
 .hero .lead { max-width: 34em; margin: 26px auto 0; }
 .hero-acciones { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 38px; flex-wrap: wrap; }
-.qr { display: flex; align-items: center; gap: 14px; text-align: left; font-size: 13px; color: var(--tinta-3); max-width: 250px; line-height: 1.4; }
-.qr img { width: 96px; height: 96px; flex: none; }
+.qr { display: flex; align-items: center; gap: 16px; text-align: left; }
+.qr img { width: 76px; height: 76px; flex: none; }
+.qr p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--tinta-3); white-space: nowrap; }
+.qr b { font-weight: 500; color: var(--tinta); }
+/* En el móvil no hay nada que escanear: ya estás en él. Allí manda la insignia. */
+@media (max-width: 760px) { .qr { display: none; } }
 @media (max-width: 700px) { .qr { display: none; } }
 
 
@@ -286,8 +290,23 @@ h1, h2, h3 { font-weight: 500; }
 @media (max-width: 860px) { .pie-cols { grid-template-columns: 1fr 1fr; } .pie-cols > :first-child { grid-column: 1 / -1; } }
 
 /* Aparecer al hacer scroll (sin JS no se oculta nada) */
-.js .aparece { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.js .aparece.visto { opacity: 1; transform: none; }
+/* Entradas (web.js): un bloque espera invisible hasta que entra en pantalla y entonces sus títulos barajan
+   letras, sus textos parpadean y sus imágenes destellan. Si web.js no llegara a cargar, a los 3 s todo se
+   ve igual: nunca se queda nada escondido. */
+.js .aparece:not(.visto), .js .entrada:not(.visto) { opacity: 0; }
+.js:not(.anima) .aparece, .js:not(.anima) .entrada { animation: seguro 0s 3s forwards; }
+@keyframes seguro { to { opacity: 1; } }
+.letra.barajando { position: relative; -webkit-text-fill-color: transparent; }
+.letra.barajando::before { content: attr(data-g); position: absolute; left: 0; top: 0; -webkit-text-fill-color: currentColor; }
+.destello { animation: destello .76s both; }
+@keyframes destello {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  6.6% { opacity: .55; animation-timing-function: steps(1, end); }
+  13.2% { opacity: .1; animation-timing-function: steps(1, end); }
+  21.1% { opacity: .8; animation-timing-function: steps(1, end); }
+  27.6% { opacity: .3; animation-timing-function: cubic-bezier(.39, .575, .565, 1); }
+  100% { opacity: 1; }
+}
 
 /* ---------- Cabecera y pie de las páginas de texto ---------- */
 .cabecera-fija { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--filete); }

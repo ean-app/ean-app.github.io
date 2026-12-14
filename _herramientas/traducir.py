@@ -67,7 +67,7 @@ PORTADA = [
     ('Pasas el código de barras y el producto entra solo en tu nevera, con su fecha. Antes de que se ponga malo te avisa, y Barri te propone algo para cocinarlo.',
      'Scan the barcode and the product goes straight into your fridge, with its date. Ean tells you before it goes off, and Barri suggests something to cook with it.'),
     ('alt="Código QR de Ean en Google Play"', 'alt="QR code for Ean on Google Play"'),
-    ('¿Estás en el ordenador? Escanéalo con el móvil y descárgala.', 'On a computer? Scan it with your phone to download.'),
+    ('<b>¿Estás en el ordenador?</b><br>Escanéalo con el móvil y descárgala.', '<b>On a computer?</b><br>Scan it with your phone to get the app.'),
     ('<span class="uno">Con sonido</span><span class="otro">Sin sonido</span>', '<span class="uno">Sound on</span><span class="otro">Sound off</span>'),
     ('aria-label="Sonido"', 'aria-label="Sound"'),
     ("'Reproducir' : 'Pausar'", "'Play' : 'Pause'"),

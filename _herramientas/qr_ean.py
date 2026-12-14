@@ -1,7 +1,7 @@
 # Ean, el QR de la app hecho de VERDAD: lleva a la ficha de Google Play y se
 # dibuja con el lenguaje del glifo que diseñó Lander (04_identidad-visual/
 # 08_aplicaciones/cartel/v2/qr_app): trazos rectos de un grueso, los tres ojos
-# y el visor en las cuatro esquinas.
+# (sin el visor de las esquinas: en la web sobraba, Lander 14/12).
 #
 #   python _herramientas/qr_ean.py
 #
@@ -19,8 +19,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "https://play.google.com/store/apps/details?id=com.ean.app"
 TINTA = "#171718"
 GRUESO = 0.76      # grueso del trazo, en módulos (el resto es aire). Medido: con 0,66 OpenCV fallaba la mitad
-AIRE = 3           # módulos entre el código y el visor
-VISOR_LARGO = 5    # largo de cada brazo del visor, en módulos
+AIRE = 0           # sin visor: el código va solo (la página blanca hace de margen)
 
 
 def piezas(m):
@@ -47,17 +46,12 @@ def piezas(m):
         r += [(ox + e, oy + e, 6 + GRUESO, GRUESO), (ox + e, oy + 6 + e, 6 + GRUESO, GRUESO),
               (ox + e, oy + e, GRUESO, 6 + GRUESO), (ox + 6 + e, oy + e, GRUESO, 6 + GRUESO),
               (ox + 2 + e, oy + 2 + e, 2 + GRUESO, 2 + GRUESO)]
-    # visor: cuatro esquinas en L fuera del código
-    a, L, g = -AIRE - GRUESO, VISOR_LARGO, GRUESO
-    b = n + AIRE
-    r += [(a, a, L, g), (a, a, g, L), (b + g - L, a, L, g), (b, a, g, L),
-          (a, b, L, g), (a, b + g - L, g, L), (b + g - L, b, L, g), (b, b + g - L, g, L)]
     return r
 
 
 def svg(r, n):
-    lo = -AIRE - GRUESO
-    lado = n + 2 * (AIRE + GRUESO)
+    lo = 0
+    lado = n
     k = 512 / lado
     f = lambda v: f"{v:.2f}".rstrip("0").rstrip(".")
     rects = "".join(f'<rect x="{f((x - lo) * k)}" y="{f((y - lo) * k)}" width="{f(w * k)}" height="{f(h * k)}"/>' for x, y, w, h in r)
@@ -66,8 +60,8 @@ def svg(r, n):
 
 
 def pintar(r, n, px, margen_blanco=4):
-    lo = -AIRE - GRUESO - margen_blanco
-    lado = n + 2 * (AIRE + GRUESO + margen_blanco)
+    lo = -margen_blanco
+    lado = n + 2 * margen_blanco
     k = px / lado
     im = Image.new("L", (px, px), 255)
     d = ImageDraw.Draw(im)

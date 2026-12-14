@@ -30,3 +30,104 @@ document.querySelectorAll('details.idioma').forEach(menu => {
     requestAnimationFrame(t => { inicio = t; requestAnimationFrame(paso); });
   });
 })();
+
+// ===== Entradas como en mathi.jp (Lander, 14/12): tres efectos con sus mismos tiempos.
+//  · baraja: cada letra aparece por turno (22 ms entre letras) y durante 280 ms enseña letras al azar del
+//    propio texto, cambiando 30 veces por segundo, hasta quedarse con la suya. Para títulos y rótulos.
+//  · parpadeo: cada bloque se enciende y se apaga al azar 320 ms antes de quedarse (60 ms entre bloques).
+//    Para párrafos, listas y preguntas.
+//  · destello: las imágenes entran con cuatro golpes de opacidad (0,55 · 0,1 · 0,8 · 0,3) y un fundido.
+// La letra falsa se pinta encima con ::before y la de verdad sigue debajo en transparente, así que nada
+// cambia de ancho. Al terminar se devuelve el texto original tal cual. Sin animaciones del sistema, no hay
+// ninguna: todo aparece quieto.
+(() => {
+  const raiz = document.documentElement;
+  const bloques = [...document.querySelectorAll('.aparece, .entrada')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bloques.forEach(b => b.classList.add('visto')); return; }
+  raiz.classList.add('anima');
+  const ALFABETO = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+  const ruido = (i, t) => { const e = Math.sin(i * 127.1 + t * 311.7) * 43758.5453; return e - Math.floor(e); };
+  const reloj = (dur, alPaso, alFin, retraso = 0) => {
+    let t0 = null;
+    const paso = ahora => {
+      if (t0 === null) t0 = ahora + retraso * 1000;
+      const t = (ahora - t0) / 1000;
+      if (t >= 0) alPaso(t);
+      if (t < dur) requestAnimationFrame(paso); else alFin();
+    };
+    requestAnimationFrame(paso);
+  };
+
+  function baraja(el, { retraso = 0, oculta = true } = {}) {
+    if (el._baraja) return;
+    el._baraja = true;
+    const original = el.innerHTML, letras = [];
+    const textos = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) textos.push(w.currentNode);
+    textos.forEach(n => {
+      if (!n.textContent.trim()) return;
+      const f = document.createDocumentFragment();
+      [...n.textContent].forEach(c => {
+        if (/\s/.test(c)) { f.appendChild(document.createTextNode(c)); return; }
+        const s = document.createElement('span');
+        s.className = 'letra'; s.textContent = c; s._semilla = Math.random() * 1000;
+        if (oculta) s.style.opacity = '0';
+        f.appendChild(s); letras.push(s);
+      });
+      n.replaceWith(f);
+    });
+    const unicas = [...new Set(letras.map(s => s.textContent))].join('');
+    const fuente = unicas.length > 3 ? unicas : unicas + ALFABETO;
+    const PASO = 0.022, TIEMPO = 0.28;
+    let fotograma = -1;
+    el.style.opacity = '';
+    el.classList.add('visto');
+    reloj((letras.length - 1) * PASO + TIEMPO, t => {
+      const f = Math.floor(t * 30), nuevo = f !== fotograma; fotograma = f;
+      letras.forEach((s, m) => {
+        const v = t - m * PASO, estado = v < 0 ? 0 : v < TIEMPO ? 1 : 2;
+        s.style.opacity = estado === 0 && oculta ? '0' : '';
+        s.classList.toggle('barajando', estado === 1);
+        if (estado === 1 && nuevo) s.dataset.g = fuente[Math.floor(ruido(s._semilla + m, f) * fuente.length)];
+      });
+    }, () => { el.innerHTML = original; el._baraja = false; }, retraso);
+  }
+
+  function parpadeo(els, retraso = 0) {
+    if (!els.length) return;
+    const PASO = 0.06, TIEMPO = 0.32;
+    els.forEach(e => { e.style.opacity = '0'; });
+    let fotograma = -1;
+    reloj((els.length - 1) * PASO + TIEMPO, t => {
+      const f = Math.floor(t * 30); if (f === fotograma) return; fotograma = f;
+      els.forEach((e, d) => {
+        const u = t - d * PASO, encendido = u < 0 ? false : u > TIEMPO ? true : ruido(d + 50, f) < 0.55;
+        e.style.opacity = encendido ? '' : '0';
+      });
+    }, () => els.forEach(e => { e.style.opacity = ''; }), retraso);
+  }
+
+  function destello(els, retraso = 0) {
+    els.forEach((e, i) => { e.style.animationDelay = (retraso + i * 0.08) + 's'; e.classList.add('destello'); e.addEventListener('animationend', () => e.classList.remove('destello'), { once: true }); });
+  }
+
+  const TITULOS = 'h1, h2, h3, h4';
+  function entra(b) {
+    const titulos = b.matches(TITULOS) ? [b] : [...b.querySelectorAll(TITULOS)];
+    const medios = [...b.querySelectorAll('img, video, .insignia, .qr, .calendarios > *, .demo')]
+      .filter(m => !m.closest('.insignia, .qr, .demo') || m.matches('.insignia, .qr, .demo'))
+      .filter(m => m.getBoundingClientRect().width >= 48 || m.matches('.insignia, .qr'));
+    const textos = [...b.querySelectorAll('p, li, details')].filter(t => !t.closest('.qr, .insignia, details > p') && !t.querySelector('p, li'));
+    b.classList.add('visto');
+    titulos.forEach((t, i) => baraja(t, { retraso: i * 0.12 }));
+    parpadeo(textos, titulos.length ? 0.18 : 0);
+    destello(medios, titulos.length ? 0.25 : 0);
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { io.unobserve(e.target); entra(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  bloques.forEach(b => io.observe(b));
+
+  // Al pasar el ratón, los enlaces de la barra y del pie barajan sus letras (sin esconderlas)
+  document.querySelectorAll('.barra nav a, .pie a').forEach(a => a.addEventListener('mouseenter', () => baraja(a, { oculta: false })));
+})();

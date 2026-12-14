@@ -75,16 +75,16 @@
 
   <!-- 1 · Portada -->
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap entrada">
       <h1 class="t-hero">Scan at the supermarket.<br>Ean remembers what expires.</h1>
       <p class="lead">Scan the barcode and the product goes straight into your fridge, with its date. Ean tells you before it goes off, and Barri suggests something to cook with it.</p>
       <div class="hero-acciones">
         <a class="insignia" href="https://play.google.com/store/apps/details?id=com.ean.app"><img src="../assets/img/google-play-en.png" alt="Get it on Google Play" width="184" height="55"></a>
-        <div class="qr"><img src="../assets/img/qr-ean.svg" alt="QR code for Ean on Google Play" width="96" height="96"><span>On a computer? Scan it with your phone to download.</span></div>
+        <div class="qr"><img src="../assets/img/qr-ean.svg" alt="QR code for Ean on Google Play" width="76" height="76"><p><b>On a computer?</b><br>Scan it with your phone to get the app.</p></div>
       </div>
     </div>
 
-    <div class="wrap">
+    <div class="wrap aparece">
       <div class="demo">
         <div class="video" id="reproductor">
           <video id="video" src="../assets/video/ean-capitulo-1.mp4" poster="../assets/video/ean-capitulo-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: how Ean works, from the shopping list to the scanner"></video>
@@ -300,7 +300,7 @@
 
   <!-- 10 · Preguntas -->
   <section class="sec" id="faq">
-    <div class="wrap preguntas">
+    <div class="wrap preguntas aparece">
       <h2>Questions</h2>
       <div>
         <details open><summary>What is Ean?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></svg></summary><p>An Android app that puts your fridge on your phone. Scan what you buy, it is saved with its expiry date, it warns you before it goes off and it suggests recipes with what you have. The app is in Spanish for now.</p></details>
@@ -318,8 +318,8 @@
 
   <!-- 11 · Cierre -->
   <section class="cierre" id="download">
-    <div class="wrap">
-      <h2 class="t-hero aparece">Open the fridge knowing what to cook.</h2>
+    <div class="wrap aparece">
+      <h2 class="t-hero">Open the fridge knowing what to cook.</h2>
       <a class="insignia" href="https://play.google.com/store/apps/details?id=com.ean.app"><img src="../assets/img/google-play-en.png" alt="Get it on Google Play" width="184" height="55"></a>
     </div>
     <div class="escena" aria-hidden="true">
@@ -330,7 +330,7 @@
 </main>
 
 <footer class="pie">
-  <div class="wrap pie-cols">
+  <div class="wrap pie-cols aparece">
     <p class="legal">Final degree project by Lander Martínez Sanz. BA in Graphic Design, IDArte (Vitoria-Gasteiz), 2025/26. Supervisor: Ohiane Romarate.<br><br>Product data from <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, ODbL licence.</p>
     <div><h4>Ean</h4><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#your-data">Your data</a></li><li><a href="#free">Free</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="mailto:eanapp.hola@gmail.com">eanapp.hola@gmail.com</a></li><li><a href="privacy/">Privacy</a></li><li><a href="delete-account/">Delete my account</a></li></ul></div>
@@ -379,9 +379,6 @@
   // Puntos de "Cocinando", como en la app
   const puntos = document.getElementById('puntos'); let n = 0;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { n = (n + 1) % 4; puntos.textContent = '.'.repeat(n); }, 400);
-  // Aparecer al entrar en pantalla
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  document.querySelectorAll('.aparece').forEach(el => io.observe(el));
 </script>
 <script src="../assets/js/web.js" defer></script>
 </body>
