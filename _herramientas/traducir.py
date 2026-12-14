@@ -62,6 +62,7 @@ PORTADA = [
     ('aria-label="Pronto en Google Play. Gratis y sin anuncios. Ir a descargar"', 'aria-label="Coming soon to Google Play. Free, no ads. Go to download"'),
     ('PRONTO EN GOOGLE PLAY', 'COMING SOON TO GOOGLE PLAY'),
     ('GRATIS Y SIN ANUNCIOS', 'FREE AND NO ADS'),
+    ('google-play-es.png" alt="Disponible en Google Play"', 'google-play-en.png" alt="Get it on Google Play"'),
     ('Escanea en el súper.<br>Ean se acuerda de lo que caduca.', 'Scan at the supermarket.<br>Ean remembers what expires.'),
     ('Pasas el código de barras y el producto entra solo en tu nevera, con su fecha. Antes de que se ponga malo te avisa, y Barri te propone algo para cocinarlo.',
      'Scan the barcode and the product goes straight into your fridge, with its date. Ean tells you before it goes off, and Barri suggests something to cook with it.'),
