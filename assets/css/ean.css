@@ -346,10 +346,16 @@ h1, h2, h3 { font-weight: 500; }
 .cierre .insignia { margin-top: 30px; }
 .platos img { mix-blend-mode: multiply; }  /* el fondo casi blanco de la foto se funde con la página */
 
-/* La flecha de Descargar baja y sube mientras el ratón está encima */
-.btn .flecha { transform-box: fill-box; }
-.btn:hover .flecha, .btn:focus-visible .flecha { animation: flecha-baja .9s ease-in-out infinite; }
-@keyframes flecha-baja { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+/* La flecha de Descargar baja, se esconde al pasar la raya de la bandeja y
+   vuelve a entrar desde arriba. Una vez por cada vez que entras con el ratón. */
+.btn .flecha { transform-box: view-box; }
+.btn:hover .flecha, .btn:focus-visible .flecha { animation: flecha-baja .7s cubic-bezier(.5, 0, .3, 1); }
+@keyframes flecha-baja {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(17px); }
+  45.01% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
 
 /* Idioma: el mundo de Lucide y un menú recto, como las hojas de la app */
 .idioma { position: relative; }
