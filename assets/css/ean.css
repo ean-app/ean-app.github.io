@@ -588,3 +588,10 @@ html.ios .solo-android { display: block; }
   .pie-cols a { display: inline-block; padding: 8px 0; }   /* sin solaparse: una línea cada 44 px */
   .barra .logo { padding: 9px 0; margin: -9px 0; }
 }
+
+/* 404: Barri y una salida, nada más */
+.no-existe { min-height: 70svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 120px var(--margen) 80px; }
+.no-existe img { width: 104px; height: auto; }
+.no-existe h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -.02em; margin: 0; }
+.no-existe p { margin: 0; color: var(--tinta-2); font-size: 18px; }
+.no-existe .en { margin-top: 18px; font-size: 14px; color: var(--tinta-3); }
