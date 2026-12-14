@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#00B56B">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/assets/css/ean.css?v=20261214h">
+  <link rel="stylesheet" href="/assets/css/ean.css?v=20261214i">
 </head>
 <body>
 <header class="cabecera">
@@ -34,12 +34,46 @@
   </div>
 </header>
 <main class="pagina no-existe">
-  <img src="/assets/img/barri-none.webp" alt="" width="104" height="120">
+  <div class="chispazo" aria-hidden="true"></div>
+  <button class="barri-404" type="button" aria-label="Darle otro calambre a Barri"><img src="/assets/img/barri_electrocutado_antes.png" alt="" width="150" height="249"></button>
   <h1>Esta página no existe.</h1>
-  <p>Puede que el enlace esté mal escrito o que la página ya no esté.</p>
+  <p>Barri ha ido a buscarla y se ha llevado un calambre.</p>
   <a class="btn btn-verde" href="/">Volver al inicio</a>
   <p class="en" lang="en">This page doesn't exist. <a href="/en/">Go to the English site</a>.</p>
 </main>
+<script>
+// El 404 es la animación de la app de Barri sin red (04_barri_electrocutado del autor): el rayo le cae en la
+// antena y, en los fogonazos negros del dibujo, se apaga la pantalla entera. Solo tres apagones y separados
+// (nunca más de tres destellos por segundo: el límite de las pautas de accesibilidad para no hacer daño).
+// Tocar a Barri le da otro calambre. Sin animaciones del sistema, Barri quieto y sin apagones.
+(() => {
+  const boton = document.querySelector('.barri-404'), img = boton.querySelector('img');
+  const pantalla = document.querySelector('.chispazo');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { img.src = '/assets/img/barri_electrocutado.png'; boton.disabled = true; return; }
+  const APAGONES = [[1254, 1320], [1716, 1848], [2343, 2442]];   // ms del dibujo en que el fotograma es negro
+  const DURA = 3036;                                                // lo que dura la entrada; luego, el bucle
+  let entra = null, bucle = null, corriendo = false, timers = [];
+  const trae = u => fetch(u).then(r => r.blob());
+  Promise.all([trae('/assets/img/barri_electrocutado_entra.webp'), trae('/assets/img/barri_electrocutado_bucle.webp')])
+    .then(([a, b]) => { entra = a; bucle = URL.createObjectURL(b); setTimeout(calambre, 500); })
+    .catch(() => {});
+  function calambre() {
+    if (!entra || corriendo) return;
+    corriendo = true; timers.forEach(clearTimeout); timers = [];
+    const url = URL.createObjectURL(entra);        // una dirección nueva cada vez: así la animación empieza de cero
+    const pre = new Image(); pre.src = url;
+    pre.decode().catch(() => {}).then(() => {
+      img.src = url;
+      APAGONES.forEach(([d, h]) => {
+        timers.push(setTimeout(() => pantalla.classList.add('on'), d));
+        timers.push(setTimeout(() => pantalla.classList.remove('on'), h));
+      });
+      timers.push(setTimeout(() => { img.src = bucle; URL.revokeObjectURL(url); corriendo = false; }, DURA));
+    });
+  }
+  boton.addEventListener('click', calambre);
+})();
+</script>
 <footer class="pie">
   <div class="wrap pie-cols">
     <p class="legal">Trabajo de Fin de Estudios de Lander Martínez Sanz. Grado en Diseño Gráfico, IDArte (Vitoria-Gasteiz), curso 2025/26. Tutora: Ohiane Romarate.<br><br>Datos de productos de <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, licencia ODbL.</p>
@@ -50,6 +84,6 @@
   </div>
   <div class="marca-gigante"><img src="/assets/img/ean_base_verde.svg" alt="Ean" width="143" height="53"></div>
 </footer>
-<script src="/assets/js/web.js?v=20261214h" defer></script>
+<script src="/assets/js/web.js?v=20261214i" defer></script>
 </body>
 </html>

@@ -151,3 +151,66 @@ document.querySelectorAll('details.idioma').forEach(menu => {
   ventana.addEventListener('click', e => { const r = ventana.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) ventana.close(); });   // fuera de la caja
   ventana.addEventListener('close', () => { if (desde) desde.focus(); });
 })();
+
+// ===== Guiños (14/12). Pequeños, para quien se fija; ninguno estorba ni tapa nada importante.
+//  · en la consola, un "bip bip" para quien mire el código;
+//  · al cambiar de pestaña, el título avisa de que algo caduca;
+//  · escribir "barri" en cualquier sitio (o abrir "¿Quién es Barri?") hace que Barri asome por la esquina y salude
+//    con su bocadillo, la animación de la app;
+//  · sin conexión, el Barri electrocutado de la app lo dice, y se va solo cuando vuelve la red.
+(() => {
+  const EN = document.documentElement.lang === 'en';
+  const raiz = new URL('../', document.currentScript ? document.currentScript.src : location.href);   // assets/
+  const img = n => new URL('img/' + n, raiz).href;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  console.log('%c bip bip ', 'background:#00B56B;color:#0C2D27;font:600 14px sans-serif;padding:4px 8px',
+    EN ? 'Peeking at the code? Ean is a final degree project by Lander Martínez. Say hi: eanapp.hola@gmail.com'
+       : '¿Curioseando el código? Ean es un Trabajo de Fin de Estudios de Lander Martínez. Escribe a eanapp.hola@gmail.com');
+
+  const titulo = document.title;
+  document.addEventListener('visibilitychange', () => {
+    document.title = document.hidden ? (EN ? 'Bip bip… something is about to expire' : 'Bip bip… algo está a punto de caducar') : titulo;
+  });
+
+  // Barri asoma por la esquina de abajo
+  let asoma = null, fuera = 0;
+  function saluda() {
+    if (!asoma) {
+      asoma = document.createElement('div');
+      asoma.className = 'barri-asoma'; asoma.setAttribute('aria-hidden', 'true');
+      asoma.innerHTML = '<img alt="" width="85" height="155">';
+      document.body.appendChild(asoma);
+    }
+    const i = asoma.querySelector('img');
+    i.src = img(quieto ? 'barri_bip.png' : 'barri_bip.webp') + (quieto ? '' : '?' + Date.now());   // empieza de cero cada vez
+    requestAnimationFrame(() => asoma.classList.add('ve'));
+    clearTimeout(fuera); fuera = setTimeout(() => asoma.classList.remove('ve'), 4200);
+  }
+  let tecleado = '';
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
+    if (e.key.length !== 1) return;
+    tecleado = (tecleado + e.key.toLowerCase()).slice(-5);
+    if (tecleado === 'barri') saluda();
+  });
+  document.querySelectorAll('details').forEach(d => {
+    if (/Barri\?/.test(d.querySelector('summary')?.textContent || '')) d.addEventListener('toggle', () => { if (d.open) saluda(); });
+  });
+
+  // Sin conexión
+  const sinRed = new Image(); sinRed.src = img('barri_electrocutado.png');   // se trae ya: sin red no se podría
+  let aviso = null;
+  addEventListener('offline', () => {
+    if (!aviso) {
+      aviso = document.createElement('div');
+      aviso.className = 'sin-red'; aviso.setAttribute('role', 'status');
+      aviso.innerHTML = '<img alt="" width="30" height="50"><p></p>';
+      aviso.querySelector('img').src = sinRed.src;
+      aviso.querySelector('p').textContent = EN ? "No connection. What you've already seen is still here." : 'Sin conexión. Lo que ya has visto sigue aquí.';
+      document.body.appendChild(aviso);
+    }
+    requestAnimationFrame(() => aviso.classList.add('ve'));
+  });
+  addEventListener('online', () => { if (aviso) aviso.classList.remove('ve'); });
+})();
