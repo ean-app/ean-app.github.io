@@ -82,7 +82,7 @@ PORTADA = [
     ('<p class="descarga-nota">Gratis y sin anuncios. Para Android 8 o superior.</p>', '<p class="descarga-nota">Free and ad-free. For Android 8 or later.</p>'),
     ('<p class="solo-android">Ean es solo para Android, de momento. En iPhone todavía no está.</p>', '<p class="solo-android">Ean is Android only for now. There is no iPhone version yet.</p>'),
     ('<p class="solo-android">Solo para Android, de momento.</p>', '<p class="solo-android">Android only, for now.</p>'),
-    ('<p class="nota-precio">Hace falta una cuenta para guardar tu nevera y compartirla.</p>', '<p class="nota-precio">You need an account to save your fridge and share it.</p>'),
+    ('<p class="nota-precio">Para Android 8 o superior. Hace falta una cuenta para guardar tu nevera y compartirla.</p>', '<p class="nota-precio">For Android 8 or later. You need an account to save your fridge and share it.</p>'),
     ('<h2 id="vd-titulo">Descarga Ean en tu móvil</h2>', '<h2 id="vd-titulo">Get Ean on your phone</h2>'),
     ('<p>Abre la cámara del móvil y apunta al código. Te lleva a Google Play.</p>', '<p>Open your phone camera and point it at the code. It takes you to Google Play.</p>'),
     ('<p class="vd-o">o, si tienes la sesión de Google abierta aquí,</p>', '<p class="vd-o">or, if you are signed in to Google here,</p>'),
