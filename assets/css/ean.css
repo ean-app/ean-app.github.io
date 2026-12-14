@@ -415,24 +415,23 @@ h1, h2, h3 { font-weight: 500; }
 @media (max-width: 860px) { .pie-cols { grid-template-columns: 1fr 1fr; } .pie-cols > :first-child { grid-column: 1 / -1; } }
 
 /* Aparecer al hacer scroll (sin JS no se oculta nada) */
-/* Entradas (web.js): un bloque espera invisible hasta que entra en pantalla y entonces sus títulos suben,
-   sus textos aparecen y sus imágenes cargan. Si web.js no llegara a cargar, a los 3 s todo se
+/* Entradas (web.js): un bloque espera invisible hasta que entra en pantalla y entonces sus títulos barajan
+   letras, sus textos parpadean y sus imágenes destellan. Si web.js no llegara a cargar, a los 3 s todo se
    ve igual: nunca se queda nada escondido. */
 .js .aparece:not(.visto), .js .entrada:not(.visto) { opacity: 0; }
 .js:not(.anima) .aparece, .js:not(.anima) .entrada { animation: seguro 0s 3s forwards; }
 @keyframes seguro { to { opacity: 1; } }
 .letra.barajando { position: relative; -webkit-text-fill-color: transparent; }
 .letra.barajando::before { content: attr(data-g); position: absolute; left: 0; top: 0; -webkit-text-fill-color: currentColor; }
-/* Entradas (Lander, 14/12: "que parezcan cargas, no errores"): los títulos suben palabra a palabra desde
-   detrás de su línea, los textos aparecen con un fundido corto y las imágenes CARGAN de arriba abajo en cinco
-   tramos, como una imagen que llega por la red. Todo con el mismo ritmo, ninguno al azar. */
-.palabra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
-.palabra > span { display: inline-block; animation: sube .75s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes sube { from { transform: translateY(105%); } to { transform: none; } }
-.aparece-texto { animation: aparece .6s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes aparece { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.carga { animation: carga .5s steps(5, jump-end) both; }
-@keyframes carga { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+.destello { animation: destello .76s both; }
+@keyframes destello {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  6.6% { opacity: .55; animation-timing-function: steps(1, end); }
+  13.2% { opacity: .1; animation-timing-function: steps(1, end); }
+  21.1% { opacity: .8; animation-timing-function: steps(1, end); }
+  27.6% { opacity: .3; animation-timing-function: cubic-bezier(.39, .575, .565, 1); }
+  100% { opacity: 1; }
+}
 }
 
 /* ---------- Cabecera y pie de las páginas de texto ---------- */
