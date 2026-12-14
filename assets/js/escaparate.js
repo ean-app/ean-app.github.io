@@ -29,9 +29,10 @@
   const cabecera = document.querySelector('.cabecera');
   const estado = $('.esc-estado');
 
-  // ---- el escáner, como en el capítulo 1 del vídeo (cap1_escaner.jsx, escaneo_b + tracking.json): el vídeo avanza con
-  // el scroll y la app lee el código a los 6,1 s y la fecha a los 10,2 s (segundos del vídeo original). El marco verde
-  // sigue lo leído un momento. Al acabar el vídeo entra Mi carrito por la derecha.
+  // ---- el escáner, como en el capítulo 1 del vídeo (cap1_escaner.jsx, escaneo_b + tracking.json): el vídeo empieza
+  // solo al llegar al capítulo (Lander: que no avance con el scroll) y la app lee el código a los 6,1 s y la fecha a los
+  // 10,2 s (segundos del vídeo original). El marco verde sigue lo leído un momento. Al acabar el vídeo entra Mi carrito
+  // por la derecha. Cada vez que se vuelve al capítulo, empieza de nuevo.
   const ESCANER = 2, T0V = 2.0, TV = 10;               // la pantalla, y el trozo del vídeo original que lleva
   const LEE = { codigo: 6.1, fecha: 10.2 };
   const PISTA = {
@@ -42,15 +43,15 @@
   const p1 = $('.paso.p1'), p2 = $('.paso.p2'), carro = $('.esc-carro'), carrito = $('.esc-carrito');
   let tPrevio = 0;
   // el vídeo se carga entero en memoria: así se puede mover a cualquier fotograma aunque el servidor no sirva por trozos
-  fetch(raspa.currentSrc || raspa.src).then(r => r.ok ? r.blob() : null).then(b => { if (b) raspa.src = URL.createObjectURL(b); }).catch(() => {});
+  fetch(raspa.currentSrc || raspa.src).then(r => r.ok ? r.blob() : null).then(b => { if (b && raspa.paused) raspa.src = URL.createObjectURL(b); }).catch(() => {});
   const enPista = (pista, t) => { const p = pista.p; let i = 0; while (i < p.length - 2 && p[i + 1][0] < t) i++; const a = p[i], b = p[i + 1], f = clamp((t - a[0]) / (b[0] - a[0])); return [lerp(a[1], b[1], f), lerp(a[2], b[2], f)]; };
   const repite = (el, cl) => { el.classList.remove(cl); void el.offsetWidth; el.classList.add(cl); };
-  function escaner(v, seVe) {
-    const t = T0V + clamp((v + 0.05) / 0.72) * TV;      // segundo del vídeo original
-    if (seVe && raspa.readyState >= 1 && Math.abs(raspa.currentTime - (t - T0V)) > 1 / 40) raspa.currentTime = Math.min(t - T0V, raspa.duration - 0.05 || 0);
+  let escFin = 0, escCorre = false;
+  function escaner() {
+    const t = T0V + clamp(raspa.currentTime || 0, 0, TV);  // segundo del vídeo original
     const codigo = t >= LEE.codigo, fecha = t >= LEE.fecha;
-    if (seVe && codigo && tPrevio < LEE.codigo) { repite(velo, 'golpe'); repite(luz, 'golpe'); repite(caza, 'golpe'); repite(p1, 'pop'); repite(p2, 'pop'); }
-    if (seVe && fecha && tPrevio < LEE.fecha) { repite(velo, 'golpe'); repite(luz, 'golpe'); repite(caza, 'golpe'); repite(p2, 'pop'); }
+    if (codigo && tPrevio < LEE.codigo) { repite(velo, 'golpe'); repite(luz, 'golpe'); repite(caza, 'golpe'); repite(p1, 'pop'); repite(p2, 'pop'); }
+    if (fecha && tPrevio < LEE.fecha) { repite(velo, 'golpe'); repite(luz, 'golpe'); repite(caza, 'golpe'); repite(p2, 'pop'); }
     tPrevio = t;
     p1.classList.toggle('activo', !codigo); p1.classList.toggle('hecho', codigo);
     p2.classList.toggle('activo', codigo && !fecha); p2.classList.toggle('hecho', fecha);
@@ -64,9 +65,25 @@
       pon(caza, 'left', (cx * 100).toFixed(2) + '%'); pon(caza, 'top', (cy * 100).toFixed(2) + '%');
       pon(caza, 'width', (pista.w * 100) + '%'); pon(caza, 'height', (pista.h * 100) + '%');
     }
-    const panel = suave(clamp((v - 0.74) / 0.12));
+    // al acabar el vídeo, un respiro y entra el carrito
+    if (!escFin && (raspa.ended || t >= T0V + TV - 0.06)) escFin = performance.now();
+    const panel = escFin ? suave(clamp(((performance.now() - escFin) / 1000 - 0.3) / 0.5)) : 0;
     pon(carrito, 'transform', `translate3d(${(105 * (1 - panel)).toFixed(2)}%, 0, 0)`);
+    return panel < 1;
   }
+  function pasoEscaner() { if (escCorre && escaner()) requestAnimationFrame(pasoEscaner); else escCorre = false; }
+  function arrancaEscaner() {
+    tPrevio = 0; escFin = 0;
+    if (quieto) {                                        // sin animaciones: el final, quieto, con el carrito
+      if (raspa.duration) raspa.currentTime = raspa.duration - 0.05;
+      escFin = performance.now() - 5000; escaner(); return;
+    }
+    try { raspa.currentTime = 0; } catch (e) {}
+    raspa.play().catch(() => {});
+    escaner();
+    if (!escCorre) { escCorre = true; requestAnimationFrame(pasoEscaner); }
+  }
+  function paraEscaner() { raspa.pause(); escCorre = false; }
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -249,7 +266,6 @@
       if (y < 3) arriba = j;
     }
     pon(estado, 'className', arriba === ESCANER ? 'esc-estado oscura' : 'esc-estado');
-    escaner(x - (O + (ESCANER - 1) * D), arriba >= ESCANER - 1 && arriba <= ESCANER);
     const conPie = clamp((x - O + 0.1) / 0.2);
     pon(piesCaja, 'color', TINTAS[Math.max(0, cap)]);
     // "Ver el proyecto" mientras hay capítulos; en el último, después de ver los cuatro pasos, "Descargar gratis"
@@ -270,6 +286,7 @@
     if (ve !== activo) {
       activo = ve;
       videos.forEach((vd, j) => { if (j === ESCANER) return; if (j === ve && visible) vd.play().catch(() => {}); else vd.pause(); });
+      if (ve === ESCANER && visible) arrancaEscaner(); else paraEscaner();
     }
   }
 
@@ -311,11 +328,11 @@
   }
   new IntersectionObserver(es => es.forEach(e => {
     visible = e.isIntersecting;
-    if (!visible) videos.forEach(v => v.pause());
+    if (!visible) { videos.forEach(v => v.pause()); paraEscaner(); }
     else { activo = -1; leer(); despierta(); }
   })).observe(sec);
 
-  dibujarPatron(); leer(); actual = objetivo; pinta(); cabeceraSegun();
+  dibujarPatron(); leer(); actual = objetivo; escaner(); pinta(); cabeceraSegun();
   if (document.fonts) document.fonts.ready.then(() => { dibujarPatron(); pinta(); });   // el titular ya mide lo que mide
   sec.pintarYa = () => { leer(); actual = objetivo; pinta(); };   // pinta el fotograma del scroll actual sin esperar (para revisarlo)
 })();
