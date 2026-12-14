@@ -107,20 +107,20 @@ h1, h2, h3 { font-weight: 500; }
    frente y empiezan los capítulos: el vídeo sube dentro del móvil, el fondo se funde con el siguiente color de
    la app y el nombre gigante cruza por detrás. Todo con transform y opacity, calculado en escaparate.js. */
 .escaparate { position: relative; height: calc(100svh + 520svh); }
-.esc-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--blanco); --mh: min(calc(100svh - 300px), 620px); }
+.esc-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--blanco); --mh: min(calc(100svh - 320px), 600px); }
 .esc-fondos i { position: absolute; inset: 0; opacity: 0; }
 .f-verde { background: var(--verde); } .f-noche { background: var(--verde-noche); } .f-gris { background: var(--gris); } .f-blanco { background: var(--blanco); }
 .esc-trazo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .esc-trazo path { fill: none; stroke: var(--verde); stroke-width: 170; stroke-linecap: butt; stroke-linejoin: miter; }
 .t-alto { display: none; }
 @media (max-aspect-ratio: 1/1) { .t-ancho { display: none; } .t-alto { display: block; } }
-.esc-nombres span { position: absolute; left: 50%; top: calc(124px + var(--mh) / 2); white-space: nowrap; font-size: clamp(96px, 16vw, 280px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; opacity: 0; transform: translate(-50%, -50%); will-change: transform, opacity; }
+.esc-nombres span { position: absolute; left: 50%; top: calc(144px + var(--mh) / 2); white-space: nowrap; font-size: clamp(96px, 16vw, 280px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; opacity: 0; transform: translate(-50%, -50%); will-change: transform, opacity; }
 .esc-nombres span:nth-child(1) { color: var(--verde-noche); }
 .esc-nombres span:nth-child(2) { color: var(--verde); }
 .esc-nombres span:nth-child(3) { color: var(--tinta); }
 .esc-nombres span:nth-child(4) { color: var(--verde); }
 /* El móvil: la caja de fuera fija la perspectiva y la de dentro gira. Marco negro, pantalla con el vídeo. */
-.esc-movil { position: absolute; left: 50%; top: 124px; width: calc(var(--mh) * .4494 + 20px); height: calc(var(--mh) + 20px); margin-left: calc((var(--mh) * .4494 + 20px) / -2); perspective: 1800px; }
+.esc-movil { position: absolute; left: 50%; top: 144px; width: calc(var(--mh) * .4494 + 20px); height: calc(var(--mh) + 20px); margin-left: calc((var(--mh) * .4494 + 20px) / -2); perspective: 1800px; }
 .esc-giro { position: absolute; inset: 0; border-radius: 34px; background: var(--tinta); padding: 10px; transform-origin: 50% 50%; will-change: transform;
   box-shadow: 0 2px 0 1px #2c2c2e inset, 0 40px 80px -30px rgba(12, 45, 39, .55), 0 18px 30px -18px rgba(23, 23, 24, .5); }
 .esc-giro::after { content: ""; position: absolute; left: 50%; top: 18px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #000; box-shadow: 0 0 0 2px #1f1f21; }
