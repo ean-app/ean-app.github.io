@@ -433,4 +433,7 @@ if __name__ == "__main__":
         print(f"{destino}: {'ok' if not faltan else str(len(faltan)) + ' frases sin encontrar'}")
         for f in faltan:
             print("   ·", f); mal = True
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seguridad
+    seguridad.todo()   # la CSP se calcula con las huellas de los scripts ya traducidos
     sys.exit(1 if mal else 0)

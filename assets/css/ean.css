@@ -509,12 +509,12 @@ html.ios .solo-android { display: block; }
 
 /* 404: Barri y una salida, nada más */
 .no-existe { min-height: 70svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 120px var(--margen) 80px; }
-.barri-404 { position: relative; z-index: 100; display: block; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; }
+.barri-404 { position: relative; z-index: 2147483001; display: block; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; }
 .barri-404:disabled { cursor: default; }
 .barri-404 img { width: 150px; height: auto; }
 .barri-404:focus-visible { outline: 2px solid var(--verde-oscuro); outline-offset: 6px; }
 /* el apagón: el negro exacto del fotograma (#090909), por encima de todo menos de Barri */
-.chispazo { position: fixed; inset: 0; z-index: 99; background: #090909; opacity: 0; pointer-events: none; }
+.chispazo { position: fixed; inset: -50vh -50vw; z-index: 2147483000; background: #090909; opacity: 0; pointer-events: none; }
 .chispazo.on { opacity: 1; }
 .no-existe h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -.02em; margin: 0; }
 .no-existe p { margin: 0; color: var(--tinta-2); font-size: 18px; }

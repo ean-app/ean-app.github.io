@@ -1,0 +1,3 @@
+# GitHub Pages: publica .well-known (security.txt) y deja fuera las herramientas de trabajo.
+include: [".well-known"]
+exclude: ["_herramientas"]
