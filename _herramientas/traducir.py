@@ -17,8 +17,9 @@ PAGINAS = {
     "privacidad/index.html": "en/privacy/index.html",
     "borrar-cuenta/index.html": "en/delete-account/index.html",
     "nueva-contrasena/index.html": "en/new-password/index.html",
+    "cuenta-confirmada/index.html": "en/account-confirmed/index.html",
 }
-CARPETA = {"privacidad/": "privacy/", "borrar-cuenta/": "delete-account/", "nueva-contrasena/": "new-password/"}
+CARPETA = {"privacidad/": "privacy/", "borrar-cuenta/": "delete-account/", "nueva-contrasena/": "new-password/", "cuenta-confirmada/": "account-confirmed/"}
 ANCLAS = {"como-funciona": "how-it-works", "tus-datos": "your-data", "gratis": "free",
           "preguntas": "faq", "descargar": "download"}
 
@@ -401,8 +402,20 @@ NUEVA = [
     ('boton.textContent = "Guardar contraseña"', 'boton.textContent = "Save password"'),
 ]
 
+CONFIRMADA = [
+    ('<li><a href="../privacidad/">Privacidad</a></li>', '<li><a href="../privacidad/">Privacy</a></li>'),
+    ('<title>Cuenta confirmada, Ean</title>', '<title>Account confirmed, Ean</title>'),
+    ('content="Tu correo está confirmado. Vuelve a la app de Ean y entra."', 'content="Your email is confirmed. Go back to the Ean app and sign in."'),
+    ('<h1 id="titulo">Tu correo está confirmado</h1>', '<h1 id="titulo">Your email is confirmed</h1>'),
+    ('Vuelve a la app de Ean y entra con tu correo y tu contraseña.', 'Go back to the Ean app and sign in with your email and password.'),
+    ('El enlace ha caducado o ya se ha usado. Si ya confirmaste el correo, entra en la app sin más. Si no, vuelve a crear la cuenta en la app y te mandamos otro.',
+     'The link has expired or has already been used. If you already confirmed your email, just sign in to the app. If not, create the account again in the app and we will send you another one.'),
+    ("'No hemos podido confirmar el correo'", "'We could not confirm your email'"),
+]
+
 POR_PAGINA = {"index.html": PORTADA, "privacidad/index.html": PRIVACIDAD,
-              "borrar-cuenta/index.html": BORRAR, "nueva-contrasena/index.html": NUEVA}
+              "borrar-cuenta/index.html": BORRAR, "nueva-contrasena/index.html": NUEVA,
+              "cuenta-confirmada/index.html": CONFIRMADA}
 
 
 def traducir(origen, destino, pares):

@@ -10,7 +10,8 @@ import base64, hashlib, os, re
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGINAS = ["index.html", "404.html", "privacidad/index.html", "borrar-cuenta/index.html",
            "nueva-contrasena/index.html", "en/index.html", "en/privacy/index.html",
-           "en/delete-account/index.html", "en/new-password/index.html"]
+           "en/delete-account/index.html", "en/new-password/index.html",
+           "cuenta-confirmada/index.html", "en/account-confirmed/index.html"]
 SUPABASE = "https://gektywivruclrxbitvmv.supabase.co"
 CDN = "https://cdn.jsdelivr.net"   # Matter.js (el pie) y supabase-js (las páginas de cuenta)
 CUENTA = ("borrar-cuenta", "nueva-contrasena", "delete-account", "new-password")
