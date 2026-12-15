@@ -9,6 +9,7 @@
   if (!sec) return;
   const ancho = () => document.documentElement.style.setProperty('--vw', document.documentElement.clientWidth / 100 + 'px');
   ancho(); addEventListener('resize', ancho);
+  if (/[?&]huecos\b/.test(location.search)) { const m = sec.querySelector('.mockups'); if (m) m.classList.add('ver-huecos'); }
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const raton = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
