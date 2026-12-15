@@ -967,22 +967,26 @@ p, blockquote, li { text-wrap: pretty; }
 /* los mockups: un muro de fotos de borde a borde de la ventana y sin juntas, como un muro de marca.
    Hueco vacío = gris con la retícula de puntos y su nombre; con foto, la foto llena el marco (cover) */
 /* --vw es el ancho de la ventana SIN la barra de scroll (fuera.js); 100vw la incluye y el muro se iría 8 px a la izquierda */
-.mockups { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: calc(var(--vw, 1vw) * 5); gap: 0;
+.mockups { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(10, calc(var(--vw, 1vw) * 100 / 24)); gap: 0;
   margin: clamp(48px, 7vw, 112px) calc(50% - var(--vw, 1vw) * 50) 0; }
 .mk { position: relative; margin: 0; overflow: hidden; background-color: var(--gris);
   background-image: radial-gradient(rgba(23, 23, 24, .14) 1px, transparent 1.4px); background-size: 16px 16px; background-position: 8px 8px; }
-.mk:nth-child(even):not(:has(img)) { background-color: var(--filete); }
+.mk:not(:has(img)) { box-shadow: inset 0 0 0 .5px var(--filete-2); }   /* solo para ver los huecos vacíos; las fotos van pegadas */
+.mk:not(:has(img))::after { white-space: nowrap; }
 .mk:not(:has(img))::after { content: attr(data-pieza); position: absolute; left: 16px; bottom: 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
 .mk img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; transform: translate3d(0, var(--py, 0px), 0) scale(var(--zoom, 1)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); will-change: transform; cursor: zoom-in; }
 .mk:hover img { --zoom: 1.03; }
 /* se descubren de abajo arriba al entrar en pantalla, una detrás de otra */
 .js .mk:has(img):not(.visto) { clip-path: inset(100% 0 0 0); }
 .js .mk:has(img) { clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.7, 0, .2, 1); transition-delay: var(--retraso, 0s); }
-.mk-1 { grid-column: 1 / 9; grid-row: 1 / span 7; }
-.mk-2 { grid-column: 9 / 13; grid-row: 1 / span 7; --retraso: .12s; }
-.mk-3 { grid-column: 1 / 5; grid-row: 8 / span 6; }
-.mk-4 { grid-column: 5 / 9; grid-row: 8 / span 6; --retraso: .12s; }
-.mk-5 { grid-column: 9 / 13; grid-row: 8 / span 6; --retraso: .24s; }
+/* 13 huecos en 12 columnas × 10 filas (una fila mide media columna: 1 columna × 2 filas es un cuadrado). En total
+   mide 5/12 del ancho de la ventana de alto */
+.mk-1 { grid-area: 1 / 1 / 5 / 4; }    .mk-2 { grid-area: 1 / 4 / 5 / 6; }    .mk-3 { grid-area: 1 / 6 / 7 / 10; }
+.mk-4 { grid-area: 1 / 10 / 4 / 13; }  .mk-5 { grid-area: 4 / 10 / 7 / 12; }  .mk-6 { grid-area: 4 / 12 / 7 / 13; }
+.mk-7 { grid-area: 5 / 1 / 11 / 3; }   .mk-8 { grid-area: 5 / 3 / 8 / 6; }    .mk-9 { grid-area: 8 / 3 / 11 / 5; }
+.mk-10 { grid-area: 8 / 5 / 11 / 6; }  .mk-11 { grid-area: 7 / 6 / 11 / 8; }  .mk-12 { grid-area: 7 / 8 / 11 / 10; }
+.mk-13 { grid-area: 7 / 10 / 11 / 13; }
+.mk:nth-child(3n+2) { --retraso: .1s; } .mk:nth-child(3n) { --retraso: .2s; }
 /* la foto en grande */
 .mk-ver { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; overflow: visible; }
 .mk-ver::backdrop { background: rgba(23, 23, 24, .86); }
@@ -1007,10 +1011,13 @@ p, blockquote, li { text-wrap: pretty; }
   .mu-visitas { grid-column: 1 / -1; grid-row: 2; padding: 0 8%; }
   .mu-tote-a { grid-column: 1; grid-row: 3; padding: 0 4%; }
   .mu-tote-b { grid-column: 2; grid-row: 3; padding: 0 4%; }
-  .mockups { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; grid-auto-flow: dense; }
-  .mk { grid-column: 1 / -1 !important; grid-row: auto !important; aspect-ratio: 4 / 3; }
-  .mk-2, .mk-4 { grid-column: auto !important; aspect-ratio: 4 / 5; }
-  .mk:nth-child(even):not(:has(img)) { background-color: var(--filete); }
+  .mockups { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: calc(var(--vw, 1vw) * 100 / 3); grid-auto-flow: dense; }
+  .mk { grid-area: auto !important; }
+  .mk-1, .mk-7 { grid-column: span 2 !important; grid-row: span 2 !important; }
+  .mk-13 { grid-column: 1 / -1 !important; }
+  .mk:not(:has(img))::after { left: 8px; bottom: 6px; font-size: 10px; }
+  .mk:not(:has(img)) { box-shadow: inset 0 0 0 .5px var(--filete-2); }   /* solo para ver los huecos vacíos; las fotos van pegadas */
+.mk:not(:has(img))::after { white-space: nowrap; }
 .mk:not(:has(img))::after { left: 12px; bottom: 10px; font-size: 11px; }
 }
 }
