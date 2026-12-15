@@ -27,7 +27,7 @@
 
   if (quieto) return;
   const primera = sec.querySelector('.tg-carta');
-  const mesa = sec.querySelector('.mu-mesa');
+  const mesa = primera && primera.closest('.mu');
   if (primera && mesa) {
     const o = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
