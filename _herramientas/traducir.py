@@ -412,8 +412,8 @@ def traducir(origen, destino, pares):
     s = re.sub(r'<summary aria-label="Idioma: español">(<svg.*?</svg>)ES</summary>', r'<summary aria-label="Language: English">\1EN</summary>', s, flags=re.S)
     s = re.sub(r'<a href="\./" lang="es" hreflang="es" aria-current="true">Español(<svg.*?</svg>)</a>\s*<a href="[^"]*" lang="en" hreflang="en">English</a>',
                lambda m: f'<a href="{es_rel}" lang="es" hreflang="es">Español</a>\n        <a href="./" lang="en" hreflang="en" aria-current="true">English{m.group(1)}</a>', s, flags=re.S)
-    s = re.sub(r'<li><a href="\./" hreflang="es">Español</a></li><li><a href="[^"]*" lang="en" hreflang="en">English</a></li>',
-               f'<li><a href="{es_rel}" lang="es" hreflang="es">Español</a></li><li><a href="./" hreflang="en">English</a></li>', s)
+    s = re.sub(r'<li><a href="\./" hreflang="es"( aria-current="true")?>Español</a></li><li><a href="[^"]*" lang="en" hreflang="en">English</a></li>',
+               f'<li><a href="{es_rel}" lang="es" hreflang="es">Español</a></li><li><a href="./" hreflang="en" aria-current="true">English</a></li>', s)
     # canonical y og:url
     es_abs = DOMINIO + origen.replace("index.html", "")
     en_abs = DOMINIO + destino.replace("index.html", "")

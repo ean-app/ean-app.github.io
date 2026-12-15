@@ -295,7 +295,7 @@ h1, h2, h3 { font-weight: 500; }
 .autor figcaption { margin-top: 24px; font-size: 16px; }
 .autor figcaption b { display: block; font-weight: 500; }
 .autor figcaption span { display: block; margin-top: 2px; color: var(--tinta-2); }
-@media (max-width: 700px) { .autor { grid-template-columns: 1fr; } .autor-foto { width: 150px; } }
+@media (max-width: 700px) { .autor { grid-template-columns: 1fr; } .autor-foto { width: 210px; } }
 
 /* Gratis */
 .precio-sec { text-align: center; }
@@ -708,7 +708,7 @@ img.iman { height: auto; }
 .demo-num { display: grid; place-items: center; width: 32px; height: 32px; background: var(--gris); color: var(--tinta-3); font-size: 14px; font-weight: 600; transition: background-color .25s, color .25s; }
 .demo-op-texto b { display: block; font-size: 18px; font-weight: 500; color: var(--tinta-3); transition: color .25s; }
 .demo-op-texto span { display: block; margin-top: 4px; font-size: 15px; font-weight: 300; line-height: 1.45; color: var(--tinta-3); transition: color .25s; }
-.demo-op:hover .demo-op-texto b { color: var(--tinta); }
+@media (hover: hover) { .demo-op:hover .demo-op-texto b { color: var(--tinta); } }
 .demo-op[aria-selected="true"] .demo-num { background: var(--verde); color: var(--blanco); }
 .demo-op[aria-selected="true"] .demo-op-texto b { color: var(--tinta); }
 .demo-op[aria-selected="true"] .demo-op-texto span { color: var(--tinta-2); }
@@ -734,8 +734,10 @@ img.iman { height: auto; }
 .demo[data-demo="casa"] .demo-lista { border-top: 0; gap: 6px; }
 .demo[data-demo="casa"] .demo-op { grid-template-columns: 32px 1fr 14px; align-items: start; padding: 18px 18px 20px; border-bottom: 0; transition: background-color .2s; }
 .demo[data-demo="casa"] .demo-op::after { content: ""; align-self: center; width: 8px; height: 8px; border: solid var(--tinta-3); border-width: 2px 2px 0 0; rotate: 45deg; transition: translate .2s, border-color .2s; }
-.demo[data-demo="casa"] .demo-op:hover { background: var(--gris); }
-.demo[data-demo="casa"] .demo-op:hover::after { translate: 3px 0; border-color: var(--tinta); }
+@media (hover: hover) {
+  .demo[data-demo="casa"] .demo-op:hover { background: var(--gris); }
+  .demo[data-demo="casa"] .demo-op:hover::after { translate: 3px 0; border-color: var(--tinta); }
+}
 .demo[data-demo="casa"] .demo-op[aria-selected="true"] { background: var(--gris); }
 .demo[data-demo="casa"] .demo-op[aria-selected="true"]::after { border-color: var(--verde-oscuro); }
 .demo[data-demo="casa"] .demo-op[aria-selected="true"]::before { display: none; }
