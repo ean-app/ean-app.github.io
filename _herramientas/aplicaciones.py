@@ -56,3 +56,27 @@ for nombre, (f, lado) in FOTOS.items():
     ruta = os.path.join(salida, nombre + '.webp')
     im.save(ruta, quality=82, method=6)
     print(nombre, im.size, os.path.getsize(ruta) // 1024, 'KB')
+
+# ---- Las piezas de Lander del 15/12 (WeTransfer): dos carteles (PSD en CMYK, pasados a sRGB con su perfil),
+# dos tarjetas de visita y dos bolsas (SVG con Murs Gothic, renderizados en el navegador con las fuentes de la web).
+# Los originales viven en _originales_wetransfer/ (fuera de git); aquí solo se reducen a WebP.
+PIEZAS = {     # nombre en la web: (png renderizado, alto en px)
+    'cartel-entrada': ('cartel_entrada.png', 1500),
+    'cartel-salida': ('cartel_salida.png', 1500),
+    'tote-blanca': ('r18.png', 1200),
+    'tote-verde-delante': ('r20.png', 1200),
+    'tote-verde-detras': ('r21.png', 1200),
+    'visita-delante': ('r19.png', 700),
+    'visita-detras': ('r24.png', 700),
+    'visita-nevera-delante': ('r23.png', 900),
+    'visita-nevera-detras': ('r22.png', 900),
+}
+originales = os.path.join(raiz, '_originales_wetransfer', 'png')
+if os.path.isdir(originales):
+    for nombre, (f, alto) in PIEZAS.items():
+        im = Image.open(os.path.join(originales, f))
+        im = im.convert('RGBA') if im.mode in ('RGBA', 'LA', 'P') else im.convert('RGB')
+        im = im.resize((round(im.width * alto / im.height), alto), Image.LANCZOS)
+        ruta = os.path.join(salida, nombre + '.webp')
+        im.save(ruta, quality=86, method=6)
+        print(nombre, im.size, os.path.getsize(ruta) // 1024, 'KB')

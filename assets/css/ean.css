@@ -946,25 +946,37 @@ p, blockquote, li { text-wrap: pretty; }
 .preguntas details > p { overflow: hidden; }
 
 /* 7 · Aplicaciones gráficas: un mural sin titular, como una pared de estudio. Rejilla de 12 columnas y filas de
-   altura fija: cada pieza ocupa un trozo y entre piezas solo hay una junta fina. Los huecos (mu-hueco) son el sitio
-   de los carteles, las tarjetas de visita y las bolsas hasta que lleguen los diseños */
+   altura fija: cada pieza ocupa un trozo y entre piezas solo hay una junta fina. Carteles planos, bolsas que cuelgan
+   y tarjetas que se giran, entre las fotos del manual */
 .mu-rotulo { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 20px; }
 .mural { --fila: clamp(34px, 4.4vw, 64px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: var(--fila); gap: clamp(8px, 1vw, 14px); }
 .mu { position: relative; overflow: hidden; background: var(--gris); }
 .mu-foto img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
-.mu-hueco { display: grid; place-items: center; background: var(--gris); }
-.mu-hueco::before { content: ""; width: min(46%, 220px); aspect-ratio: var(--ar); background: var(--blanco); box-shadow: 0 1px 0 var(--filete), 0 14px 30px rgba(23, 23, 24, .08); }
-.mu-hueco::after { content: attr(data-pieza); position: absolute; left: 14px; bottom: 12px; font-size: 12px; color: var(--tinta-3); }
+.mu-cartel, .mu-tote, .mu-visitas { display: grid; place-items: center; }
+/* los carteles, planos y enteros, como impresos colgados en la pared: se leen de arriba abajo, no se recortan */
+.mu-cartel img { position: absolute; inset: 7% 9%; width: 82%; height: 86%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(23, 23, 24, .14)) drop-shadow(0 22px 26px rgba(23, 23, 24, .16)); }
+.mu-cartel-b { background: var(--blanco); box-shadow: inset 0 0 0 1px var(--filete); }
+/* las bolsas cuelgan de su asa y se mecen muy despacio, como en una percha */
+.mu-tote-a { background: var(--verde); }
+.mu-cuelga { position: absolute; inset: 7% 10% 6%; display: block; transform-origin: 50% 0; animation: mece 7s ease-in-out infinite; }
+.mu-tote-b .mu-cuelga { animation-delay: -3.5s; }
+.mu-cuelga > img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 24px rgba(0, 40, 25, .22)); }
+@keyframes mece { 0%, 100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.1deg); } }
+.tg-tote { height: 100%; }
+.tg-tote .tg-giro { height: 100%; aspect-ratio: auto; perspective: 1400px; }
+.tg-tote .tg-cara { object-fit: contain; filter: drop-shadow(0 22px 24px rgba(23, 23, 24, .2)); }
+/* las dos tarjetas de visita, sobre oscuro: la verde apaisada y la troquelada como la nevera */
+.mu-visitas { grid-template-columns: 1.6fr 1fr; gap: 8%; padding: 0 9%; background: var(--tinta); }
+.mu-visitas .tg-cara { object-fit: contain; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .45)); }
+.tg-visita-nevera .tg-cara { object-position: 50% 100%; }
 .mu-cartel-a { grid-column: 1 / 5; grid-row: 1 / span 9; }
 .mu-mesa { grid-column: 5 / 13; grid-row: 1 / span 9; background-color: var(--verde);
   background-image: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px);
   background-size: 32px 32px; background-position: -1px -1px; overflow: visible; }
 .mu-bolsa-calle { grid-column: 1 / 8; grid-row: 10 / span 7; }
-.mu-visita-a { grid-column: 8 / 13; grid-row: 10 / span 4; }
-.mu-visita-b { grid-column: 8 / 13; grid-row: 14 / span 3; }
-.mu-visita-a::before, .mu-visita-b::before { width: min(42%, 240px); }
+.mu-visitas { grid-column: 8 / 13; grid-row: 10 / span 7; }
 .mu-tote-a { grid-column: 1 / 5; grid-row: 17 / span 8; }
-.mu-cartel-b { grid-column: 5 / 9; grid-row: 17 / span 8; background: var(--tinta); }
+.mu-cartel-b { grid-column: 5 / 9; grid-row: 17 / span 8; }
 .mu-tote-b { grid-column: 9 / 13; grid-row: 17 / span 8; }
 .mu-tarjeta-nevera { grid-column: 1 / 4; grid-row: 25 / span 6; }
 .mu-coleccion { grid-column: 4 / 10; grid-row: 25 / span 6; }
@@ -989,6 +1001,6 @@ p, blockquote, li { text-wrap: pretty; }
   .mu-mesa { aspect-ratio: auto; }
   .mu-tarjetas { position: relative; inset: auto; padding: 32px 18px; grid-template-columns: 1fr 1fr; }
   .mu-tarjetas .tg-carta:nth-child(3) { grid-column: 1 / -1; }
-  .mu-visita-a, .mu-visita-b { aspect-ratio: 1; }
+  .mu-visitas { grid-column: 1 / -1 !important; aspect-ratio: 3 / 2; }
 }
-@media (prefers-reduced-motion: reduce) { .tg-giro { transition: none; } .tg-carta.asoma .tg-giro { animation: none; } .mu-foto img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tg-giro { transition: none; } .tg-carta.asoma .tg-giro { animation: none; } .mu-foto img { transform: none; } .mu-cuelga { animation: none; } }
