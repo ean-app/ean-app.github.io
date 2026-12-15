@@ -1,0 +1,57 @@
+// ===== Ean · fuera.js — Ean también se toca
+// Las tarjetas del manual se giran al tocarlas (por delante y por detrás, como en la mano) y, con ratón, se inclinan
+// hacia donde está el puntero. Al entrar en pantalla la tarjeta nevera se asoma un poco una vez, para que se vea
+// que gira. Las fotos se desplazan dentro de su marco un poco más despacio que la página (solo transform, un
+// requestAnimationFrame y solo mientras la sección se ve). Sin animaciones del sistema, nada se mueve solo.
+(() => {
+  const sec = document.getElementById('fuera');
+  if (!sec) return;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const raton = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  sec.querySelectorAll('.tg-carta').forEach(b => {
+    const giro = b.querySelector('.tg-giro');
+    b.addEventListener('click', () => {
+      b.classList.remove('asoma');
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+    if (!raton || quieto) return;
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      giro.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
+      giro.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+    });
+    b.addEventListener('pointerleave', () => { giro.style.removeProperty('--ry'); giro.style.removeProperty('--rx'); });
+  });
+
+  if (quieto) return;
+  const primera = sec.querySelector('.tg-carta');
+  const mesa = sec.querySelector('.fuera-mesa');
+  if (primera && mesa) {
+    const o = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      o.disconnect();
+      setTimeout(() => { if (primera.getAttribute('aria-pressed') === 'false') primera.classList.add('asoma'); }, 700);
+    }, { threshold: .6 });
+    o.observe(mesa);
+    primera.addEventListener('animationend', () => primera.classList.remove('asoma'));
+  }
+
+  const fotos = [...sec.querySelectorAll('.ff-marco')].map(m => ({ m, img: m.querySelector('img') }));
+  let visible = false, pedido = false;
+  function pinta() {
+    pedido = false;
+    const vh = innerHeight;
+    fotos.forEach(({ m, img }) => {
+      const r = m.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);   // -1 arriba, 1 abajo
+      img.style.setProperty('--py', (Math.max(-1, Math.min(1, p)) * r.height * .06).toFixed(1) + 'px');
+    });
+  }
+  const pide = () => { if (visible && !pedido) { pedido = true; requestAnimationFrame(pinta); } };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; pide(); }, { rootMargin: '100px 0px' }).observe(sec.querySelector('.fuera-fotos'));
+  addEventListener('scroll', pide, { passive: true });
+  addEventListener('resize', pide);
+})();
