@@ -509,7 +509,7 @@ html.ios .solo-android { display: block; }
 .barri-404 { position: relative; z-index: 2147483001; display: block; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; }
 .barri-404:disabled { cursor: default; }
 .barri-404 { width: 150px; aspect-ratio: 300 / 498; }
-.barri-404 img, .barri-404 video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.barri-404 img, .barri-404 video, .barri-404 canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .barri-404 img { opacity: 1; }
 .barri-404:has(.visto) img:not(.visto) { opacity: 0; }
 .barri-404 .visto { opacity: 1; }

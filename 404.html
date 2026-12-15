@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZjdWVvIjfBq1+6nRDc6Zu8sCf5gqSjFgn1BTwSx7IbA=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yS0GNYRYN9T8JR8h2l9vnuiHNHyOhBIEmyYknh2DMfc=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Esta página no existe, Ean</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#00B56B">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/assets/css/ean.css?v=20261215h">
+  <link rel="stylesheet" href="/assets/css/ean.css?v=20261215i">
 </head>
 <body>
 <header class="cabecera">
@@ -37,7 +37,7 @@
 </header>
 <main class="pagina no-existe">
   <div class="chispazo" aria-hidden="true"></div>
-  <button class="barri-404" type="button" aria-label="Darle otro calambre a Barri"><img src="/assets/img/barri_electrocutado_antes.png" alt="" width="150" height="249"><video class="b404-entra" src="/assets/video/barri404-entra.mp4" muted playsinline preload="auto" aria-hidden="true"></video><video class="b404-bucle" src="/assets/video/barri404-bucle.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video></button>
+  <button class="barri-404" type="button" aria-label="Darle otro calambre a Barri"><img src="/assets/img/barri_electrocutado_antes.png" alt="" width="150" height="249"><canvas class="b404-lienzo" width="300" height="498" aria-hidden="true"></canvas><video class="b404-entra" src="/assets/video/barri404-entra.mp4" muted playsinline preload="auto" aria-hidden="true"></video><video class="b404-bucle" src="/assets/video/barri404-bucle.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video></button>
   <h1>Esta página no existe.</h1>
   <p>Barri ha ido a buscarla y se ha llevado un calambre.</p>
   <a class="btn btn-verde" href="/">Volver al inicio</a>
@@ -45,13 +45,16 @@
 </main>
 <script>
 // El 404 es la animación de la app de Barri sin red (04_barri_electrocutado del autor): le cae el rayo y, en los
-// fotogramas en que el dibujo es negro, la pantalla entera se pone negra. Para que vaya clavado, Barri es un vídeo
-// y la página mira qué fotograma se está enseñando (requestVideoFrameCallback) en vez de adivinarlo con un reloj.
+// fotogramas en que el dibujo es negro, la pantalla entera se pone negra. Para que vaya clavado, cada fotograma del
+// vídeo se PINTA en un lienzo en el mismo momento en que se cambia el color de la pantalla
+// (requestVideoFrameCallback): si se dejara el vídeo a la vista, el navegador lo pinta por su cuenta y a veces un
+// fotograma antes o después, y se veía el recuadro de Barri a destiempo.
 // Los fotogramas negros salen de _herramientas/barri404.py. Tocar a Barri le da otro calambre.
 // Sin animaciones del sistema, Barri quieto y sin apagones.
 (() => {
   const boton = document.querySelector('.barri-404'), img = boton.querySelector('img');
   const entra = boton.querySelector('.b404-entra'), bucle = boton.querySelector('.b404-bucle');
+  const lienzo = boton.querySelector('.b404-lienzo'), g = lienzo.getContext('2d');
   const pantalla = document.querySelector('.chispazo');
   const tema = document.querySelector('meta[name="theme-color"]'), verde = tema.content;
   const NEGROS = new Set([39, 40, 43, 44, 45, 47, 50, 51, 53, 54, 55, 56, 59, 61, 62, 65, 66, 67, 69, 72, 73, 74, 76]);
@@ -59,21 +62,23 @@
   // el apagón es de toda la pantalla: también la barra del navegador en el móvil
   const apaga = si => { if (si === negro) return; negro = si; pantalla.classList.toggle('on', si); tema.content = si ? '#090909' : verde; };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    img.src = '/assets/img/barri_electrocutado.png'; entra.remove(); bucle.remove(); boton.disabled = true; return;
+    img.src = '/assets/img/barri_electrocutado.png'; entra.remove(); bucle.remove(); lienzo.remove(); boton.disabled = true; return;
   }
-  const muestra = el => { [img, entra, bucle].forEach(x => x.classList.toggle('visto', x === el)); };
+  const muestra = el => { [img, lienzo, bucle].forEach(x => x.classList.toggle('visto', x === el)); };
   const rvfc = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
   // cada fotograma que se enseña decide el color de la pantalla en ese mismo pintado
   function sigue(_, meta) {
     if (entra.ended || entra.paused) return;
+    g.drawImage(entra, 0, 0, lienzo.width, lienzo.height);
     apaga(NEGROS.has(Math.round(meta.mediaTime * 30)));
-    if (!entra.classList.contains('visto')) muestra(entra);
+    if (!lienzo.classList.contains('visto')) muestra(lienzo);
     entra.requestVideoFrameCallback(sigue);
   }
   function sigueSinRvfc() {                       // navegadores viejos: por reloj, lo más cerca que se puede
     if (entra.ended || entra.paused) return;
+    g.drawImage(entra, 0, 0, lienzo.width, lienzo.height);
     apaga(NEGROS.has(Math.floor(entra.currentTime * 30)));
-    if (entra.currentTime > 0 && !entra.classList.contains('visto')) muestra(entra);
+    if (entra.currentTime > 0 && !lienzo.classList.contains('visto')) muestra(lienzo);
     requestAnimationFrame(sigueSinRvfc);
   }
   let corriendo = false;
@@ -88,7 +93,7 @@
     apaga(false);
     try { bucle.currentTime = 0; } catch (e) {}
     bucle.play().catch(() => {});
-    muestra(bucle);
+    if ('requestVideoFrameCallback' in bucle) bucle.requestVideoFrameCallback(() => muestra(bucle)); else muestra(bucle);
     corriendo = false;
   });
   boton.addEventListener('click', calambre);
@@ -124,7 +129,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/web.js?v=20261215h" defer></script>
-<script src="/assets/js/pie.js?v=20261215h" defer></script>
+<script src="/assets/js/web.js?v=20261215i" defer></script>
+<script src="/assets/js/pie.js?v=20261215i" defer></script>
 </body>
 </html>
