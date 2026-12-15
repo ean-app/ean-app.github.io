@@ -338,6 +338,23 @@ html.encaja { scroll-snap-type: y mandatory; }
 @keyframes seguro { to { opacity: 1; } }
 .letra.barajando { position: relative; -webkit-text-fill-color: transparent; }
 .letra.barajando::before { content: attr(data-g); position: absolute; left: 0; top: 0; -webkit-text-fill-color: currentColor; }
+/* Títulos con la animación de textos de Ean (la de los vídeos de los apartados, titulo_capitulo.jsx): un bloque
+   verde sube desde la base de la palabra, la destapa y baja. A 30 fps: sube en 7 fotogramas, espera 1 y baja en 9
+   (0,567 s). Se pinta como fondo de un span en línea con box-decoration-break, así que si el título parte línea el
+   bloque se parte con él, y el margen negativo devuelve el aire del padding: nada cambia de ancho. */
+.bloque {
+  padding: 0 .06em; margin: 0 -.06em;
+  background: linear-gradient(#00B56B, #00B56B) no-repeat 0 100% / 100% 0;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  animation: bloque-sube .567s both, bloque-tinta .567s both;
+}
+@keyframes bloque-sube {
+  0% { background-size: 100% 0; animation-timing-function: cubic-bezier(.12, .9, .3, 1); }
+  41.2% { background-size: 100% 100%; }
+  47.1% { background-size: 100% 100%; animation-timing-function: cubic-bezier(.7, 0, .88, .1); }
+  100% { background-size: 100% 0; }
+}
+@keyframes bloque-tinta { 0%, 46.9% { -webkit-text-fill-color: transparent; } 47.1%, 100% { -webkit-text-fill-color: currentColor; } }
 .destello { animation: destello .76s both; }
 @keyframes destello {
   0% { opacity: 0; animation-timing-function: steps(1, end); }

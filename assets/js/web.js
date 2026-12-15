@@ -34,7 +34,8 @@ document.querySelectorAll('details.idioma').forEach(menu => {
 // ===== Entradas como en mathi.jp (Lander, 14/12): tres efectos con sus mismos tiempos. Se probó a cambiarlas por
 // títulos que suben e imágenes que cargan en persiana y Lander volvió a estas: la persiana parecía un error.
 //  · baraja: cada letra aparece por turno (22 ms entre letras) y durante 280 ms enseña letras al azar del
-//    propio texto, cambiando 30 veces por segundo, hasta quedarse con la suya. Para títulos y rótulos.
+//    propio texto, cambiando 30 veces por segundo, hasta quedarse con la suya. Desde el 15/12 solo al pasar el
+//    ratón por enlaces y botones: los títulos entran con el bloque verde de la app (función bloque, más abajo).
 //  · parpadeo: cada bloque se enciende y se apaga al azar 320 ms antes de quedarse (60 ms entre bloques).
 //    Para párrafos, listas y preguntas.
 //  · destello: las imágenes entran con cuatro golpes de opacidad (0,55 · 0,1 · 0,8 · 0,3) y un fundido.
@@ -112,6 +113,40 @@ document.querySelectorAll('details.idioma').forEach(menu => {
     els.forEach((e, i) => { e.style.animationDelay = (retraso + i * 0.08) + 's'; e.classList.add('destello'); e.addEventListener('animationend', () => e.classList.remove('destello'), { once: true }); });
   }
 
+  // Títulos (Lander, 15/12): entran con la animación de textos de la app y de los vídeos, el bloque verde que sube,
+  // destapa y baja (ver .bloque en ean.css). Para que no canse, no todos igual: los títulos grandes van palabra a
+  // palabra, en cadena (3 fotogramas entre palabras, como en los vídeos); los pequeños (pasos, fichas, rótulos)
+  // con un solo bloque para todo el título, que pasa de una vez. Al terminar se devuelve el HTML original.
+  function bloque(el, { retraso = 0 } = {}) {
+    if (el._bloque) return;
+    el._bloque = true;
+    const original = el.innerHTML, partes = [];
+    const grande = parseFloat(getComputedStyle(el).fontSize) >= 30;
+    const textos = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) textos.push(w.currentNode);
+    textos.forEach(n => {
+      if (!n.textContent.trim()) return;
+      const f = document.createDocumentFragment();
+      (grande ? n.textContent.split(/(\s+)/) : [n.textContent]).forEach(trozo => {
+        if (!trozo) return;
+        if (/^\s+$/.test(trozo)) { f.appendChild(document.createTextNode(trozo)); return; }
+        const s = document.createElement('span'); s.className = 'bloque'; s.textContent = trozo;
+        f.appendChild(s); partes.push(s);
+      });
+      n.replaceWith(f);
+    });
+    const PASO = partes.length > 8 ? 0.06 : 0.1;
+    partes.forEach((s, i) => { s.style.animationDelay = (retraso + i * PASO) + 's'; });
+    el.style.opacity = '';
+    el.classList.add('visto');
+    const ultimo = partes[partes.length - 1];
+    if (ultimo) ultimo.addEventListener('animationend', function fin(e) {
+      if (e.animationName !== 'bloque-sube') return;
+      ultimo.removeEventListener('animationend', fin);
+      el.innerHTML = original; el._bloque = false;
+    }); else el._bloque = false;
+  }
+
   const TITULOS = 'h1, h2, h3, h4';
   function entra(b) {
     const titulos = b.matches(TITULOS) ? [b] : [...b.querySelectorAll(TITULOS)];
@@ -120,8 +155,8 @@ document.querySelectorAll('details.idioma').forEach(menu => {
       .filter(m => m.getBoundingClientRect().width >= 48 || m.matches('.insignia, .qr'));
     const textos = [...b.querySelectorAll('p, li, details')].filter(t => !t.closest('.qr, .insignia, details > p') && !t.querySelector('p, li'));
     b.classList.add('visto');
-    titulos.forEach((t, i) => baraja(t, { retraso: i * 0.12 }));
-    parpadeo(textos, titulos.length ? 0.18 : 0);
+    titulos.forEach((t, i) => bloque(t, { retraso: i * 0.12 }));
+    parpadeo(textos, titulos.length ? 0.3 : 0);
     destello(medios, titulos.length ? 0.25 : 0);
   }
   const io = new IntersectionObserver(es => es.forEach(e => {
