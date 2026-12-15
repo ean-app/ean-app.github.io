@@ -932,7 +932,7 @@ img.iman { height: auto; }
 .pie-cols a:hover, .pie-abajo a:hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
 .pie-cols a[aria-current] { color: var(--tinta); }
 .pie-juego { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.pieza { position: absolute; left: 0; top: 0; display: block; fill: var(--tinta); transform-origin: 50% 50%; will-change: transform; user-select: none; -webkit-user-select: none; }
+.pieza { position: absolute; left: 0; top: 0; display: block; fill: var(--tinta); transform-origin: 50% 50%; will-change: transform; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .pie-caja.sobre-pieza { cursor: grab; }
 .pie-caja.arrastrando { cursor: grabbing; }
 .pie-abajo { position: relative; margin-top: auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding: 16px clamp(24px, 4vw, 64px) 20px; font-size: 13px; color: var(--tinta-2); pointer-events: none; }
@@ -954,7 +954,7 @@ img.iman { height: auto; }
 @media (max-width: 560px) {
   .pie-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pie-caja { min-height: 0; }
-  .pie-juego { position: relative; inset: auto; height: 300px; margin-top: 8px; }
+  .pie-juego { position: relative; inset: auto; height: min(560px, 72svh); margin-top: 8px; }
 }
 
 /* titulares sin una palabra sola en la última línea, y párrafos que no acaban en huérfana */

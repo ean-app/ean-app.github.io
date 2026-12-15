@@ -1,7 +1,8 @@
 // Ean, el pie que se juega (14/12, idea de Lander).
 // La palabra Ean tres veces y Barri (su pose del pliego, con los ojos > <) sueltos en el fondo del pie. Caen al
 // llegar, el ratón los empuja al pasar, se pueden coger y lanzar, y si suben demasiado rebotan contra el techo
-// POR DEBAJO del texto. En el móvil, un toque les da un empujón (arrastrar se queda para hacer scroll).
+// POR DEBAJO del texto. En el móvil, un toque les da un empujón y MANTENER PULSADO las coge, como los alimentos
+// de la nevera de la app (15/12, Lander): arrastrar sin esperar sigue siendo hacer scroll.
 // La física es Matter.js (MIT), que se carga solo cuando el pie se acerca. Si no carga, o si el sistema pide
 // menos movimiento, las piezas se quedan quietas en una composición hecha a mano.
 (() => {
@@ -20,7 +21,7 @@
     W = r.width; H = r.height;
     const ra = abajo.getBoundingClientRect();
     suelo = ra.top < r.bottom && ra.top > r.top ? ra.top - r.top : H;   // las piezas se apoyan encima del pie legal
-    alto = Math.max(52, Math.min(W * (W < 600 ? .17 : .118), suelo * .42));   // alto de una letra: no caben en fila y se amontonan
+    alto = Math.max(52, Math.min(W * (W < 600 ? .25 : .118), suelo * .42));   // alto de una letra: no caben en fila y se amontonan
     cajas = piezas.map(el => {
       const k = el.dataset.pieza, h = k === 'barri' ? alto * .92 : k === 'e' ? alto : alto * .78;
       const w = h * ASPECTO[k];
@@ -146,24 +147,52 @@
   });
   caja.addEventListener('pointerleave', () => { previo = null; caja.classList.remove('sobre-pieza'); });
 
+  function coge(b, p, e) {
+    const local = M.Vector.rotate(M.Vector.sub(p, b.position), -b.angle);
+    agarre = M.Constraint.create({ pointA: dentro(p), bodyB: b, pointB: local, stiffness: .1, damping: .2, length: 0 });
+    b.frictionAir = .06;   // la que llevas en la mano va más amortiguada: no oscila
+    M.Composite.add(motor.world, agarre);
+    caja.classList.add('arrastrando');
+    try { caja.setPointerCapture(e.pointerId); } catch (_) {}
+    despierta();
+  }
+  // en el móvil: toque corto = salto; quieto 450 ms = la coges; si el dedo se mueve antes, es scroll
+  let espera = null;
+  const MANTENER = 450, TOLERANCIA = 12;
+  const cancelaEspera = () => { if (espera) { clearTimeout(espera.t); espera = null; } };
+
   caja.addEventListener('pointerdown', e => {
     if (!M || !M.Engine || sobreEnlace(e)) return;
     const p = punto(e), b = bajo(p);
     if (!b) return;
     M.Sleeping.set(b, false);
-    if (e.pointerType !== 'mouse') {   // en el móvil, un toque: salto hacia arriba con un giro
-      M.Body.setVelocity(b, { x: (Math.random() - .5) * 8, y: -14 - Math.random() * 6 });
-      M.Body.setAngularVelocity(b, (Math.random() - .5) * .3);
-      despierta(); return;
+    if (e.pointerType !== 'mouse') {
+      cancelaEspera();
+      espera = { b, p, x: e.clientX, y: e.clientY, t: setTimeout(() => {
+        const w = espera; espera = null;
+        coge(w.b, w.p, e);
+        if (navigator.vibrate) navigator.vibrate(12);
+      }, MANTENER) };
+      return;
     }
-    const local = M.Vector.rotate(M.Vector.sub(p, b.position), -b.angle);
-    agarre = M.Constraint.create({ pointA: dentro(p), bodyB: b, pointB: local, stiffness: .1, damping: .2, length: 0 });
-    b.frictionAir = .06;   // la que llevas en la mano va más amortiguada: no oscila
-    M.Composite.add(motor.world, agarre);
-    caja.classList.add('arrastrando'); caja.setPointerCapture(e.pointerId); e.preventDefault();
-    despierta();
+    coge(b, p, e); e.preventDefault();
   });
-  const suelta = () => {
+  caja.addEventListener('pointermove', e => {
+    if (espera && Math.hypot(e.clientX - espera.x, e.clientY - espera.y) > TOLERANCIA) cancelaEspera();
+  });
+  // con una pieza en la mano la página no se mueve: el dedo es de la pieza
+  caja.addEventListener('touchmove', e => { if (agarre) e.preventDefault(); }, { passive: false });
+  caja.addEventListener('contextmenu', e => { if (agarre || espera) e.preventDefault(); });
+  const suelta = e => {
+    if (espera) {   // se levantó antes de cogerla: un toque, salta hacia arriba con un giro
+      const b = espera.b; cancelaEspera();
+      if (e && e.type === 'pointerup') {
+        M.Body.setVelocity(b, { x: (Math.random() - .5) * 8, y: -14 - Math.random() * 6 });
+        M.Body.setAngularVelocity(b, (Math.random() - .5) * .3);
+        despierta();
+      }
+      return;
+    }
     if (!agarre) return;
     agarre.bodyB.frictionAir = .014;
     M.Composite.remove(motor.world, agarre); agarre = null;
@@ -171,10 +200,10 @@
   };
   caja.addEventListener('pointerup', suelta); caja.addEventListener('pointercancel', suelta);
 
-  let anchoPrevio = innerWidth, espera = 0;
+  let anchoPrevio = innerWidth, esperaResize = 0;
   addEventListener('resize', () => {
-    clearTimeout(espera);
-    espera = setTimeout(() => {
+    clearTimeout(esperaResize);
+    esperaResize = setTimeout(() => {
       if (innerWidth === anchoPrevio) return;
       anchoPrevio = innerWidth;
       if (M && M.Engine) monta(true); else { medir(); quietas(); }
