@@ -127,24 +127,23 @@ document.querySelectorAll('details.idioma').forEach(menu => {
     textos.forEach(n => {
       if (!n.textContent.trim()) return;
       const f = document.createDocumentFragment();
-      (grande ? n.textContent.split(/(\s+)/) : [n.textContent]).forEach(trozo => {
+      n.textContent.split(/(\s+)/).forEach(trozo => {
         if (!trozo) return;
         if (/^\s+$/.test(trozo)) { f.appendChild(document.createTextNode(trozo)); return; }
-        const s = document.createElement('span'); s.className = 'bloque'; s.textContent = trozo;
+        const s = document.createElement('span'), t = document.createElement('span');
+        s.className = 'bloque'; t.className = 'tinta'; t.textContent = trozo; s.appendChild(t);
         f.appendChild(s); partes.push(s);
       });
       n.replaceWith(f);
     });
-    const PASO = partes.length > 8 ? 0.06 : 0.1;
-    partes.forEach((s, i) => { s.style.animationDelay = (retraso + i * PASO) + 's'; });
+    // grandes: en cadena; pequeños: todas las palabras a la vez, como un solo bloque que pasa
+    const PASO = !grande ? 0 : partes.length > 8 ? 0.06 : 0.1;
+    partes.forEach((s, i) => { s.style.setProperty('--d', (retraso + i * PASO) + 's'); });
     el.style.opacity = '';
     el.classList.add('visto');
     const ultimo = partes[partes.length - 1];
-    if (ultimo) ultimo.addEventListener('animationend', function fin(e) {
-      if (e.animationName !== 'bloque-sube') return;
-      ultimo.removeEventListener('animationend', fin);
-      el.innerHTML = original; el._bloque = false;
-    }); else el._bloque = false;
+    if (!ultimo) { el._bloque = false; return; }
+    ultimo.firstChild.addEventListener('animationend', () => { el.innerHTML = original; el._bloque = false; }, { once: true });
   }
 
   const TITULOS = 'h1, h2, h3, h4';
