@@ -7,6 +7,8 @@
 (() => {
   const sec = document.getElementById('fuera');
   if (!sec) return;
+  const ancho = () => document.documentElement.style.setProperty('--vw', document.documentElement.clientWidth / 100 + 'px');
+  ancho(); addEventListener('resize', ancho);
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const raton = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
