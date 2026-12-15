@@ -106,6 +106,9 @@ h1, h2, h3 { font-weight: 500; }
    empiezan los capítulos: el vídeo sube dentro del móvil, el fondo se funde con el siguiente color de la app
    y el nombre gigante, en Murs Gothic, cruza por detrás. Solo transform, opacity y el viewBox (escaparate.js). */
 .escaparate { position: relative; height: calc(100svh + 520svh); }
+/* paradas del escaparate en pantallas táctiles (escaparate.js): un tirón avanza un capítulo */
+html.encaja { scroll-snap-type: y mandatory; }
+.esc-parada { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
 .esc-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--blanco);
   --mh: min(calc(100svh - 130px), 790px); --mw: calc(var(--mh) * .5); --my: calc(50svh + 30px); --lado: clamp(24px, 4.5vw, 80px); }
 .esc-fondos i { position: absolute; inset: 0; opacity: 0; }

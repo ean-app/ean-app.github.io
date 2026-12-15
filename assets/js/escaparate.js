@@ -61,7 +61,10 @@
   const p1 = $('.paso.p1'), p2 = $('.paso.p2'), carro = $('.esc-carro'), carrito = $('.esc-carrito');
   let tPrevio = 0;
   // el vídeo se carga entero en memoria: así se puede mover a cualquier fotograma aunque el servidor no sirva por trozos
-  fetch(raspa.currentSrc || raspa.src).then(r => r.ok ? r.blob() : null).then(b => { if (b && raspa.paused) raspa.src = URL.createObjectURL(b); }).catch(() => {});
+  // (se pide al llegar al primer capítulo, no al abrir la página: en el móvil la portada tiene que cargar ya)
+  let raspaPedido = false;
+  const pideRaspa = () => { if (raspaPedido) return; raspaPedido = true;
+    fetch(raspa.currentSrc || raspa.src).then(r => r.ok ? r.blob() : null).then(b => { if (b && raspa.paused) raspa.src = URL.createObjectURL(b); }).catch(() => {}); };
   const enPista = (pista, t) => { const p = pista.p; let i = 0; while (i < p.length - 2 && p[i + 1][0] < t) i++; const a = p[i], b = p[i + 1], f = clamp((t - a[0]) / (b[0] - a[0])); return [lerp(a[1], b[1], f), lerp(a[2], b[2], f)]; };
   const repite = (el, cl) => { el.classList.remove(cl); void el.offsetWidth; el.classList.add(cl); };
   let escFin = 0, escCorre = false;
@@ -334,6 +337,8 @@
     for (let j = 1; j < pantallas.length; j++) if (x - (O + (j - 1) * D) + 0.32 > 0.02) ve = j;
     if (ve !== activo) {
       activo = ve;
+      if (ve >= 1) pideRaspa();
+      const sig = videos[ve + 1]; if (sig && ve + 1 !== ESCANER && sig.preload !== 'auto') { sig.preload = 'auto'; sig.load(); }
       videos.forEach((vd, j) => { if (j === ESCANER) return; if (j === ve && visible) arranca(j); else vd.pause(); });
       if (ve === ESCANER && visible) arrancaEscaner(); else paraEscaner();
     }
@@ -380,6 +385,45 @@
     if (!visible) { videos.forEach(v => v.pause()); paraEscaner(); }
     else { activo = -1; leer(); despierta(); }
   })).observe(sec);
+
+  // ---- en el móvil, cada capítulo es una parada: con el dedo, un tirón largo atravesaba las cinco pantallas de
+  // golpe y no se veía nada. Mientras el escaparate está en pantalla, el scroll encaja (scroll-snap) en la portada,
+  // en cada capítulo ya entrado y en la sección siguiente, y scroll-snap-stop hace que un tirón avance UNA parada.
+  // Fuera del escaparate el scroll es libre. En el ordenador (rueda, ratón) no hace falta y no se toca.
+  const tactil = matchMedia('(hover: none) and (pointer: coarse)');
+  const PARADAS = [0, ...Array.from({ length: N }, (_, k) => O + k * D + 0.16)];
+  const anclas = [];
+  function ponAnclas() {
+    anclas.forEach(a => a.remove()); anclas.length = 0;
+    if (!tactil.matches || quieto) return;
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const h = escena.clientHeight || innerHeight;
+    PARADAS.map(p => p * h).forEach(y => {
+      const a = document.createElement('i');
+      a.className = 'esc-parada'; a.style.top = (y + pad) + 'px';
+      sec.appendChild(a); anclas.push(a);
+    });
+  }
+  // encaja solo hasta el último capítulo: ahí se suelta y se sale del escaparate con el scroll de siempre
+  // (con una parada al final, un tirón no llega a ella y te devolvería al capítulo)
+  // y nunca durante un salto (menú, "Ver el proyecto", volver arriba): las paradas lo atraparían a medio camino
+  let saltaHasta = 0;
+  const encaja = () => document.documentElement.classList.toggle('encaja',
+    anclas.length > 0 && objetivo < PARADAS[N] - 0.08 && performance.now() > saltaHasta);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="#"]');
+    if (!a || a.pathname !== location.pathname) return;
+    saltaHasta = performance.now() + 1800;
+    document.documentElement.classList.remove('encaja');
+    clearTimeout(encaja.t); encaja.t = setTimeout(encaja, 1850);
+  }, true);
+  addEventListener('scroll', encaja, { passive: true });
+  ponAnclas();
+  addEventListener('resize', () => { clearTimeout(ponAnclas.t); ponAnclas.t = setTimeout(() => { ponAnclas(); encaja(); }, 200); });
+  encaja();
+
+  // ---- carga ligera: arriba solo se pide la portada y el primer capítulo; cada vídeo se pide cuando se está
+  // viendo el anterior (el póster cubre mientras tanto)
 
   dibujarPatron(); leer(); actual = objetivo; escaner(); pinta(); cabeceraSegun();
   if (document.fonts) document.fonts.ready.then(() => { dibujarPatron(); pinta(); });   // el titular ya mide lo que mide
