@@ -13,9 +13,7 @@ fuente = os.path.join(raiz, '..', '04_identidad-visual', '09_manual-pdf', 'Links
 salida = os.path.join(raiz, 'assets', 'img', 'aplicaciones')
 os.makedirs(salida, exist_ok=True)
 
-FOTOS = {      # nombre en la web: (fichero, lado largo en px)
-    'tarjeta-nevera': ('nevera_mano_detras.jpg', 1200),
-}
+FOTOS = {}     # nombre en la web: (fichero, lado largo en px); ahora no va ninguna foto del manual
 
 
 for nombre, (f, lado) in FOTOS.items():
@@ -34,6 +32,10 @@ PIEZAS = {     # nombre en la web: (png renderizado, alto en px)
     'tote-blanca': ('r18.png', 1200),
     'tote-verde-delante': ('r20.png', 1200),
     'tote-verde-detras': ('r21.png', 1200),
+    'visita-delante': ('r19.png', 700),
+    'visita-detras': ('r24.png', 700),
+    'visita-nevera-delante': ('r23.png', 900),
+    'visita-nevera-detras': ('r22.png', 900),
 }
 originales = os.path.join(raiz, '_originales_wetransfer', 'png')
 if os.path.isdir(originales):
