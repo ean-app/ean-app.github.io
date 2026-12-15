@@ -29,6 +29,7 @@ COMUN = [
     ('aria-label="Ean, volver arriba"', 'aria-label="Ean, back to top"'),
     ('Lo que entra, se come.', 'What goes in gets eaten.'),
     ('aria-label="Escríbenos"', 'aria-label="Write to us"'),
+    ('aria-label="Ean en Instagram"', 'aria-label="Ean on Instagram"'),
     ('aria-label="Ean en Google Play"', 'aria-label="Ean on Google Play"'),
     ('aria-label="Pie de página"', 'aria-label="Footer"'),
     ('>Compartir</a>', '>Sharing</a>'),
