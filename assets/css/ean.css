@@ -508,7 +508,11 @@ html.ios .solo-android { display: block; }
 .no-existe { min-height: 70svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 120px var(--margen) 80px; }
 .barri-404 { position: relative; z-index: 2147483001; display: block; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; }
 .barri-404:disabled { cursor: default; }
-.barri-404 img { width: 150px; height: auto; }
+.barri-404 { width: 150px; aspect-ratio: 300 / 498; }
+.barri-404 img, .barri-404 video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.barri-404 img { opacity: 1; }
+.barri-404:has(.visto) img:not(.visto) { opacity: 0; }
+.barri-404 .visto { opacity: 1; }
 .barri-404:focus-visible { outline: 2px solid var(--verde-oscuro); outline-offset: 6px; }
 /* el apagón: el negro exacto del fotograma (#090909), por encima de todo menos de Barri */
 .chispazo { position: fixed; inset: -50vh -50vw; z-index: 2147483000; background: #090909; opacity: 0; pointer-events: none; }

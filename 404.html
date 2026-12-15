@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KMtXbXzJP+NLWPurqWs9+GIHEf4SgUOOHEpe7y9y10o=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZjdWVvIjfBq1+6nRDc6Zu8sCf5gqSjFgn1BTwSx7IbA=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Esta página no existe, Ean</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#00B56B">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/assets/css/ean.css?v=20261215g">
+  <link rel="stylesheet" href="/assets/css/ean.css?v=20261215h">
 </head>
 <body>
 <header class="cabecera">
@@ -37,46 +37,64 @@
 </header>
 <main class="pagina no-existe">
   <div class="chispazo" aria-hidden="true"></div>
-  <button class="barri-404" type="button" aria-label="Darle otro calambre a Barri"><img src="/assets/img/barri_electrocutado_antes.png" alt="" width="150" height="249"></button>
+  <button class="barri-404" type="button" aria-label="Darle otro calambre a Barri"><img src="/assets/img/barri_electrocutado_antes.png" alt="" width="150" height="249"><video class="b404-entra" src="/assets/video/barri404-entra.mp4" muted playsinline preload="auto" aria-hidden="true"></video><video class="b404-bucle" src="/assets/video/barri404-bucle.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video></button>
   <h1>Esta página no existe.</h1>
   <p>Barri ha ido a buscarla y se ha llevado un calambre.</p>
   <a class="btn btn-verde" href="/">Volver al inicio</a>
   <p class="en" lang="en">This page doesn't exist. <a href="/en/">Go to the English site</a>.</p>
 </main>
 <script>
-// El 404 es la animación de la app de Barri sin red (04_barri_electrocutado del autor): el rayo le cae en la
-// antena y, en los fogonazos negros del dibujo, se apaga la pantalla entera. Solo tres apagones y separados
-// (nunca más de tres destellos por segundo: el límite de las pautas de accesibilidad para no hacer daño).
-// Tocar a Barri le da otro calambre. Sin animaciones del sistema, Barri quieto y sin apagones.
+// El 404 es la animación de la app de Barri sin red (04_barri_electrocutado del autor): le cae el rayo y, en los
+// fotogramas en que el dibujo es negro, la pantalla entera se pone negra. Para que vaya clavado, Barri es un vídeo
+// y la página mira qué fotograma se está enseñando (requestVideoFrameCallback) en vez de adivinarlo con un reloj.
+// Los fotogramas negros salen de _herramientas/barri404.py. Tocar a Barri le da otro calambre.
+// Sin animaciones del sistema, Barri quieto y sin apagones.
 (() => {
   const boton = document.querySelector('.barri-404'), img = boton.querySelector('img');
+  const entra = boton.querySelector('.b404-entra'), bucle = boton.querySelector('.b404-bucle');
   const pantalla = document.querySelector('.chispazo');
   const tema = document.querySelector('meta[name="theme-color"]'), verde = tema.content;
+  const NEGROS = new Set([39, 40, 43, 44, 45, 47, 50, 51, 53, 54, 55, 56, 59, 61, 62, 65, 66, 67, 69, 72, 73, 74, 76]);
+  let negro = false;
   // el apagón es de toda la pantalla: también la barra del navegador en el móvil
-  const apaga = si => { pantalla.classList.toggle('on', si); tema.content = si ? '#090909' : verde; };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { img.src = '/assets/img/barri_electrocutado.png'; boton.disabled = true; return; }
-  const APAGONES = [[1254, 1320], [1716, 1848], [2343, 2442]];   // ms del dibujo en que el fotograma es negro
-  const DURA = 3036;                                                // lo que dura la entrada; luego, el bucle
-  let entra = null, bucle = null, corriendo = false, timers = [];
-  const trae = u => fetch(u).then(r => r.blob());
-  Promise.all([trae('/assets/img/barri_electrocutado_entra.webp'), trae('/assets/img/barri_electrocutado_bucle.webp')])
-    .then(([a, b]) => { entra = a; bucle = URL.createObjectURL(b); setTimeout(calambre, 500); })
-    .catch(() => {});
-  function calambre() {
-    if (!entra || corriendo) return;
-    corriendo = true; timers.forEach(clearTimeout); timers = [];
-    const url = URL.createObjectURL(entra);        // una dirección nueva cada vez: así la animación empieza de cero
-    const pre = new Image(); pre.src = url;
-    pre.decode().catch(() => {}).then(() => {
-      img.src = url;
-      APAGONES.forEach(([d, h]) => {
-        timers.push(setTimeout(() => apaga(true), d));
-        timers.push(setTimeout(() => apaga(false), h));
-      });
-      timers.push(setTimeout(() => { img.src = bucle; URL.revokeObjectURL(url); corriendo = false; }, DURA));
-    });
+  const apaga = si => { if (si === negro) return; negro = si; pantalla.classList.toggle('on', si); tema.content = si ? '#090909' : verde; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    img.src = '/assets/img/barri_electrocutado.png'; entra.remove(); bucle.remove(); boton.disabled = true; return;
   }
+  const muestra = el => { [img, entra, bucle].forEach(x => x.classList.toggle('visto', x === el)); };
+  const rvfc = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
+  // cada fotograma que se enseña decide el color de la pantalla en ese mismo pintado
+  function sigue(_, meta) {
+    if (entra.ended || entra.paused) return;
+    apaga(NEGROS.has(Math.round(meta.mediaTime * 30)));
+    if (!entra.classList.contains('visto')) muestra(entra);
+    entra.requestVideoFrameCallback(sigue);
+  }
+  function sigueSinRvfc() {                       // navegadores viejos: por reloj, lo más cerca que se puede
+    if (entra.ended || entra.paused) return;
+    apaga(NEGROS.has(Math.floor(entra.currentTime * 30)));
+    if (entra.currentTime > 0 && !entra.classList.contains('visto')) muestra(entra);
+    requestAnimationFrame(sigueSinRvfc);
+  }
+  let corriendo = false;
+  function calambre() {
+    if (corriendo) return;
+    corriendo = true;
+    try { entra.currentTime = 0; } catch (e) {}
+    entra.play().then(() => { rvfc ? entra.requestVideoFrameCallback(sigue) : requestAnimationFrame(sigueSinRvfc); })
+      .catch(() => { corriendo = false; });
+  }
+  entra.addEventListener('ended', () => {
+    apaga(false);
+    try { bucle.currentTime = 0; } catch (e) {}
+    bucle.play().catch(() => {});
+    muestra(bucle);
+    corriendo = false;
+  });
   boton.addEventListener('click', calambre);
+  let listo = 0;
+  const preparado = () => { if (++listo === 2) setTimeout(calambre, 500); };
+  [entra, bucle].forEach(v => v.readyState >= 3 ? preparado() : v.addEventListener('canplaythrough', preparado, { once: true }));
 })();
 </script>
 <footer class="pie" id="pie">
@@ -106,7 +124,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/web.js?v=20261215g" defer></script>
-<script src="/assets/js/pie.js?v=20261215g" defer></script>
+<script src="/assets/js/web.js?v=20261215h" defer></script>
+<script src="/assets/js/pie.js?v=20261215h" defer></script>
 </body>
 </html>
