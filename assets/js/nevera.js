@@ -54,6 +54,8 @@
       { y: 269.85, zona: 'grande', nombre: N('Frutas y verduras', 'Fruit and veg') },
       { y: 761.08, zona: 'grande', nombre: N('Lácteos', 'Dairy') },
       { y: 1840.45, zona: 'congelador', nombre: N('Helados', 'Ice cream') },
+      // la balda de arriba del congelador (la del hielo): va la última para no mover los índices de los alimentos
+      { y: 1349.22, zona: 'congelador', nombre: N('Congelados', 'Frozen') },
     ];
     const huecos = [];
     const primeraPuerta = mueble.querySelector('.nv-puerta');

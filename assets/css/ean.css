@@ -286,12 +286,11 @@ html.encaja { scroll-snap-type: y mandatory; }
 @media (max-width: 960px) { .datos-sec { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .datos-lista { grid-template-columns: 1fr; } }
 
-/* Por qué hice Ean: solo la cita. Título como el de las demás tarjetas, el texto grande colgado de un filete verde
-   y la firma debajo, alineada con el texto */
+/* Por qué hice Ean: solo la cita. Título como el de las demás tarjetas, el texto grande y la firma debajo */
 .autor { max-width: 880px; margin: 0; }
-.autor blockquote { margin-top: 28px; padding-left: clamp(20px, 3vw, 32px); border-left: 3px solid var(--verde);
+.autor blockquote { margin-top: 24px;
   font-size: clamp(22px, 2.4vw, 32px); font-weight: 400; line-height: 1.35; letter-spacing: -.01em; color: var(--tinta); }
-.autor figcaption { margin-top: 24px; padding-left: calc(clamp(20px, 3vw, 32px) + 3px); font-size: 16px; }
+.autor figcaption { margin-top: 24px; font-size: 16px; }
 .autor figcaption b { display: block; font-weight: 500; }
 .autor figcaption span { display: block; margin-top: 2px; color: var(--tinta-2); }
 
@@ -737,7 +736,7 @@ img.iman { height: auto; }
   .demo[data-demo="casa"] .demo-op:hover::after { translate: 3px 0; border-color: var(--tinta); }
 }
 .demo[data-demo="casa"] .demo-op[aria-selected="true"] { background: var(--gris); }
-.demo[data-demo="casa"] .demo-op[aria-selected="true"]::after { border-color: var(--verde-oscuro); }
+.demo[data-demo="casa"] .demo-op[aria-selected="true"]::after { border-color: var(--tinta); }
 .demo[data-demo="casa"] .demo-op[aria-selected="true"]::before { display: none; }
 .demo[data-demo="casa"] .demo-op[aria-selected="true"] .demo-num, .demo[data-demo="casa"] .demo-op .demo-num { background: var(--blanco); }
 .demo[data-demo="casa"] .demo-op[aria-selected="true"] .demo-num { background: var(--verde); }
@@ -899,7 +898,7 @@ img.iman { height: auto; }
 .pie-arriba a, .pie-arriba li { pointer-events: auto; }
 .pie-icono { display: inline-block; pointer-events: auto; }
 .pie-icono img { width: 56px; height: 56px; display: block; }
-.pie-marca p { margin-top: 16px; font-size: 15px; font-weight: 500; }
+.pie-marca p { margin-top: 16px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .pie-redes { display: flex; gap: 6px; margin-top: 14px; }
 .pie-redes a { display: grid; place-items: center; width: 36px; height: 36px; color: var(--tinta); transition: background-color .2s; }
 .pie-redes a:hover { background: rgba(23,23,24,.07); }

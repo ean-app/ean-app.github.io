@@ -19,10 +19,10 @@
   const nombres = $$('.esc-nombres span'), movil = $('.esc-movil'), giro = $('.esc-giro'), canto = $('.esc-canto');
   const brillo = $('.esc-brillo'), sombra = $('.esc-sombra'), pantallas = $$('.esc-p');
   const videos = pantallas.map(p => p.querySelector('video'));
-  // Las grabaciones empiezan con un segundo y pico de pantalla quieta antes de que pase nada (medido fotograma a
-  // fotograma): se arrancan justo antes de la acción y van un poco más deprisa. Al final se quedan quietas más de
-  // dos segundos: se deja algo más de uno para leer el resultado y se vuelve a la acción, no al 0.
-  const INICIO = [0, 1.5, 0, 1.2, 1.0], FIN = [0, 4.6, 0, 10.2, 9.4], RITMO = 1.15;
+  // Cada vídeo es UNA cosa de la app, cortada del recorrido sin pasar por otras pantallas (15/12): Apunta es la
+  // lista tachándose, Guarda va del carrito a la nevera llena y Cocina de la receta a "¡Que aproveche!". Se arrancan
+  // justo antes de la acción, van un poco más deprisa y vuelven a la acción, no al 0.
+  const INICIO = [0, 0.3, 0, 0.3, 1.0], FIN = [0, 3.8, 0, 8.9, 9.4], RITMO = 1.15;
   function arranca(j) {
     const vd = videos[j];
     vd.playbackRate = j ? RITMO : 1;
