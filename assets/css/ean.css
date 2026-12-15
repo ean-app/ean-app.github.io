@@ -948,18 +948,18 @@ p, blockquote, li { text-wrap: pretty; }
 /* 7 · Aplicaciones gráficas: sin titular, una composición con los dos carteles, las dos bolsas y las dos tarjetas
    de visita de Lander. Carteles planos, bolsas que cuelgan y tarjetas (y la bolsa verde) que se giran al tocarlas */
 .mu-rotulo { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 20px; }
-.mural { padding-bottom: clamp(24px, 4vw, 64px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 40px); row-gap: clamp(32px, 5vw, 80px); align-items: start; }
-/* sin fondos: cada pieza va suelta sobre la página, con su sombra, como objetos colocados encima de una mesa blanca.
-   Filas a destiempo (cada pieza baja un poco distinto) para que no se lea como una cuadrícula de fichas */
+.mural { padding-bottom: clamp(24px, 4vw, 64px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 40px); row-gap: clamp(40px, 6vw, 96px); align-items: center; }
+/* sin fondos: cada pieza suelta sobre la página con una sombra corta. Composición simétrica: arriba los dos carteles
+   enmarcan las tarjetas de visita, que quedan en el eje; abajo, las dos bolsas, iguales y juntas en el centro,
+   meciéndose a contratiempo. El eje vertical de la página es el de la composición */
 .mu { position: relative; }
 .mu img { display: block; width: 100%; height: auto; }
-.mu-cartel img, .mu-cuelga img, .mu .tg-cara { filter: drop-shadow(0 2px 3px rgba(23, 23, 24, .10)) drop-shadow(0 26px 32px rgba(23, 23, 24, .14)); }
-.mu-cartel-a { grid-column: 1 / 5; }
-.mu-tote-a { grid-column: 5 / 9; margin-top: 14%; padding: 0 7%; }
-.mu-cartel-b { grid-column: 9 / 13; margin-top: 7%; }
-.mu-visitas { grid-column: 1 / 8; align-self: center; display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(16px, 2.4vw, 36px); align-items: end; padding: 0 14% 0 18%; }
-.mu-tote-b { grid-column: 8 / 12; margin-top: -3%; padding: 0 7%; }
-.tg-visita-nevera { margin-bottom: -14%; }
+.mu-cartel img, .mu-cuelga img, .mu .tg-cara { filter: drop-shadow(0 1px 2px rgba(23, 23, 24, .08)) drop-shadow(0 12px 16px rgba(23, 23, 24, .08)); }
+.mu-cartel-a { grid-column: 1 / 4; grid-row: 1; }
+.mu-visitas { grid-column: 4 / 10; grid-row: 1; display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(32px, 4.4vw, 72px); align-items: center; padding: 0 11%; }
+.mu-cartel-b { grid-column: 10 / 13; grid-row: 1; }
+.mu-tote-a { grid-column: 3 / 7; grid-row: 2; padding: 0 12%; }
+.mu-tote-b { grid-column: 7 / 11; grid-row: 2; padding: 0 12%; }
 /* las bolsas cuelgan de su asa y se mecen muy despacio, como en una percha */
 .mu-cuelga { display: block; transform-origin: 50% 0; animation: mece 7s ease-in-out infinite; }
 .mu-tote-b .mu-cuelga { animation-delay: -3.5s; }
@@ -978,9 +978,9 @@ p, blockquote, li { text-wrap: pretty; }
 @media (max-width: 760px) {
   .mural { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 40px; }
   .mu-cartel-a { grid-column: 1; grid-row: 1; }
-  .mu-cartel-b { grid-column: 2; grid-row: 1; margin-top: 18%; }
-  .mu-tote-a { grid-column: 1; grid-row: 2; margin-top: 0; padding: 0; }
-  .mu-tote-b { grid-column: 2; grid-row: 2; margin-top: 12%; padding: 0; }
-  .mu-visitas { grid-column: 1 / -1; grid-row: 3; padding: 0 10% 8%; }
+  .mu-cartel-b { grid-column: 2; grid-row: 1; }
+  .mu-visitas { grid-column: 1 / -1; grid-row: 2; padding: 0 8%; }
+  .mu-tote-a { grid-column: 1; grid-row: 3; padding: 0 4%; }
+  .mu-tote-b { grid-column: 2; grid-row: 3; padding: 0 4%; }
 }
 @media (prefers-reduced-motion: reduce) { .tg-giro { transition: none; } .tg-carta.asoma .tg-giro { animation: none; } .mu-cuelga { animation: none; } }
