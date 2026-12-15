@@ -945,16 +945,31 @@ p, blockquote, li { text-wrap: pretty; }
 /* las preguntas se abren y se cierran con su altura (web.js anima el contenido) */
 .preguntas details > p { overflow: hidden; }
 
-/* 7 · Ean también se toca: las aplicaciones físicas. Una mesa verde con retícula (la de los mockups del manual)
-   donde las tres tarjetas se giran, y debajo las fotos en un mosaico desordenado que se mueve un poco al bajar */
-.fuera-mesa { position: relative; padding: clamp(36px, 5vw, 64px) clamp(20px, 4vw, 56px) clamp(40px, 5vw, 64px);
-  background-color: var(--verde);
+/* 7 · Aplicaciones gráficas: un mural sin titular, como una pared de estudio. Rejilla de 12 columnas y filas de
+   altura fija: cada pieza ocupa un trozo y entre piezas solo hay una junta fina. Los huecos (mu-hueco) son el sitio
+   de los carteles, las tarjetas de visita y las bolsas hasta que lleguen los diseños */
+.mu-rotulo { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 20px; }
+.mural { --fila: clamp(34px, 4.4vw, 64px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: var(--fila); gap: clamp(8px, 1vw, 14px); }
+.mu { position: relative; overflow: hidden; background: var(--gris); }
+.mu-foto img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+.mu-hueco { display: grid; place-items: center; background: var(--gris); }
+.mu-hueco::before { content: ""; width: min(46%, 220px); aspect-ratio: var(--ar); background: var(--blanco); box-shadow: 0 1px 0 var(--filete), 0 14px 30px rgba(23, 23, 24, .08); }
+.mu-hueco::after { content: attr(data-pieza); position: absolute; left: 14px; bottom: 12px; font-size: 12px; color: var(--tinta-3); }
+.mu-cartel-a { grid-column: 1 / 5; grid-row: 1 / span 9; }
+.mu-mesa { grid-column: 5 / 13; grid-row: 1 / span 9; background-color: var(--verde);
   background-image: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px);
-  background-size: 32px 32px; background-position: -1px -1px; }
-.fuera-pista { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--tinta); margin-bottom: clamp(28px, 4vw, 44px); }
-.fuera-pista svg { width: 20px; height: 20px; flex: none; }
-.fuera-tarjetas { display: grid; grid-template-columns: .9fr .94fr 1.5fr; gap: clamp(20px, 4vw, 56px); align-items: end; }
-.tg { margin: 0; }
+  background-size: 32px 32px; background-position: -1px -1px; overflow: visible; }
+.mu-bolsa-calle { grid-column: 1 / 8; grid-row: 10 / span 7; }
+.mu-visita-a { grid-column: 8 / 13; grid-row: 10 / span 4; }
+.mu-visita-b { grid-column: 8 / 13; grid-row: 14 / span 3; }
+.mu-visita-a::before, .mu-visita-b::before { width: min(42%, 240px); }
+.mu-tote-a { grid-column: 1 / 5; grid-row: 17 / span 8; }
+.mu-cartel-b { grid-column: 5 / 9; grid-row: 17 / span 8; background: var(--tinta); }
+.mu-tote-b { grid-column: 9 / 13; grid-row: 17 / span 8; }
+.mu-tarjeta-nevera { grid-column: 1 / 4; grid-row: 25 / span 6; }
+.mu-coleccion { grid-column: 4 / 10; grid-row: 25 / span 6; }
+.mu-iman { grid-column: 10 / 13; grid-row: 25 / span 6; }
+.mu-tarjetas { position: absolute; inset: 9% 6%; display: grid; grid-template-columns: .9fr .94fr 1.5fr; gap: clamp(14px, 2.6vw, 40px); align-items: center; }
 .tg-carta { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1400px; -webkit-tap-highlight-color: transparent; }
 .tg-giro { position: relative; display: block; aspect-ratio: var(--ar); transform-style: preserve-3d;
   transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--vuelta, 0deg)));
@@ -964,33 +979,16 @@ p, blockquote, li { text-wrap: pretty; }
   filter: drop-shadow(0 18px 22px rgba(0, 60, 35, .28)) drop-shadow(0 3px 4px rgba(0, 60, 35, .18)); }
 .tg-detras { transform: rotateY(180deg); }
 .tg-carta:focus-visible { outline: 2px solid var(--tinta); outline-offset: 8px; }
-.tg figcaption { margin-top: 20px; font-size: 15px; line-height: 1.35; color: var(--tinta); }
-.tg figcaption b { display: block; font-weight: 600; }
-.tg figcaption span { display: block; margin-top: 2px; }
 /* el vistazo: al entrar en pantalla, la tarjeta nevera se asoma un poco por detrás y vuelve, para que se vea que gira */
 @keyframes asoma { 0%, 100% { transform: rotateY(0deg); } 45% { transform: rotateY(28deg); } }
 .tg-carta.asoma .tg-giro { animation: asoma 1.3s cubic-bezier(.4, 0, .2, 1) 1; }
-
-.fuera-fotos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 32px); margin-top: clamp(56px, 7vw, 96px); }
-.ff { margin: 0 0 clamp(40px, 5vw, 72px); }
-.ff-marco { position: relative; overflow: hidden; aspect-ratio: var(--ar); background: var(--gris); }
-.ff-marco img { position: absolute; left: 0; top: -7%; width: 100%; height: 114%; object-fit: cover; transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
-.ff figcaption { margin-top: 12px; font-size: 14px; color: var(--tinta-2); }
-.ff-a { grid-column: 1 / 8; }
-.ff-b { grid-column: 9 / 13; margin-top: clamp(60px, 9vw, 140px); }
-.ff-c { grid-column: 2 / 6; margin-top: calc(-1 * clamp(0px, 4vw, 70px)); }
-.ff-d { grid-column: 7 / 13; margin-top: clamp(30px, 5vw, 80px); }
-.ff-e { grid-column: 1 / 5; margin-top: clamp(20px, 3vw, 40px); }
-.ff-f { grid-column: 6 / 12; margin-top: clamp(60px, 8vw, 120px); }
 @media (max-width: 760px) {
-  .fuera-tarjetas { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
-  .tg:nth-child(3) { grid-column: 1 / -1; }
-  .fuera-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
-  .ff { margin-bottom: 32px; }
-  .ff-a, .ff-d { grid-column: 1 / -1; margin-top: 0; }
-  .ff-b { grid-column: 2; margin-top: 48px; }
-  .ff-c { grid-column: 1; grid-row: 2; margin-top: 0; }
-  .ff-e { grid-column: 1; margin-top: 0; }
-  .ff-f { grid-column: 2; margin-top: 48px; }
+  .mural { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; grid-auto-flow: dense; gap: 8px; }
+  .mu { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4 / 5; }
+  .mu-mesa, .mu-bolsa-calle, .mu-coleccion { grid-column: 1 / -1 !important; aspect-ratio: 4 / 3; }
+  .mu-mesa { aspect-ratio: auto; }
+  .mu-tarjetas { position: relative; inset: auto; padding: 32px 18px; grid-template-columns: 1fr 1fr; }
+  .mu-tarjetas .tg-carta:nth-child(3) { grid-column: 1 / -1; }
+  .mu-visita-a, .mu-visita-b { aspect-ratio: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .tg-giro { transition: none; } .tg-carta.asoma .tg-giro { animation: none; } .ff-marco img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tg-giro { transition: none; } .tg-carta.asoma .tg-giro { animation: none; } .mu-foto img { transform: none; } }

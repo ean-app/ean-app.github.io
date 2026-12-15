@@ -1,4 +1,4 @@
-// ===== Ean · fuera.js — Ean también se toca
+// ===== Ean · fuera.js — el mural de aplicaciones gráficas
 // Las tarjetas del manual se giran al tocarlas (por delante y por detrás, como en la mano) y, con ratón, se inclinan
 // hacia donde está el puntero. Al entrar en pantalla la tarjeta nevera se asoma un poco una vez, para que se vea
 // que gira. Las fotos se desplazan dentro de su marco un poco más despacio que la página (solo transform, un
@@ -27,7 +27,7 @@
 
   if (quieto) return;
   const primera = sec.querySelector('.tg-carta');
-  const mesa = sec.querySelector('.fuera-mesa');
+  const mesa = sec.querySelector('.mu-mesa');
   if (primera && mesa) {
     const o = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
@@ -38,7 +38,7 @@
     primera.addEventListener('animationend', () => primera.classList.remove('asoma'));
   }
 
-  const fotos = [...sec.querySelectorAll('.ff-marco')].map(m => ({ m, img: m.querySelector('img') }));
+  const fotos = [...sec.querySelectorAll('.mu-foto')].map(m => ({ m, img: m.querySelector('img') }));
   let visible = false, pedido = false;
   function pinta() {
     pedido = false;
@@ -51,7 +51,7 @@
     });
   }
   const pide = () => { if (visible && !pedido) { pedido = true; requestAnimationFrame(pinta); } };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; pide(); }, { rootMargin: '100px 0px' }).observe(sec.querySelector('.fuera-fotos'));
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; pide(); }, { rootMargin: '100px 0px' }).observe(sec.querySelector('.mural'));
   addEventListener('scroll', pide, { passive: true });
   addEventListener('resize', pide);
 })();
