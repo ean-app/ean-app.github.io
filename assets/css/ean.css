@@ -955,10 +955,10 @@ p, blockquote, li { text-wrap: pretty; }
 .mu img { display: block; width: 100%; height: auto; }
 .mu-cartel img, .mu-cuelga img, .mu .tg-cara { filter: drop-shadow(0 2px 3px rgba(23, 23, 24, .10)) drop-shadow(0 26px 32px rgba(23, 23, 24, .14)); }
 .mu-cartel-a { grid-column: 1 / 5; }
-.mu-tote-a { grid-column: 5 / 9; margin-top: 16%; padding: 0 4%; }
+.mu-tote-a { grid-column: 5 / 9; margin-top: 14%; padding: 0 7%; }
 .mu-cartel-b { grid-column: 9 / 13; margin-top: 7%; }
-.mu-visitas { grid-column: 1 / 8; align-self: center; display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(20px, 3vw, 48px); align-items: end; padding: 0 2% 0 8%; }
-.mu-tote-b { grid-column: 8 / 12; margin-top: -3%; }
+.mu-visitas { grid-column: 1 / 8; align-self: center; display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(16px, 2.4vw, 36px); align-items: end; padding: 0 14% 0 18%; }
+.mu-tote-b { grid-column: 8 / 12; margin-top: -3%; padding: 0 7%; }
 .tg-visita-nevera { margin-bottom: -14%; }
 /* las bolsas cuelgan de su asa y se mecen muy despacio, como en una percha */
 .mu-cuelga { display: block; transform-origin: 50% 0; animation: mece 7s ease-in-out infinite; }
@@ -972,7 +972,7 @@ p, blockquote, li { text-wrap: pretty; }
 .mu .tg-cara { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .tg-detras { transform: rotateY(180deg); }
 .tg-carta:focus-visible { outline: 2px solid var(--tinta); outline-offset: 8px; }
-/* el vistazo: al entrar en pantalla, la bolsa verde se asoma un poco por detrás y vuelve, para que se vea que gira */
+/* el vistazo: al entrar en pantalla, la bolsa blanca (la primera que gira) se asoma un poco por detrás y vuelve, para que se vea que gira */
 @keyframes asoma { 0%, 100% { transform: rotateY(0deg); } 45% { transform: rotateY(28deg); } }
 .tg-carta.asoma .tg-giro { animation: asoma 1.3s cubic-bezier(.4, 0, .2, 1) 1; }
 @media (max-width: 760px) {
@@ -980,7 +980,7 @@ p, blockquote, li { text-wrap: pretty; }
   .mu-cartel-a { grid-column: 1; grid-row: 1; }
   .mu-cartel-b { grid-column: 2; grid-row: 1; margin-top: 18%; }
   .mu-tote-a { grid-column: 1; grid-row: 2; margin-top: 0; padding: 0; }
-  .mu-tote-b { grid-column: 2; grid-row: 2; margin-top: 12%; }
-  .mu-visitas { grid-column: 1 / -1; grid-row: 3; padding: 0 2% 8%; }
+  .mu-tote-b { grid-column: 2; grid-row: 2; margin-top: 12%; padding: 0; }
+  .mu-visitas { grid-column: 1 / -1; grid-row: 3; padding: 0 10% 8%; }
 }
 @media (prefers-reduced-motion: reduce) { .tg-giro { transition: none; } .tg-carta.asoma .tg-giro { animation: none; } .mu-cuelga { animation: none; } }

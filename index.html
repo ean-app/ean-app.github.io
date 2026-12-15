@@ -38,7 +38,7 @@
   <link rel="alternate" hreflang="es" href="https://ean-app.github.io/">
   <link rel="alternate" hreflang="en" href="https://ean-app.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://ean-app.github.io/">
-  <link rel="stylesheet" href="assets/css/ean.css?v=20261215o">
+  <link rel="stylesheet" href="assets/css/ean.css?v=20261215p">
   <script>document.documentElement.classList.add('js')</script>
 <script>/* iPhone y iPad: Ean es solo Android, y se dice junto a cada botón de descarga */
 if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');</script>
@@ -84,10 +84,10 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
           <div class="esc-canto"></div>
           <div class="esc-frente">
           <div class="esc-pantalla">
-            <div class="esc-p"><video src="assets/video/movil/0-inicio.mp4?v=20261215o" poster="assets/video/movil/0-inicio.jpg?v=20261215o" muted playsinline preload="auto"></video></div>
-            <div class="esc-p"><video src="assets/video/movil/1-apunta.mp4?v=20261215o" poster="assets/video/movil/1-apunta.jpg?v=20261215o" muted loop playsinline preload="auto"></video></div>
+            <div class="esc-p"><video src="assets/video/movil/0-inicio.mp4?v=20261215p" poster="assets/video/movil/0-inicio.jpg?v=20261215p" muted playsinline preload="auto"></video></div>
+            <div class="esc-p"><video src="assets/video/movil/1-apunta.mp4?v=20261215p" poster="assets/video/movil/1-apunta.jpg?v=20261215p" muted loop playsinline preload="auto"></video></div>
             <div class="esc-p esc-escaner">
-              <video class="esc-raspa" src="assets/video/movil/2-escanea.mp4?v=20261215o" poster="assets/video/movil/2-escanea.jpg?v=20261215o" muted playsinline preload="none"></video>
+              <video class="esc-raspa" src="assets/video/movil/2-escanea.mp4?v=20261215p" poster="assets/video/movil/2-escanea.jpg?v=20261215p" muted playsinline preload="none"></video>
               <div class="esc-esc">
                 <i class="esc-velo"></i><i class="esc-luz"></i><i class="esc-caza"></i>
                 <div class="esc-arriba"><span class="esc-circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="esc-circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg></span></div>
@@ -108,8 +108,8 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
                 </div>
               </div>
             </div>
-            <div class="esc-p"><video src="assets/video/movil/3-guarda.mp4?v=20261215o" poster="assets/video/movil/3-guarda.jpg?v=20261215o" muted loop playsinline preload="none"></video></div>
-            <div class="esc-p"><video src="assets/video/movil/4-cocina.mp4?v=20261215o" poster="assets/video/movil/4-cocina.jpg?v=20261215o" muted loop playsinline preload="none"></video></div>
+            <div class="esc-p"><video src="assets/video/movil/3-guarda.mp4?v=20261215p" poster="assets/video/movil/3-guarda.jpg?v=20261215p" muted loop playsinline preload="none"></video></div>
+            <div class="esc-p"><video src="assets/video/movil/4-cocina.mp4?v=20261215p" poster="assets/video/movil/4-cocina.jpg?v=20261215p" muted loop playsinline preload="none"></video></div>
             <div class="esc-estado"><span>9:41</span><span class="esc-estado-ic"><b>5G</b><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4"/><rect x="5" y="5" width="3" height="7"/><rect x="10" y="2" width="3" height="10"/><rect x="15" y="0" width="3" height="12" opacity=".35"/></svg><svg viewBox="0 0 26 12" aria-hidden="true"><rect x=".75" y=".75" width="21" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="15" height="6" rx="1"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div>
           </div>
           <i class="esc-camara"></i><i class="esc-brillo"></i>
@@ -337,13 +337,18 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
       <p class="mu-rotulo aparece">Aplicaciones gráficas</p>
       <div class="mural">
         <div class="mu mu-cartel mu-cartel-a"><img src="assets/img/aplicaciones/cartel-entrada.webp" alt="Cartel de entrada del súper: ESCANEA, manos con el móvil escaneando la compra y el QR de la app" width="1061" height="1500" loading="lazy"></div>
-        <div class="mu mu-tote mu-tote-a"><span class="mu-cuelga"><img src="assets/img/aplicaciones/tote-blanca.webp" alt="Bolsa de tela blanca con las letras de Ean desordenadas y Barri en medio" width="1076" height="1200" loading="lazy"></span></div>
+        <div class="mu mu-tote mu-tote-a"><span class="mu-cuelga"><button class="tg-carta tg-tote" type="button" aria-pressed="false" aria-label="Darle la vuelta: la bolsa blanca" style="--ar:1007/1200">
+            <span class="tg-giro">
+              <img class="tg-cara" src="assets/img/aplicaciones/tote-blanca.webp" alt="Bolsa de tela blanca con las letras de Ean desordenadas, Barri en medio y la frase Lo que entra, se come" width="1007" height="1200" loading="lazy" draggable="false">
+              <img class="tg-cara tg-detras" src="assets/img/aplicaciones/tote-blanca-detras.webp" alt="La misma bolsa por detrás, sin la frase" width="1007" height="1200" loading="lazy" draggable="false">
+            </span>
+          </button></span></div>
         <div class="mu mu-cartel mu-cartel-b"><img src="assets/img/aplicaciones/cartel-salida.webp" alt="Cartel de salida del súper: COCINA, una receta en el móvil, una bolsa de Ean llena y el QR de la app" width="1061" height="1500" loading="lazy"></div>
         <div class="mu mu-visitas">
-          <button class="tg-carta tg-visita" type="button" aria-pressed="false" aria-label="Darle la vuelta: la tarjeta de visita" style="--ar:1082/700">
+          <button class="tg-carta tg-visita" type="button" aria-pressed="false" aria-label="Darle la vuelta: la tarjeta de visita" style="--ar:1034/700">
             <span class="tg-giro">
-              <img class="tg-cara" src="assets/img/aplicaciones/visita-delante.webp" alt="Tarjeta de visita por delante: verde, con las barras de Barri" width="1082" height="700" loading="lazy" draggable="false">
-              <img class="tg-cara tg-detras" src="assets/img/aplicaciones/visita-detras.webp" alt="Tarjeta de visita por detrás: NO TIRES NADA, Barri cocinando, el contacto y el QR de la app" width="1082" height="700" loading="lazy" draggable="false">
+              <img class="tg-cara" src="assets/img/aplicaciones/visita-detras.webp" alt="Tarjeta de visita por delante: NO TIRES NADA, Barri cocinando, el contacto y el QR de la app" width="1082" height="700" loading="lazy" draggable="false">
+              <img class="tg-cara tg-detras" src="assets/img/aplicaciones/visita-delante.webp" alt="Tarjeta de visita por detrás: verde, con las barras de Barri" width="1082" height="700" loading="lazy" draggable="false">
             </span>
           </button>
           <button class="tg-carta tg-visita-nevera" type="button" aria-pressed="false" aria-label="Darle la vuelta: la tarjeta de visita nevera" style="--ar:559/900">
@@ -353,7 +358,7 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
             </span>
           </button>
         </div>
-        <div class="mu mu-tote mu-tote-b"><span class="mu-cuelga"><button class="tg-carta tg-tote" type="button" aria-pressed="false" aria-label="Darle la vuelta: la bolsa verde" style="--ar:1006/1200">
+        <div class="mu mu-tote mu-tote-b"><span class="mu-cuelga"><button class="tg-carta tg-tote" type="button" aria-pressed="false" aria-label="Darle la vuelta: la bolsa verde" style="--ar:1007/1200">
             <span class="tg-giro">
               <img class="tg-cara" src="assets/img/aplicaciones/tote-verde-delante.webp" alt="Bolsa de tela verde oscuro por delante: NO TIRES NADA, el logotipo y el QR" width="1006" height="1200" loading="lazy" draggable="false">
               <img class="tg-cara tg-detras" src="assets/img/aplicaciones/tote-verde-detras.webp" alt="La misma bolsa por detrás: Barri empujando un carro lleno" width="1006" height="1200" loading="lazy" draggable="false">
@@ -501,10 +506,10 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
   };
   carrusel.addEventListener('scroll', extremos, { passive: true }); addEventListener('resize', extremos); extremos();
 </script>
-<script src="assets/js/escaparate.js?v=20261215o" defer></script>
-<script src="assets/js/web.js?v=20261215o" defer></script>
-<script src="assets/js/nevera.js?v=20261215o" defer></script>
-<script src="assets/js/fuera.js?v=20261215o" defer></script>
-<script src="assets/js/pie.js?v=20261215o" defer></script>
+<script src="assets/js/escaparate.js?v=20261215p" defer></script>
+<script src="assets/js/web.js?v=20261215p" defer></script>
+<script src="assets/js/nevera.js?v=20261215p" defer></script>
+<script src="assets/js/fuera.js?v=20261215p" defer></script>
+<script src="assets/js/pie.js?v=20261215p" defer></script>
 </body>
 </html>

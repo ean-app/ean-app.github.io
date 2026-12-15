@@ -30,6 +30,7 @@ PIEZAS = {     # nombre en la web: (png renderizado, alto en px)
     'cartel-entrada': ('cartel_entrada.png', 1500),
     'cartel-salida': ('cartel_salida.png', 1500),
     'tote-blanca': ('r18.png', 1200),
+    'tote-blanca-detras': ('r18b.png', 1200),   # la misma sin «lo que entra, se come»
     'tote-verde-delante': ('r20.png', 1200),
     'tote-verde-detras': ('r21.png', 1200),
     'visita-delante': ('r19.png', 700),
@@ -42,6 +43,8 @@ if os.path.isdir(originales):
     for nombre, (f, alto) in PIEZAS.items():
         im = Image.open(os.path.join(originales, f))
         im = im.convert('RGBA') if im.mode in ('RGBA', 'LA', 'P') else im.convert('RGB')
+        if nombre.startswith('tote'):   # las bolsas se recortan a su silueta: así las dos miden lo mismo de ancho en la web
+            im = im.crop(im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox())
         im = im.resize((round(im.width * alto / im.height), alto), Image.LANCZOS)
         ruta = os.path.join(salida, nombre + '.webp')
         im.save(ruta, quality=86, method=6)
