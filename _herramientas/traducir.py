@@ -225,7 +225,6 @@ PORTADA = [
     ('Sin anuncios y sin vender datos a nadie.', 'No ads, and no data sold to anyone.'),
     ('Borras tu cuenta cuando quieras, desde la app o desde esta web, y se borra todo.', 'Delete your account whenever you like, in the app or on this website, and everything goes.'),
     ('aria-label="Aplicaciones gráficas"', 'aria-label="Graphic applications"'),
-    ('>Aplicaciones gráficas</p>', '>Graphic applications</p>'),
     ('Cartel de entrada del súper: ESCANEA, manos con el móvil escaneando la compra y el QR de la app', "Supermarket entrance poster: ESCANEA (scan), hands scanning groceries with a phone and the app's QR code"),
     ('Cartel de salida del súper: COCINA, una receta en el móvil, una bolsa de Ean llena y el QR de la app', "Supermarket exit poster: COCINA (cook), a recipe on a phone, a full Ean bag and the app's QR code"),
     ('Darle la vuelta: la tarjeta de visita nevera', 'Turn over: the fridge business card'),
