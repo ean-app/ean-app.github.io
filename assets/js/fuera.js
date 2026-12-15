@@ -1,5 +1,6 @@
 // ===== Ean · fuera.js — el mural de aplicaciones gráficas
-// Las tarjetas del manual se giran al tocarlas (por delante y por detrás, como en la mano) y, con ratón, se inclinan
+// Los mockups (debajo) se descubren al llegar, se desplazan dentro de su marco y se abren en grande al tocarlos.
+// Las tarjetas se giran al tocarlas (por delante y por detrás, como en la mano) y, con ratón, se inclinan
 // hacia donde está el puntero. Al entrar en pantalla la tarjeta nevera se asoma un poco una vez, para que se vea
 // que gira. Las fotos se desplazan dentro de su marco un poco más despacio que la página (solo transform, un
 // requestAnimationFrame y solo mientras la sección se ve). Sin animaciones del sistema, nada se mueve solo.
@@ -25,6 +26,26 @@
     b.addEventListener('pointerleave', () => { giro.style.removeProperty('--ry'); giro.style.removeProperty('--rx'); });
   });
 
+  // los mockups: tocar uno con foto lo abre en grande; Esc, la × o tocar fuera lo cierran
+  const ver = sec.querySelector('.mk-ver');
+  if (ver && ver.showModal) {
+    const grande = ver.querySelector('img');
+    sec.querySelectorAll('.mk').forEach(m => m.addEventListener('click', () => {
+      const img = m.querySelector('img');
+      if (!img) return;
+      grande.src = img.currentSrc || img.src; grande.alt = img.alt;
+      ver.showModal();
+    }));
+    ver.addEventListener('click', e => { if (e.target !== grande) ver.close(); });
+  }
+  // se descubren al entrar en pantalla
+  const marcos = [...sec.querySelectorAll('.mk')];
+  if (quieto || !('IntersectionObserver' in window)) marcos.forEach(m => m.classList.add('visto'));
+  else {
+    const vo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); vo.unobserve(e.target); } }), { threshold: .25 });
+    marcos.forEach(m => vo.observe(m));
+  }
+
   if (quieto) return;
   const primera = sec.querySelector('.tg-carta');
   const mesa = primera && primera.closest('.mu');
@@ -38,7 +59,7 @@
     primera.addEventListener('animationend', () => primera.classList.remove('asoma'));
   }
 
-  const fotos = [...sec.querySelectorAll('.mu-foto')].map(m => ({ m, img: m.querySelector('img') }));
+  const fotos = [...sec.querySelectorAll('.mu-foto, .mk')].map(m => ({ m, img: m.querySelector('img') })).filter(f => f.img);
   let visible = false, pedido = false;
   function pinta() {
     pedido = false;
@@ -51,7 +72,7 @@
     });
   }
   const pide = () => { if (visible && !pedido) { pedido = true; requestAnimationFrame(pinta); } };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; pide(); }, { rootMargin: '100px 0px' }).observe(sec.querySelector('.mural'));
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; pide(); }, { rootMargin: '100px 0px' }).observe(sec);
   addEventListener('scroll', pide, { passive: true });
   addEventListener('resize', pide);
 })();
