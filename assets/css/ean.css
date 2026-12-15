@@ -286,19 +286,14 @@ html.encaja { scroll-snap-type: y mandatory; }
 @media (max-width: 960px) { .datos-sec { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .datos-lista { grid-template-columns: 1fr; } }
 
-/* Por qué hice Ean: cita de autor. Tu foto con Barri subido al hombro, el texto grande al lado y la firma debajo */
-.autor { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px clamp(40px, 6vw, 88px); align-items: center; max-width: 1000px; margin: 0; }
-.autor-foto { position: relative; width: clamp(220px, 24vw, 320px); background: var(--blanco); }
-.autor-cara { display: block; width: 100%; height: auto; }
-/* Barri de pie en tu hombro, con su sombra en la camiseta */
-.autor-barri { position: absolute; right: 9%; bottom: 13.5%; width: 14%; height: auto; image-rendering: pixelated; transform-origin: bottom center;
-  filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(-2px 3px 3px rgba(0,0,0,.25)); }
-.autor-titulo { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--verde-oscuro); }
-.autor blockquote { margin-top: 16px; font-size: clamp(22px, 2.3vw, 30px); font-weight: 400; line-height: 1.35; letter-spacing: -.01em; color: var(--tinta); }
-.autor figcaption { margin-top: 24px; font-size: 16px; }
+/* Por qué hice Ean: solo la cita. Título como el de las demás tarjetas, el texto grande colgado de un filete verde
+   y la firma debajo, alineada con el texto */
+.autor { max-width: 880px; margin: 0; }
+.autor blockquote { margin-top: 28px; padding-left: clamp(20px, 3vw, 32px); border-left: 3px solid var(--verde);
+  font-size: clamp(22px, 2.4vw, 32px); font-weight: 400; line-height: 1.35; letter-spacing: -.01em; color: var(--tinta); }
+.autor figcaption { margin-top: 24px; padding-left: calc(clamp(20px, 3vw, 32px) + 3px); font-size: 16px; }
 .autor figcaption b { display: block; font-weight: 500; }
 .autor figcaption span { display: block; margin-top: 2px; color: var(--tinta-2); }
-@media (max-width: 700px) { .autor { grid-template-columns: 1fr; } .autor-foto { width: 210px; } }
 
 /* Gratis */
 .precio-sec { text-align: center; }
