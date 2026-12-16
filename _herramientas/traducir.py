@@ -20,7 +20,7 @@ PAGINAS = {
     "cuenta-confirmada/index.html": "en/account-confirmed/index.html",
 }
 CARPETA = {"privacidad/": "privacy/", "borrar-cuenta/": "delete-account/", "nueva-contrasena/": "new-password/", "cuenta-confirmada/": "account-confirmed/"}
-ANCLAS = {"como-funciona": "how-it-works", "tus-datos": "your-data", "gratis": "free",
+ANCLAS = {"como-funciona": "how-it-works", "avisos": "alerts", "compartir": "sharing", "tus-datos": "your-data", "gratis": "free",
           "preguntas": "faq", "descargar": "download"}
 
 # ---------- Lo que comparten todas las páginas ----------
@@ -151,13 +151,18 @@ PORTADA = [
     ('Tu nevera y tu armario, dibujados balda a balda. Lo que corre prisa sale primero, en rojo.', 'Your fridge and your cupboard, drawn shelf by shelf. What needs using first shows up first, in red.'),
     ('Una nevera para toda la casa.', 'One fridge for the whole home.'),
     # la casa compartida, para probar (16/12)
-    ('Quien vive contigo ve lo mismo que tú: la nevera, el armario y las listas.', 'Whoever lives with you sees the same as you: the fridge, the cupboard and the lists.'),
+    ('Quien vive contigo ve lo mismo que tú. Cada uno puede reservarse su balda, y se ve quién guardó cada cosa.', 'Whoever lives with you sees the same as you. Everyone can keep a shelf for themselves, and you can see who put each thing away.'),
     ('Pruébalo</p>', 'Try it</p>'),
-    ('Tacha algo en un móvil y mira el otro.', 'Tick something off on one phone and look at the other.'),
-    ('Apunta lo que falta: al otro le sale con tu cara.', 'Add what you need: it shows up on the other phone with your face.'),
-    ('Dejar la lista como estaba', 'Put the list back as it was'),
-    ('alt="">Tu móvil</figcaption>', 'alt="">Your phone</figcaption>'),
-    ('alt="">El móvil de Ane</figcaption>', 'alt="">Ane\'s phone</figcaption>'),
+    ('Toca las caras de arriba: es tu casa.', 'Tap the faces at the top: that is your home.'),
+    ('Toca la nota del queso.', 'Tap the note on the cheese.'),
+    ('Toca un alimento para ver quién lo guardó.', 'Tap a food to see who put it away.'),
+    ('Dejar la nevera como estaba', 'Put the fridge back as it was'),
+    # el aviso (16/12)
+    ('Te avisa antes de que se ponga malo.', 'It tells you before it goes off.'),
+    ('Un aviso al día con lo que caduca, y una receta para gastarlo.', 'One alert a day with what is about to expire, and a recipe to use it up.'),
+    ('Espera al aviso y toca What can I cook?', 'Wait for the alert and tap What can I cook?'),
+    ('O toca See the fridge.', 'Or tap See the fridge.'),
+    ('Volver a empezar', 'Start again'),
     ('<a href="#el-proyecto">La nevera</a>', '<a href="#el-proyecto">The fridge</a>'),
     ('Cada uno, su balda', 'A shelf each'),
     ('Notas en la comida', 'Notes on the food'),
