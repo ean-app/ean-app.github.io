@@ -1222,15 +1222,41 @@ p, blockquote, li { text-wrap: pretty; }
 .ap-noti-cuerpo img { width: calc(var(--d) * 40); height: auto; image-rendering: pixelated; }
 .ap-noti-acc { display: flex; gap: calc(var(--d) * 22); margin-top: calc(var(--d) * 12); padding: 0 calc(var(--d) * 2) calc(var(--d) * 4); font-size: calc(var(--d) * 14); font-weight: 500; color: var(--verde-oscuro); }
 
-/* la sección: blanca como el resto (Lander, 16/12: nada de fondos verdes) y el móvil saliendo por abajo, cortado sobre un filete. Un móvil distinto a los demás:
-   no es entero, es un zoom a lo que pasa arriba de la pantalla. */
-.aviso-sec { margin-top: clamp(96px, 11vw, 150px); overflow: hidden; }
-.aviso-cabeza { text-align: center; }
-.aviso-cabeza p { margin: 16px auto 0; max-width: 30em; font-size: 20px; line-height: 1.45; font-weight: 300; color: var(--tinta-2); }
-.aviso-recorte { position: relative; height: clamp(300px, 34vw, 470px); margin-top: clamp(40px, 5vw, 64px); overflow: hidden; border-bottom: 1px solid var(--filete); }
-.aviso-movil { --mh: clamp(820px, 92vw, 1380px); position: absolute; left: 50%; top: 0; margin-left: calc(var(--mh) * -.2325); }
-.aviso-movil .movil-frente { box-shadow: inset 0 0 0 1.5px #3b3b3e, inset 0 0 0 3px #111113, 0 30px 80px rgba(0, 0, 0, .16); }
-@media (max-width: 600px) { .aviso-movil { --mh: calc(100vw * 1.9); } .aviso-recorte { height: 76vw; } }
+/* El aviso sin móvil: las notificaciones de Android sueltas en la página. Medidas y colores de una notificación de
+   Android 16 en claro (tarjeta de 28 de radio sobre la superficie tintada, icono pequeño en un círculo del color de la
+   app, icono grande a la derecha, acciones en texto). La letra es la del sistema, como en un móvil de verdad. */
+.aviso-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px 80px; align-items: center; }
+.aviso-texto { max-width: 30em; }
+.aviso-texto .texto-gris { margin-top: 16px; font-size: 20px; line-height: 1.45; }
+.aviso-pista { margin-top: 28px; font-size: 14px; color: var(--tinta-3); }
+.avisos { position: relative; height: 470px; touch-action: pan-y; }
+.nt { position: absolute; left: 0; right: 0; top: 0; padding: 14px 16px 6px; border-radius: 28px; background: #F2F4EF; color: #1A1C19;
+  font-family: "Google Sans", "Google Sans Text", Roboto, "Segoe UI", system-ui, sans-serif; font-weight: 400; letter-spacing: .005em;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 10px 28px rgba(0, 0, 0, .10); cursor: grab; user-select: none;
+  transition: top .5s cubic-bezier(.2, .8, .2, 1), transform .5s cubic-bezier(.2, .8, .2, 1), opacity .4s ease; will-change: transform; }
+.nt.entra { animation: nt-baja .62s cubic-bezier(.18, .9, .22, 1.08) both; }
+@keyframes nt-baja { from { transform: translateY(-46px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.nt.arrastra { transition: none; cursor: grabbing; }
+.nt.fuera { opacity: 0; }
+.nt-cab { display: flex; align-items: center; gap: 8px; height: 24px; font-size: 13px; color: #44483F; }
+.nt-ic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #00B56B; }
+.nt-ic svg { width: 16px; height: 16px; }
+.nt-cab b { font-weight: 500; color: #1A1C19; }
+.nt-flecha { display: grid; place-items: center; margin-left: auto; width: 32px; height: 24px; border-radius: 12px; background: #E2E5DE; }
+.nt-flecha svg { width: 16px; height: 16px; }
+.nt-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; margin-top: 8px; padding-left: 32px; }
+.nt-cuerpo b { display: block; font-size: 16px; line-height: 22px; font-weight: 500; }
+.nt-cuerpo p { margin-top: 2px; font-size: 14px; line-height: 20px; color: #44483F; }
+.nt-grande { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #D9F5E4; overflow: hidden; }
+.nt-grande img { height: 30px; width: auto; image-rendering: pixelated; }
+.nt-acc { display: flex; gap: 6px; margin: 6px 0 0 20px; }
+.nt-acc span { padding: 10px 12px; border-radius: 20px; font-size: 14px; font-weight: 500; color: #006D42; }
+@media (max-width: 860px) {
+  .aviso-wrap { grid-template-columns: 1fr; }
+  .avisos { height: 440px; max-width: 440px; }
+}
+@media (prefers-reduced-motion: reduce) { .nt, .nt.entra { animation: none; transition: none; } }
+
 
 /* Barri cocinando (BarriCookingScreen) y la receta (RecipeDetailScreen) */
 .ap-cocinando { flex: 1; display: grid; place-content: center; justify-items: center; gap: calc(var(--d) * 8); padding-bottom: calc(var(--d) * 60); }

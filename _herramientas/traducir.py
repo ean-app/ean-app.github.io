@@ -169,6 +169,7 @@ PORTADA = [
     ('Espera al aviso y toca What can I cook?', 'Wait for the alert and tap What can I cook?'),
     ('O toca See the fridge.', 'Or tap See the fridge.'),
     ('Volver a empezar', 'Start again'),
+    ('Desliza un aviso para quitarlo.', 'Swipe an alert away to dismiss it.'),
     ('<a href="#el-proyecto">La nevera</a>', '<a href="#el-proyecto">The fridge</a>'),
     ('Cada uno, su balda', 'A shelf each'),
     ('Notas en la comida', 'Notes on the food'),

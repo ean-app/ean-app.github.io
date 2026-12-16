@@ -281,4 +281,48 @@
   };
 
   apps.forEach(a => motor(a.closest('.movil'), a.dataset.app === 'aviso' ? aviso : casa));
+
+  // ---------- el aviso, sin móvil ----------
+  // Las notificaciones de ExpiryReminderWorker como las pinta Android: icono pequeño ic_stat_barri en el verde de
+  // marca (setColor), Barri sobre menta como icono grande (barriTrayIcon) y las dos acciones. Textos de strings.xml
+  // (notif_expiry_*). Bajan una detrás de otra hasta tres, apiladas como en la bandeja; se quitan deslizando y, si
+  // quitas una, al rato llega otra.
+  const pila = document.querySelector('[data-avisos]');
+  if (pila) {
+    const CARA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M4.97,1h14.07v17.59H4.97z M4.97,18.59h1.8v3.51h-1.8z M9.32,18.59h1.8v4.41h-1.8z M12.97,18.59h1.8v4.41h-1.8z M17.24,18.59h1.8v3.51h-1.8z M6.73,6.78h3.52v1.8H6.73z M13.77,6.78h3.51v1.8h-3.51z M6.77,11.25h1.48v4.66H6.77z M9.68,11.25h1.1v4.66H9.68z M11.49,11.25h1.48v4.66h-1.48z"/></svg>';
+    const FLECHA = '<svg viewBox="0 0 24 24" fill="none" stroke="#1A1C19" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    const ABRE = N('Abre y te propongo algo con lo que tienes en la nevera.', 'Open it and I will suggest something with what is in your fridge.');
+    const AVISOS = [
+      { t: N('Yogur griego caduca mañana', 'Greek yoghurt expires tomorrow'), c: ABRE },
+      { t: N('Leche entera caduca hoy', 'Whole milk expires today'), c: ABRE },
+      { t: N('3 productos caducan pronto', '3 products expire soon'), c: N('Tomates, lechuga y queso. Te propongo algo con lo que tienes.', 'Tomatoes, lettuce and cheese. I will suggest something with what you have.') },
+      { t: N('Pechuga de pollo caduca mañana', 'Chicken breast expires tomorrow'), c: ABRE },
+    ];
+    let siguiente = 0, vivo = false, reloj = 0;
+    const tarjetas = () => [...pila.querySelectorAll('.nt:not(.fuera)')];
+    const coloca = () => { let y = 0; tarjetas().forEach((n, i) => { n.style.top = y + 'px'; n.querySelector('.nt-cab span').textContent = i ? N('· 1 min', '· 1 min') : N('· ahora', '· now'); y += n.offsetHeight + 12; }); };
+    const quita = (n, dx) => { n.classList.add('fuera'); n.style.transform = `translateX(${dx > 0 ? 120 : -120}%)`; setTimeout(() => n.remove(), 450); coloca(); programa(2600); };
+    function arrastrable(n) {
+      let x0 = null, dx = 0;
+      n.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; n.setPointerCapture(e.pointerId); n.classList.add('arrastra'); });
+      n.addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX - x0; n.style.transform = `translateX(${dx}px)`; n.style.opacity = String(1 - Math.min(1, Math.abs(dx) / 320)); });
+      const suelta = () => { if (x0 === null) return; x0 = null; n.classList.remove('arrastra');
+        if (Math.abs(dx) > 90) quita(n, dx); else { n.style.transform = ''; n.style.opacity = ''; } };
+      n.addEventListener('pointerup', suelta); n.addEventListener('pointercancel', suelta);
+    }
+    function llega() {
+      if (!vivo || tarjetas().length >= 3) return;
+      const a = AVISOS[siguiente++ % AVISOS.length];
+      const n = document.createElement('div');
+      n.className = 'nt' + (quieto ? '' : ' entra');
+      n.innerHTML = `<div class="nt-cab"><i class="nt-ic">${CARA}</i><b>Ean</b><span></span><i class="nt-flecha">${FLECHA}</i></div>
+        <div class="nt-cuerpo"><div><b>${a.t}</b><p>${a.c}</p></div><span class="nt-grande"><img src="${IMG}barri-none.png" alt=""></span></div>
+        <div class="nt-acc"><span>${N('¿Qué cocino?', 'What can I cook?')}</span><span>${N('Ver la nevera', 'See the fridge')}</span></div>`;
+      pila.prepend(n); arrastrable(n); coloca();
+      programa(3400);
+    }
+    function programa(ms) { clearTimeout(reloj); if (vivo) reloj = setTimeout(llega, quieto ? 0 : ms); }
+    new IntersectionObserver(([en]) => { vivo = en.isIntersecting; if (vivo) programa(tarjetas().length ? 2600 : 500); else clearTimeout(reloj); }, { threshold: .4 }).observe(pila);
+    addEventListener('resize', coloca);
+  }
 })();

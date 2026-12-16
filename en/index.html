@@ -52,7 +52,7 @@
   <link rel="alternate" hreflang="es" href="https://ean-app.github.io/">
   <link rel="alternate" hreflang="en" href="https://ean-app.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://ean-app.github.io/">
-  <link rel="stylesheet" href="../assets/css/ean.css?v=20261216k">
+  <link rel="stylesheet" href="../assets/css/ean.css?v=20261216l">
   <script>document.documentElement.classList.add('js')</script>
 <script>/* iPhone y iPad: Ean es solo Android, y se dice junto a cada botón de descarga */
 if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');</script>
@@ -98,10 +98,10 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
           <div class="esc-canto"></div>
           <div class="esc-frente">
           <div class="esc-pantalla">
-            <div class="esc-p"><video src="../assets/video/movil/0-inicio.mp4?v=20261216k" poster="../assets/video/movil/0-inicio.jpg?v=20261216k" muted playsinline preload="auto"></video></div>
-            <div class="esc-p"><video src="../assets/video/movil/1-apunta.mp4?v=20261216k" poster="../assets/video/movil/1-apunta.jpg?v=20261216k" muted playsinline preload="none"></video></div>
+            <div class="esc-p"><video src="../assets/video/movil/0-inicio.mp4?v=20261216l" poster="../assets/video/movil/0-inicio.jpg?v=20261216l" muted playsinline preload="auto"></video></div>
+            <div class="esc-p"><video src="../assets/video/movil/1-apunta.mp4?v=20261216l" poster="../assets/video/movil/1-apunta.jpg?v=20261216l" muted playsinline preload="none"></video></div>
             <div class="esc-p esc-escaner">
-              <video class="esc-raspa" src="../assets/video/movil/2-escanea.mp4?v=20261216k" poster="../assets/video/movil/2-escanea.jpg?v=20261216k" muted playsinline preload="none"></video>
+              <video class="esc-raspa" src="../assets/video/movil/2-escanea.mp4?v=20261216l" poster="../assets/video/movil/2-escanea.jpg?v=20261216l" muted playsinline preload="none"></video>
               <div class="esc-esc">
                 <i class="esc-velo"></i><i class="esc-luz"></i><i class="esc-caza"></i>
                 <div class="esc-arriba"><span class="esc-circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="esc-circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg></span></div>
@@ -122,8 +122,8 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
                 </div>
               </div>
             </div>
-            <div class="esc-p"><video src="../assets/video/movil/3-guarda.mp4?v=20261216k" poster="../assets/video/movil/3-guarda.jpg?v=20261216k" muted playsinline preload="none"></video></div>
-            <div class="esc-p"><video src="../assets/video/movil/4-cocina.mp4?v=20261216k" poster="../assets/video/movil/4-cocina.jpg?v=20261216k" muted playsinline preload="none"></video></div>
+            <div class="esc-p"><video src="../assets/video/movil/3-guarda.mp4?v=20261216l" poster="../assets/video/movil/3-guarda.jpg?v=20261216l" muted playsinline preload="none"></video></div>
+            <div class="esc-p"><video src="../assets/video/movil/4-cocina.mp4?v=20261216l" poster="../assets/video/movil/4-cocina.jpg?v=20261216l" muted playsinline preload="none"></video></div>
             <div class="esc-estado"><span>9:41</span><span class="esc-estado-ic"><b>5G</b><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4"/><rect x="5" y="5" width="3" height="7"/><rect x="10" y="2" width="3" height="10"/><rect x="15" y="0" width="3" height="12" opacity=".35"/></svg><svg viewBox="0 0 26 12" aria-hidden="true"><rect x=".75" y=".75" width="21" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="15" height="6" rx="1"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div>
           </div>
           <i class="esc-camara"></i><i class="esc-brillo"></i>
@@ -197,22 +197,24 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
     </div>
   </section>
 
-  <!-- 3 · El aviso (16/12, Lander: "solo la parte de arriba de un móvil, como un zoom, y se ve cómo baja la notificación").
-       Sobre blanco, la parte de arriba del mismo móvil de la web, muy grande, con la Home de la app; los avisos
-       de caducidad bajan uno detrás de otro, con los textos de la app (app-movil.js). -->
-  <section class="aviso-sec" id="alerts">
-    <div class="wrap aviso-cabeza aparece">
-      <h2 class="t-sec">It tells you before it goes off.</h2>
-      <p>One alert a day with what is about to expire, and a recipe to use it up.</p>
-    </div>
-    <div class="aviso-recorte">
-      <div class="movil app-vivo aviso-movil" data-movil><div class="movil-giro"><div class="movil-frente"><div class="movil-pantalla"><div class="ap" data-app="aviso"></div></div><i class="movil-camara"></i><i class="movil-brillo"></i></div></div></div>
+  <!-- 3 · El aviso (16/12, Lander: "sin móvil, que parezca la notificación de un móvil de verdad").
+       Los avisos de caducidad de la app tal cual los pinta Android (icono de Barri en el verde de marca, Barri sobre
+       menta como icono grande, las dos acciones), sueltos en la página: bajan uno detrás de otro, se apilan como en la
+       bandeja y se quitan deslizando (app-movil.js, [data-avisos]). -->
+  <section class="sec aviso-sec" id="alerts">
+    <div class="wrap aviso-wrap">
+      <div class="aviso-texto aparece">
+        <h2 class="t-sec">It tells you before it goes off.</h2>
+        <p class="texto-gris">One alert a day with what is about to expire, and a recipe to use it up.</p>
+        <p class="aviso-pista">Swipe an alert away to dismiss it.</p>
+      </div>
+      <div class="avisos" data-avisos aria-live="polite"></div>
     </div>
   </section>
   <!-- 4 · Compartir (16/12): la nevera de una casa compartida, escrita en código como la app (app-movil.js): la balda
        reservada de Ane con su color y su Barri, la cara de quien guardó cada cosa y la nota del queso. -->
   <section class="sec app-sec" id="sharing">
-    <div class="wrap app-wrap espejo">
+    <div class="wrap app-wrap">
       <div class="app-texto aparece">
         <h2 class="t-sec">One fridge for the whole home.</h2>
         <p class="texto-gris">Whoever lives with you sees the same as you. Everyone can keep a shelf for themselves, and you can see who put each thing away.</p>
@@ -387,11 +389,11 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
   };
   addEventListener('scroll', marcar, { passive: true }); marcar();
 </script>
-<script src="../assets/js/escaparate.js?v=20261216k" defer></script>
-<script src="../assets/js/web.js?v=20261216k" defer></script>
-<script src="../assets/js/nevera.js?v=20261216k" defer></script>
-<script src="../assets/js/app-movil.js?v=20261216k" defer></script>
-<script src="../assets/js/fuera.js?v=20261216k" defer></script>
-<script src="../assets/js/pie.js?v=20261216k" defer></script>
+<script src="../assets/js/escaparate.js?v=20261216l" defer></script>
+<script src="../assets/js/web.js?v=20261216l" defer></script>
+<script src="../assets/js/nevera.js?v=20261216l" defer></script>
+<script src="../assets/js/app-movil.js?v=20261216l" defer></script>
+<script src="../assets/js/fuera.js?v=20261216l" defer></script>
+<script src="../assets/js/pie.js?v=20261216l" defer></script>
 </body>
 </html>
