@@ -19,38 +19,46 @@
   const nombres = $$('.esc-nombres span'), movil = $('.esc-movil'), giro = $('.esc-giro'), canto = $('.esc-canto');
   const brillo = $('.esc-brillo'), sombra = $('.esc-sombra'), pantallas = $$('.esc-p');
   const videos = pantallas.map(p => p.querySelector('video'));
-  // Cada vídeo es UNA cosa de la app, cortada del recorrido sin pasar por otras pantallas (15/12): Apunta es la
-  // lista tachándose, Guarda va del carrito a la nevera llena y Cocina de la receta a "¡Que aproveche!". Se arrancan
-  // justo antes de la acción, van un poco más deprisa y vuelven a la acción, no al 0.
-  const INICIO = [0, 0.3, 0, 0.3, 1.0], FIN = [0, 3.8, 0, 8.9, 9.4], RITMO = 1.15;
-  function arranca(j) {
+  // Cada vídeo es UNA cosa de la app (15/12): Apunta es la lista tachándose, Guarda va del carrito a la nevera llena
+  // y Cocina de la receta a "¡Que aproveche!". Desde el 16/12 NO se reproducen solos: los mueve el scroll, fotograma a
+  // fotograma (la hermana de Lander creía que lo que movía al bajar era lo de dentro del móvil; ahora lo es). Por eso
+  // van con un fotograma clave en cada fotograma (15 fps) y se cargan enteros en memoria antes de tocarlos.
+  const pedidos = new Set();
+  function pide(j) {
     const vd = videos[j];
-    vd.playbackRate = j ? RITMO : 1;
-    try { vd.currentTime = INICIO[j]; } catch (e) {}
-    vd.play().catch(() => {});
+    if (!vd || !j || pedidos.has(j)) return; pedidos.add(j);
+    fetch(vd.currentSrc || vd.src).then(r => r.ok ? r.blob() : null).then(b => {
+      if (!b) return;
+      const t = vd.currentTime; vd.src = URL.createObjectURL(b);
+      vd.addEventListener('loadeddata', () => { vd.currentTime = vd.quiere ?? t; }, { once: true });
+    }).catch(() => {});
+  }
+  // un vídeo solo busca un fotograma cuando ha terminado de pintar el anterior: con el dedo deprisa no se atasca
+  function busca(vd, t) {
+    vd.quiere = t;
+    if (vd.seeking || vd.readyState < 1) return;
+    if (Math.abs(vd.currentTime - t) > 0.03) vd.currentTime = t;
   }
   videos.forEach((vd, j) => {
-    if (!j || j === 2) return;                                     // la portada no repite; el escáner va aparte
-    vd.loop = false;
-    vd.addEventListener('ended', () => { if (activo === j && visible) arranca(j); });
-    vd.addEventListener('timeupdate', () => { if (vd.currentTime >= FIN[j] && !vd.paused) arranca(j); });
-    vd.addEventListener('loadedmetadata', () => { if (vd.paused && vd.currentTime < INICIO[j]) vd.currentTime = INICIO[j]; });
+    if (!j) return;                                                // la portada se reproduce una vez, sola
+    vd.loop = false; vd.autoplay = false; vd.removeAttribute('loop');
+    vd.addEventListener('seeked', () => { if (vd.quiere != null && Math.abs(vd.currentTime - vd.quiere) > 0.03) vd.currentTime = vd.quiere; });
+    vd.addEventListener('loadedmetadata', () => { if (vd.quiere != null) vd.currentTime = vd.quiere; });
   });
   const capaNombres = $('.esc-nombres');
   const portada = $('.esc-portada'), pies = $$('.esc-pie'), piesCaja = $('.esc-pies');
   const botones = [$('.esc-salta'), $('.esc-descarga')], barra = $('.esc-barra'), barraI = barra.firstElementChild;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const O = 1.1, D = 1.0, N = 4;                       // pantallas de scroll: apertura y cada capítulo
+  const O = 1.1, D = 1.2, N = 4;                       // pantallas de scroll: apertura y cada capítulo
   const TINTAS = ['#0C2D27', '#FFFFFF', '#171718', '#171718'];   // color del pie y la barra en cada capítulo
   const FONDOS = ['#00B56B', '#0C2D27', '#F1F1F2', '#FFFFFF'];   // el fondo de cada capítulo (el botón lo toma al pasar)
   const cabecera = document.querySelector('.cabecera');
   const estado = $('.esc-estado');
 
-  // ---- el escáner, como en el capítulo 1 del vídeo (cap1_escaner.jsx, escaneo_b + tracking.json): el vídeo empieza
-  // solo al llegar al capítulo (Lander: que no avance con el scroll) y la app lee el código a los 6,1 s y la fecha a los
-  // 10,2 s (segundos del vídeo original). El marco verde sigue lo leído un momento. Al acabar el vídeo entra Mi carrito
-  // por la derecha. Cada vez que se vuelve al capítulo, empieza de nuevo.
+  // ---- el escáner, como en el capítulo 1 del vídeo (cap1_escaner.jsx, escaneo_b + tracking.json): la app lee el
+  // código a los 6,1 s y la fecha a los 10,2 s (segundos del vídeo original). El marco verde sigue lo leído un momento.
+  // Desde el 16/12 avanza con el scroll como los demás, y al final del capítulo entra Mi carrito por la derecha.
   const ESCANER = 2, T0V = 2.0, TV = 10;               // la pantalla, y el trozo del vídeo original que lleva
   const LEE = { codigo: 6.1, fecha: 10.2 };
   const PISTA = {
@@ -60,16 +68,11 @@
   const esc = $('.esc-esc'), raspa = $('.esc-raspa'), caza = $('.esc-caza'), velo = $('.esc-velo'), luz = $('.esc-luz');
   const p1 = $('.paso.p1'), p2 = $('.paso.p2'), carro = $('.esc-carro'), carrito = $('.esc-carrito');
   let tPrevio = 0;
-  // el vídeo se carga entero en memoria: así se puede mover a cualquier fotograma aunque el servidor no sirva por trozos
-  // (se pide al llegar al primer capítulo, no al abrir la página: en el móvil la portada tiene que cargar ya)
-  let raspaPedido = false;
-  const pideRaspa = () => { if (raspaPedido) return; raspaPedido = true;
-    fetch(raspa.currentSrc || raspa.src).then(r => r.ok ? r.blob() : null).then(b => { if (b && raspa.paused) raspa.src = URL.createObjectURL(b); }).catch(() => {}); };
   const enPista = (pista, t) => { const p = pista.p; let i = 0; while (i < p.length - 2 && p[i + 1][0] < t) i++; const a = p[i], b = p[i + 1], f = clamp((t - a[0]) / (b[0] - a[0])); return [lerp(a[1], b[1], f), lerp(a[2], b[2], f)]; };
   const repite = (el, cl) => { el.classList.remove(cl); void el.offsetWidth; el.classList.add(cl); };
-  let escFin = 0, escCorre = false;
-  function escaner() {
-    const t = T0V + clamp(raspa.currentTime || 0, 0, TV);  // segundo del vídeo original
+  // el fogonazo de leer solo salta bajando; subiendo el scroll el estado vuelve atrás sin fogonazo
+  function escaner(tv, panel) {
+    const t = T0V + clamp(tv, 0, TV);                    // segundo del vídeo original
     const codigo = t >= LEE.codigo, fecha = t >= LEE.fecha;
     if (codigo && tPrevio < LEE.codigo) { repite(velo, 'golpe'); repite(luz, 'golpe'); repite(caza, 'golpe'); repite(p1, 'pop'); repite(p2, 'pop'); }
     if (fecha && tPrevio < LEE.fecha) { repite(velo, 'golpe'); repite(luz, 'golpe'); repite(caza, 'golpe'); repite(p2, 'pop'); }
@@ -86,25 +89,9 @@
       pon(caza, 'left', (cx * 100).toFixed(2) + '%'); pon(caza, 'top', (cy * 100).toFixed(2) + '%');
       pon(caza, 'width', (pista.w * 100) + '%'); pon(caza, 'height', (pista.h * 100) + '%');
     }
-    // al acabar el vídeo, un respiro y entra el carrito
-    if (!escFin && (raspa.ended || t >= T0V + TV - 0.06)) escFin = performance.now();
-    const panel = escFin ? suave(clamp(((performance.now() - escFin) / 1000 - 0.3) / 0.5)) : 0;
-    pon(carrito, 'transform', `translate3d(${(105 * (1 - panel)).toFixed(2)}%, 0, 0)`);
-    return panel < 1;
+    // al final del capítulo entra el carrito
+    pon(carrito, 'transform', `translate3d(${(105 * (1 - suave(panel))).toFixed(2)}%, 0, 0)`);
   }
-  function pasoEscaner() { if (escCorre && escaner()) requestAnimationFrame(pasoEscaner); else escCorre = false; }
-  function arrancaEscaner() {
-    tPrevio = 0; escFin = 0;
-    if (quieto) {                                        // sin animaciones: el final, quieto, con el carrito
-      if (raspa.duration) raspa.currentTime = raspa.duration - 0.05;
-      escFin = performance.now() - 5000; escaner(); return;
-    }
-    try { raspa.currentTime = 0; } catch (e) {}
-    raspa.play().catch(() => {});
-    escaner();
-    if (!escCorre) { escCorre = true; requestAnimationFrame(pasoEscaner); }
-  }
-  function paraEscaner() { raspa.pause(); escCorre = false; }
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -331,16 +318,23 @@
     pon(barra, 'opacity', (conPie * quedan).toFixed(3));
     pon(barraI, 'transform', `scaleX(${clamp((x - O) / (N * D)).toFixed(4)})`);
 
-    // ---- solo se reproduce el vídeo que se ve
-    // arranca en cuanto la pantalla empieza a subir, no a mitad: cuando termina de entrar ya está pasando algo
+    // ---- lo de dentro del móvil avanza con el scroll: cada vídeo va de su primer fotograma (cuando su pantalla
+    // ha terminado de subir) al último (justo antes de que suba la siguiente). Solo se mueven los que se ven.
     let ve = 0;
     for (let j = 1; j < pantallas.length; j++) if (x - (O + (j - 1) * D) + 0.32 > 0.02) ve = j;
     if (ve !== activo) {
-      activo = ve;
-      if (ve >= 1) pideRaspa();
-      const sig = videos[ve + 1]; if (sig && ve + 1 !== ESCANER && sig.preload !== 'auto') { sig.preload = 'auto'; sig.load(); }
-      videos.forEach((vd, j) => { if (j === ESCANER) return; if (j === ve && visible) arranca(j); else vd.pause(); });
-      if (ve === ESCANER && visible) arrancaEscaner(); else paraEscaner();
+      activo = ve; pide(ve); pide(ve + 1);
+      const v0 = videos[0];                              // la portada: Ean formándose, una vez cada vez que se vuelve
+      if (ve === 0 && visible) { try { v0.currentTime = 0; } catch (e) {} v0.play().catch(() => {}); } else v0.pause();
+    }
+    for (let j = Math.max(1, ve - 1); j <= ve; j++) {
+      const b = O + (j - 1) * D, p = clamp((x - b - 0.05) / (D - 0.42));
+      const vd = videos[j], dur = vd.duration || 0;
+      if (j === ESCANER) {
+        const pv = clamp(p / 0.82);
+        escaner(pv * TV, clamp((p - 0.86) / 0.14));
+        if (dur) busca(vd, Math.min(dur - 0.04, pv * TV));
+      } else if (dur) busca(vd, Math.min(dur - 0.04, p * dur));
     }
   }
 
@@ -382,50 +376,16 @@
   }
   new IntersectionObserver(es => es.forEach(e => {
     visible = e.isIntersecting;
-    if (!visible) { videos.forEach(v => v.pause()); paraEscaner(); }
-    else { activo = -1; leer(); despierta(); }
+    if (visible) { activo = -1; leer(); despierta(); }
   })).observe(sec);
 
-  // ---- en el móvil, cada capítulo es una parada: con el dedo, un tirón largo atravesaba las cinco pantallas de
-  // golpe y no se veía nada. Mientras el escaparate está en pantalla, el scroll encaja (scroll-snap) en la portada,
-  // en cada capítulo ya entrado y en la sección siguiente, y scroll-snap-stop hace que un tirón avance UNA parada.
-  // Fuera del escaparate el scroll es libre. En el ordenador (rueda, ratón) no hace falta y no se toca.
-  const tactil = matchMedia('(hover: none) and (pointer: coarse)');
-  const PARADAS = [0, ...Array.from({ length: N }, (_, k) => O + k * D + 0.16)];
-  const anclas = [];
-  function ponAnclas() {
-    anclas.forEach(a => a.remove()); anclas.length = 0;
-    if (!tactil.matches || quieto) return;
-    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    const h = escena.clientHeight || innerHeight;
-    PARADAS.map(p => p * h).forEach(y => {
-      const a = document.createElement('i');
-      a.className = 'esc-parada'; a.style.top = (y + pad) + 'px';
-      sec.appendChild(a); anclas.push(a);
-    });
-  }
-  // encaja solo hasta el último capítulo: ahí se suelta y se sale del escaparate con el scroll de siempre
-  // (con una parada al final, un tirón no llega a ella y te devolvería al capítulo)
-  // y nunca durante un salto (menú, "Ver el proyecto", volver arriba): las paradas lo atraparían a medio camino
-  let saltaHasta = 0;
-  const encaja = () => document.documentElement.classList.toggle('encaja',
-    anclas.length > 0 && objetivo < PARADAS[N] - 0.08 && performance.now() > saltaHasta);
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href*="#"]');
-    if (!a || a.pathname !== location.pathname) return;
-    saltaHasta = performance.now() + 1800;
-    document.documentElement.classList.remove('encaja');
-    clearTimeout(encaja.t); encaja.t = setTimeout(encaja, 1850);
-  }, true);
-  addEventListener('scroll', encaja, { passive: true });
-  ponAnclas();
-  addEventListener('resize', () => { clearTimeout(ponAnclas.t); ponAnclas.t = setTimeout(() => { ponAnclas(); encaja(); }, 200); });
-  encaja();
+  // ---- hasta el 16/12, en el móvil cada capítulo era una parada (scroll-snap). Se quitó: con lo de dentro del móvil
+  // pegado al dedo, una parada saltaba de golpe el vídeo entero, que era justo lo que había que ver.
 
   // ---- carga ligera: arriba solo se pide la portada y el primer capítulo; cada vídeo se pide cuando se está
   // viendo el anterior (el póster cubre mientras tanto)
 
-  dibujarPatron(); leer(); actual = objetivo; escaner(); pinta(); cabeceraSegun();
+  dibujarPatron(); leer(); actual = objetivo; escaner(0, 0); pide(1); pinta(); cabeceraSegun();
   if (document.fonts) document.fonts.ready.then(() => { dibujarPatron(); pinta(); });   // el titular ya mide lo que mide
   estrecho.addEventListener('change', () => { dibujarPatron(); pinta(); });   // al girar una tableta o estrechar la ventana
   sec.pintarYa = () => { leer(); actual = objetivo; pinta(); };   // pinta el fotograma del scroll actual sin esperar (para revisarlo)

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-QlTTjeofl71o+nHQ11bwFdi1HBwHuuRNW53x/ASLUpw=' 'sha256-h4fXgzyG+qgcORiJaLsypiMF1CM8xYO6AjRvR9v/nJM=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-QlTTjeofl71o+nHQ11bwFdi1HBwHuuRNW53x/ASLUpw=' 'sha256-mGxS2lzSfCcms2yIMTZT/op4K716468GgPqXrzRUt0k=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ean app: the fridge app that remembers what expires</title>
@@ -52,7 +52,7 @@
   <link rel="alternate" hreflang="es" href="https://ean-app.github.io/">
   <link rel="alternate" hreflang="en" href="https://ean-app.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://ean-app.github.io/">
-  <link rel="stylesheet" href="../assets/css/ean.css?v=20261216h">
+  <link rel="stylesheet" href="../assets/css/ean.css?v=20261216i">
   <script>document.documentElement.classList.add('js')</script>
 <script>/* iPhone y iPad: Ean es solo Android, y se dice junto a cada botón de descarga */
 if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');</script>
@@ -63,9 +63,9 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
   <div class="barra">
     <a class="logo" href="./" aria-label="Ean, home"><svg class="logo-ean" viewBox="0 0 142.992 52.76" aria-hidden="true"><path fill-rule="evenodd" d="M0 0L40.998 0L40.998 12.547L16.461 12.547L16.461 18.69L40.998 18.69L40.998 28.014L16.461 28.014L16.461 40.212L40.998 40.212L40.998 52.759L0 52.759L0 0Z"/><path fill-rule="evenodd" d="M62.162 43.921C63.188 44.86 64.73 45.334 66.78 45.334C68.771 45.334 70.568 44.93 72.169 44.126C73.771 43.328 74.991 42.4 75.827 41.353L75.827 33.18L67.746 34.124C62.998 34.68 60.624 36.67 60.624 40.096C60.624 41.704 61.137 42.977 62.162 43.921ZM75.82 46.085C74.875 47.408 73.357 48.876 70.797 50.429C68.238 51.981 64.987 52.76 61.049 52.76C56.664 52.76 53.306 51.745 50.966 49.704C48.626 47.667 47.459 45.82 47.459 42.225C47.459 38.42 48.925 35.376 51.852 33.099C54.784 30.817 59.72 29.438 66.66 28.954L75.82 28.312L75.82 26.378C75.82 23.376 74.318 21.877 71.315 21.877C69.787 21.877 68.532 22.212 67.546 22.883C66.561 23.554 65.749 24.585 65.111 25.976L52.495 23.945C53.5 21.038 55.371 17.363 58.196 15.196C61.698 12.51 65.923 11.504 72.424 11.504C79.464 11.504 84.536 13.806 87.638 16.328C90.74 18.846 92.288 22.44 92.288 27.103L92.288 47.534L92.288 52.76L75.82 52.76L75.82 46.085Z"/><path fill-rule="evenodd" d="M98.75 12.547L115.223 12.547L115.223 18.742C116.945 16.92 118.568 15.255 121.277 13.756C123.985 12.253 127.086 11.504 130.585 11.504C134.523 11.504 137.575 12.588 139.741 14.758C141.907 16.932 142.992 19.947 142.992 23.806L142.992 52.759L126.449 52.759L126.449 26.862C126.449 25.309 126.08 24.129 125.339 23.326C124.602 22.522 123.517 22.117 122.092 22.117C119.972 22.117 117.682 23.003 115.223 24.771L115.223 52.759L98.75 52.759L98.75 12.547Z"/></svg></a>
     <nav aria-label="Main">
-      <a href="#how-it-works">How it works</a>
+      <a href="#el-proyecto">The fridge</a>
+      <a href="#compartir">Sharing</a>
       <a href="#your-data">Your data</a>
-      <a href="#free">Free</a>
       <a href="#faq">FAQ</a>
     </nav>
     <span class="sep" aria-hidden="true"></span>
@@ -98,10 +98,10 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
           <div class="esc-canto"></div>
           <div class="esc-frente">
           <div class="esc-pantalla">
-            <div class="esc-p"><video src="../assets/video/movil/0-inicio.mp4?v=20261216h" poster="../assets/video/movil/0-inicio.jpg?v=20261216h" muted playsinline preload="auto"></video></div>
-            <div class="esc-p"><video src="../assets/video/movil/1-apunta.mp4?v=20261216h" poster="../assets/video/movil/1-apunta.jpg?v=20261216h" muted loop playsinline preload="auto"></video></div>
+            <div class="esc-p"><video src="../assets/video/movil/0-inicio.mp4?v=20261216i" poster="../assets/video/movil/0-inicio.jpg?v=20261216i" muted playsinline preload="auto"></video></div>
+            <div class="esc-p"><video src="../assets/video/movil/1-apunta.mp4?v=20261216i" poster="../assets/video/movil/1-apunta.jpg?v=20261216i" muted playsinline preload="none"></video></div>
             <div class="esc-p esc-escaner">
-              <video class="esc-raspa" src="../assets/video/movil/2-escanea.mp4?v=20261216h" poster="../assets/video/movil/2-escanea.jpg?v=20261216h" muted playsinline preload="none"></video>
+              <video class="esc-raspa" src="../assets/video/movil/2-escanea.mp4?v=20261216i" poster="../assets/video/movil/2-escanea.jpg?v=20261216i" muted playsinline preload="none"></video>
               <div class="esc-esc">
                 <i class="esc-velo"></i><i class="esc-luz"></i><i class="esc-caza"></i>
                 <div class="esc-arriba"><span class="esc-circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="esc-circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg></span></div>
@@ -122,8 +122,8 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
                 </div>
               </div>
             </div>
-            <div class="esc-p"><video src="../assets/video/movil/3-guarda.mp4?v=20261216h" poster="../assets/video/movil/3-guarda.jpg?v=20261216h" muted loop playsinline preload="none"></video></div>
-            <div class="esc-p"><video src="../assets/video/movil/4-cocina.mp4?v=20261216h" poster="../assets/video/movil/4-cocina.jpg?v=20261216h" muted loop playsinline preload="none"></video></div>
+            <div class="esc-p"><video src="../assets/video/movil/3-guarda.mp4?v=20261216i" poster="../assets/video/movil/3-guarda.jpg?v=20261216i" muted playsinline preload="none"></video></div>
+            <div class="esc-p"><video src="../assets/video/movil/4-cocina.mp4?v=20261216i" poster="../assets/video/movil/4-cocina.jpg?v=20261216i" muted playsinline preload="none"></video></div>
             <div class="esc-estado"><span>9:41</span><span class="esc-estado-ic"><b>5G</b><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4"/><rect x="5" y="5" width="3" height="7"/><rect x="10" y="2" width="3" height="10"/><rect x="15" y="0" width="3" height="12" opacity=".35"/></svg><svg viewBox="0 0 26 12" aria-hidden="true"><rect x=".75" y=".75" width="21" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="15" height="6" rx="1"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div>
           </div>
           <i class="esc-camara"></i><i class="esc-brillo"></i>
@@ -197,153 +197,44 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
     </div>
   </section>
 
-  <!-- 3 · El escaneo, contado en cuatro pasos unidos por la línea verde de la app, sin móviles -->
-  <section class="sec" id="how-it-works">
-    <div class="wrap">
-      <div class="demo-cabeza aparece">
-        <h2 class="t-sec">Scan as usual. Ean does the rest.</h2>
-        <p class="texto-gris">At the supermarket you pass each product in front of the camera and keep shopping. The app does the rest.</p>
-      </div>
-      <div class="demo" data-demo="escaneo">
-        <div class="demo-lista" role="tablist" aria-label="What happens when you scan">
-          <button type="button" role="tab" class="demo-op" data-vista="codigo" aria-selected="true"><b class="demo-num">1</b><span class="demo-op-texto"><b>It reads the barcode</b><span>It recognises the product straight away, with its photo and brand.</span></span><i class="demo-barra"></i></button>
-          <button type="button" role="tab" class="demo-op" data-vista="fecha" aria-selected="false"><b class="demo-num">2</b><span class="demo-op-texto"><b>It reads the date on the pack</b><span>If it's printed, the camera reads it. If not, it works one out and tells you it's an estimate.</span></span><i class="demo-barra"></i></button>
-          <button type="button" role="tab" class="demo-op" data-vista="balda" aria-selected="false"><b class="demo-num">3</b><span class="demo-op-texto"><b>It puts it on its shelf</b><span>Yoghurts with the dairy, ice cream in the freezer.</span></span><i class="demo-barra"></i></button>
-          <button type="button" role="tab" class="demo-op" data-vista="aviso" aria-selected="false"><b class="demo-num">4</b><span class="demo-op-texto"><b>It reminds you in time</b><span>Before it goes off, a reminder and a recipe to use it up.</span></span><i class="demo-barra"></i></button>
-        </div>
-        <div class="demo-escena" aria-hidden="true">
-          <div class="ev ev-codigo" data-vista="codigo">
-            <div class="ev-etiqueta"><svg class="codigo-barras" viewBox="0 0 117 68" aria-hidden="true"><g fill="#171718"><rect x="11" y="0" width="1" height="60"/><rect x="13" y="0" width="1" height="60"/><rect x="15" y="0" width="1" height="54"/><rect x="19" y="0" width="2" height="54"/><rect x="24" y="0" width="1" height="54"/><rect x="27" y="0" width="1" height="54"/><rect x="31" y="0" width="2" height="54"/><rect x="34" y="0" width="1" height="54"/><rect x="36" y="0" width="1" height="54"/><rect x="39" y="0" width="3" height="54"/><rect x="43" y="0" width="1" height="54"/><rect x="46" y="0" width="3" height="54"/><rect x="52" y="0" width="2" height="54"/><rect x="55" y="0" width="1" height="54"/><rect x="57" y="0" width="1" height="60"/><rect x="59" y="0" width="1" height="60"/><rect x="61" y="0" width="2" height="54"/><rect x="65" y="0" width="2" height="54"/><rect x="68" y="0" width="1" height="54"/><rect x="71" y="0" width="3" height="54"/><rect x="75" y="0" width="3" height="54"/><rect x="80" y="0" width="1" height="54"/><rect x="82" y="0" width="2" height="54"/><rect x="85" y="0" width="2" height="54"/><rect x="89" y="0" width="2" height="54"/><rect x="93" y="0" width="2" height="54"/><rect x="96" y="0" width="3" height="54"/><rect x="100" y="0" width="1" height="54"/><rect x="103" y="0" width="1" height="60"/><rect x="105" y="0" width="1" height="60"/></g><g font-size="8.5" font-family="Space Grotesk, sans-serif" fill="#171718" letter-spacing="1.6"><text x="4" y="66">8</text><text x="35" y="66" text-anchor="middle">480000</text><text x="82" y="66" text-anchor="middle">150219</text></g></svg><i class="ev-esquinas"></i><i class="ev-laser"></i></div>
-            <div class="ev-resultado"><img src="../assets/img/productos/yogur.webp" alt=""><span><b>Natural Greek yoghurt</b><small>Hacendado, 4 × 125 g</small></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>In the cart</em></div>
-          </div>
-          <div class="ev ev-fecha" data-vista="fecha">
-            <div class="ev-envase"><i></i><i></i><i></i><span class="ev-envase-texto">BEST BEFORE</span><span class="ev-envase-fecha">20.10.26<i class="ev-marco"></i></span><i></i><i></i></div>
-            <div class="ev-resultado"><span class="ev-dia"><b>20</b>Oct</span><span><b>Use by 20 October</b><small>Read from the pack</small></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Exact</em></div>
-          </div>
-          <div class="ev ev-balda" data-vista="balda">
-            <div class="ventana-nv"><div class="vn-dentro"><img class="vn-cuerpo" src="../assets/img/nevera/cuerpo.svg" alt="" draggable="false"><div class="nv-balda" style="--y:761.08"><div class="nv-hueco" style="--c:0;--f:0"><span class="nv-card"><img src="../assets/img/productos/leche.webp" alt=""><span class="nv-chip verde">9d</span><span class="nv-nom">Milk</span></span></div><div class="nv-hueco" style="--c:1;--f:0"><span class="nv-card ev-entra"><img src="../assets/img/productos/yogur.webp" alt=""><span class="nv-chip ambar">6d</span><span class="nv-nom">Greek yoghurt</span></span></div><div class="nv-hueco" style="--c:2;--f:0"><span class="nv-card"><img src="../assets/img/productos/queso.webp" alt=""><span class="nv-chip verde">12d</span><span class="nv-nom">Cheese</span></span></div><div class="nv-hueco" style="--c:0;--f:1"><span class="nv-card"><img src="../assets/img/productos/huevos.webp" alt=""><span class="nv-chip verde">15d</span><span class="nv-nom">Huevos</span></span></div></div><span class="nv-nombre" style="--y:761.08"><span>Dairy</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span></div></div>
-          </div>
-          <div class="ev ev-aviso" data-vista="aviso">
-            <div class="ev-noti">
-              <div class="ev-noti-cabeza"><i></i>Ean<span>now</span></div>
-              <div class="ev-noti-cuerpo"><span><b>Greek yoghurt expires tomorrow</b><span>Open me and I'll suggest something with what's in your fridge.</span></span><img src="../assets/img/barri-none.png" alt=""></div>
-              <div class="ev-noti-acciones"><span>What can I cook?</span><span>See the fridge</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 · Lo que tienes y lo que caduca: la app en móviles de verdad -->
-  <section class="sec">
-    <div class="wrap carrusel-sec">
-      <div class="aparece">
-        <h2 class="t-sec">Know what you have.<br>And what expires first.</h2>
-        <p class="texto-gris">Your fridge and your cupboard, drawn shelf by shelf. What needs using first shows up first, in red.</p>
-        <div class="flechas">
-          <button type="button" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-      </div>
-      <div class="carrusel" id="carrusel">
-        <figure class="diapo"><div class="movil" data-movil><div class="movil-sombra"></div><div class="movil-giro"><div class="movil-canto"></div><div class="movil-frente"><div class="movil-pantalla"><img src="../assets/img/pantalla-nevera.webp" alt="The virtual fridge open, with products on their shelves" loading="lazy"></div><i class="movil-camara"></i><i class="movil-brillo"></i></div></div></div><figcaption>Open a door and see what's on each shelf.</figcaption></figure>
-        <figure class="diapo"><div class="movil" data-movil><div class="movil-sombra"></div><div class="movil-giro"><div class="movil-canto"></div><div class="movil-frente"><div class="movil-pantalla"><img src="../assets/img/pantalla-home.webp" alt="Ean home screen with what expires soon" loading="lazy"></div><i class="movil-camara"></i><i class="movil-brillo"></i></div></div></div><figcaption>What expires first, as soon as you open it.</figcaption></figure>
-        <figure class="diapo"><div class="movil" data-movil><div class="movil-sombra"></div><div class="movil-giro"><div class="movil-canto"></div><div class="movil-frente"><div class="movil-pantalla"><img src="../assets/img/pantalla-agenda.webp" alt="Calendar with what expires each day of the month" loading="lazy"></div><i class="movil-camara"></i><i class="movil-brillo"></i></div></div></div><figcaption>Your calendar: what expires each day.</figcaption></figure>
-        <figure class="diapo"><div class="movil" data-movil><div class="movil-sombra"></div><div class="movil-giro"><div class="movil-canto"></div><div class="movil-frente"><div class="movil-pantalla"><img src="../assets/img/pantalla-lista.webp" alt="Shopping list with a photo of each product" loading="lazy"></div><i class="movil-camara"></i><i class="movil-brillo"></i></div></div></div><figcaption>One list per supermarket, ticked off as you scan.</figcaption></figure>
-        <figure class="diapo"><div class="movil" data-movil><div class="movil-sombra"></div><div class="movil-giro"><div class="movil-canto"></div><div class="movil-frente"><div class="movil-pantalla"><img src="../assets/img/pantalla-receta.webp" alt="Spanish omelette recipe with ingredients and steps" loading="lazy"></div><i class="movil-camara"></i><i class="movil-brillo"></i></div></div></div><figcaption>Recipes with what you have, and a timer.</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 · Compartir: una nevera para toda la casa. Cuatro cosas, y cada una se prueba en el móvil (nevera.js) -->
-  <section class="sec" id="compartir">
-    <div class="wrap">
-      <div class="demo-cabeza aparece">
+  <!-- 3 · Compartir (16/12, la hermana de Lander: "mucho texto"): dos móviles de la misma casa con la misma lista.
+       Lo que tachas o apuntas en uno sale en el otro, con la cara de quien fue. Se prueba, no se explica (casa.js) -->
+  <section class="sec casa-sec" id="compartir">
+    <div class="wrap casa-wrap">
+      <div class="casa-texto aparece">
         <h2 class="t-sec">One fridge for the whole home.</h2>
-        <p class="texto-gris">Share Ean with the people you live with. You all see the same fridge, the same cupboard and the same lists. If one of you buys milk, the other already knows.</p>
+        <p class="texto-gris">Whoever lives with you sees the same as you: the fridge, the cupboard and the lists.</p>
+        <div class="nv-prueba">
+          <p class="nv-prueba-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9 11V3h3v9M12 9h3v4M15 10h3v6l-3 5H9l-4-6 2-2 2 2"/></svg>Try it</p>
+          <ol class="nv-pistas">
+            <li>Tick something off on one phone and look at the other.</li>
+            <li>Add what you need: it shows up on the other phone with your face.</li>
+          </ol>
+          <button class="nv-reiniciar" type="button" hidden>Put the list back as it was</button>
+        </div>
       </div>
-      <div class="demo" data-demo="casa">
-        <div class="demo-col">
-        <p class="demo-pista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9 11V3h3v9M12 9h3v4M15 10h3v6l-3 5H9l-4-6 2-2 2 2"/></svg>Tap each one to see it.</p>
-        <div class="demo-lista" role="tablist" aria-label="What you share">
-          <button type="button" role="tab" class="demo-op" data-vista="invitar" aria-selected="true"><b class="demo-num">1</b><span class="demo-op-texto"><b>Invite to your home</b><span>You send a link and whoever opens it joins your home.</span></span><i class="demo-barra"></i></button>
-          <button type="button" role="tab" class="demo-op" data-vista="balda" aria-selected="false"><b class="demo-num">2</b><span class="demo-op-texto"><b>A shelf each</b><span>Keep a shelf for your things. The others see it in your colour.</span></span><i class="demo-barra"></i></button>
-          <button type="button" role="tab" class="demo-op" data-vista="nota" aria-selected="false"><b class="demo-num">3</b><span class="demo-op-texto"><b>Notes on the food</b><span>Stick a note on a product and everyone at home sees it.</span></span><i class="demo-barra"></i></button>
-          <button type="button" role="tab" class="demo-op" data-vista="lista" aria-selected="false"><b class="demo-num">4</b><span class="demo-op-texto"><b>Shared lists</b><span>Anyone can add what is missing, and you see who did.</span></span><i class="demo-barra"></i></button>
-        </div>
-        </div>
-        <div class="demo-escena casa-escena">
-          <p class="cs-pista" aria-live="polite"></p>
-          <div class="ev cs-invitar" data-vista="invitar" data-pista="Tap Invite and send the link.">
-            <div class="cs-ficha">
-              <p class="cs-rotulo">Who lives here</p>
-              <ul class="cs-socios"><li class="cs-socio"><img src="../assets/img/cara-lander.webp" alt=""><b>Lander</b><small>You</small></li><li class="cs-socio"><img src="../assets/img/cara-ane.webp" alt=""><b>Ane</b></li><li class="cs-socio"><img src="../assets/img/cara-mikel.webp" alt=""><b>Mikel</b></li><li class="cs-socio cs-nora" hidden><img src="../assets/img/cara-nora.webp" alt=""><b>Nora</b></li>
-                <li><button type="button" class="cs-invitar-btn" data-accion="invitar"><span class="casa-hueco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>Invite</b></button></li>
-              </ul>
-            </div>
-            <div class="cs-hoja" hidden>
-              <p class="cs-hoja-titulo">Share</p>
-              <p class="cs-hoja-texto">Join my home on Ean<span>ean://casa/K7Q2XM</span></p>
-              <div class="cs-apps">
-                <button type="button" data-accion="enviar"><span class="cs-app cs-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 1.6a7.4 7.4 0 1 1-3.8 13.8l-.3-.2-2.7.7.7-2.6-.2-.3A7.4 7.4 0 0 1 12 4.6z"/></svg></span>WhatsApp</button>
-                <button type="button" data-accion="enviar"><span class="cs-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Messages</button>
-                <button type="button" data-accion="enviar"><span class="cs-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></span>Email</button>
-                <button type="button" data-accion="enviar"><span class="cs-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M8 8h12v12H8zM4 16V4h12"/></svg></span>Copy</button>
-              </div>
-            </div>
-          </div>
-          <div class="ev cs-balda" data-vista="balda" data-pista="Tap Keep it for me.">
-            <div class="cs-mueble">
-              <div class="ventana-nv"><div class="vn-dentro"><img class="vn-cuerpo" src="../assets/img/nevera/cuerpo.svg" alt="" draggable="false"><div class="cs-espacio" hidden><img src="../assets/img/barri-chef.png" alt=""><b>Lander</b></div><div class="nv-balda" style="--y:761.08"><div class="nv-hueco" style="--c:0;--f:0"><span class="nv-card"><img src="../assets/img/productos/leche.webp" alt=""><span class="nv-chip verde">9d</span><span class="nv-nom">Milk</span></span></div><div class="nv-hueco" style="--c:1;--f:0"><span class="nv-card"><img src="../assets/img/productos/yogur.webp" alt=""><span class="nv-chip ambar">6d</span><span class="nv-nom">Greek yoghurt</span></span></div><div class="nv-hueco" style="--c:2;--f:0"><span class="nv-card"><img src="../assets/img/productos/queso.webp" alt=""><span class="nv-chip verde">12d</span><span class="nv-nom">Cheese</span></span></div><div class="nv-hueco" style="--c:0;--f:1"><span class="nv-card"><img src="../assets/img/productos/huevos.webp" alt=""><span class="nv-chip verde">15d</span><span class="nv-nom">Huevos</span></span></div></div><span class="nv-nombre" style="--y:761.08"><span>Dairy</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span></div></div>
-            </div>
-            <button type="button" class="cs-boton" data-accion="reservar">Keep it for me</button>
-          </div>
-          <div class="ev cs-nota" data-vista="nota" data-pista="Tap the note on the cheese, or stick one on the yoghurt.">
-            <div class="cs-mueble">
-              <div class="ventana-nv"><div class="vn-dentro"><img class="vn-cuerpo" src="../assets/img/nevera/cuerpo.svg" alt="" draggable="false"><div class="nv-balda" style="--y:761.08"><div class="nv-hueco" style="--c:0;--f:0"><span class="nv-card"><img src="../assets/img/productos/leche.webp" alt=""><span class="nv-chip verde">9d</span><span class="nv-nom">Milk</span></span></div><div class="nv-hueco" style="--c:1;--f:0"><span class="nv-card"><img src="../assets/img/productos/yogur.webp" alt=""><span class="nv-chip ambar">6d</span><span class="nv-nom">Greek yoghurt</span></span><button type="button" class="cs-postit cs-postit-mia" data-accion="leer-mia" hidden aria-label="Read your note"><i></i><i></i><i></i></button></div><div class="nv-hueco" style="--c:2;--f:0"><span class="nv-card"><img src="../assets/img/productos/queso.webp" alt=""><span class="nv-chip verde">12d</span><span class="nv-nom">Cheese</span></span><button type="button" class="cs-postit" data-accion="leer" aria-label="Read the note on the cheese"><i></i><i></i><i></i></button></div><div class="nv-hueco" style="--c:0;--f:1"><span class="nv-card"><img src="../assets/img/productos/huevos.webp" alt=""><span class="nv-chip verde">15d</span><span class="nv-nom">Huevos</span></span></div></div><span class="nv-nombre" style="--y:761.08"><span>Dairy</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span></div></div>
-            </div>
-            <button type="button" class="cs-boton" data-accion="pegar">Stick a note on the yoghurt</button>
-            <div class="cs-nota-abierta" data-nota="ane" hidden><p>Don't eat the cheese, it's for Sunday.</p><span><img src="../assets/img/barri-mermaid.png" alt="">Ane, 2 days ago</span></div>
-            <div class="cs-nota-abierta" data-nota="mia" hidden><p>For tonight's omelette.</p><span><img src="../assets/img/barri-chef.png" alt="">You, just now</span></div>
-          </div>
-          <div class="ev cs-lista" data-vista="lista" data-pista="Tap a line to tick it off.">
-            <div class="cs-keep">
-              <p class="cs-keep-titulo">Mercadona</p>
-              <ul>
-                <li><button type="button" aria-pressed="false"><i class="cs-casilla"></i><img src="../assets/img/productos/leche.webp" alt=""><span>Whole milk</span></button></li>
-                <li><button type="button" aria-pressed="false"><i class="cs-casilla"></i><img src="../assets/img/productos/huevos.webp" alt=""><span>Eggs</span><img class="cs-quien" src="../assets/img/cara-ane.webp" alt="Added by Ane"></button></li>
-                <li><button type="button" aria-pressed="false"><i class="cs-casilla"></i><img src="../assets/img/productos/tomate.webp" alt=""><span>Tomatoes</span></button></li>
-                <li><button type="button" aria-pressed="false"><i class="cs-casilla"></i><img src="../assets/img/productos/yogur.webp" alt=""><span>Greek yoghurt</span><img class="cs-quien" src="../assets/img/cara-mikel.webp" alt="Added by Mikel"></button></li>
-                <li><button type="button" aria-pressed="false"><i class="cs-casilla"></i><img src="../assets/img/productos/guisantes.webp" alt=""><span>Peas</span></button></li>
-              </ul>
-            </div>
-          </div>
-          <div class="cs-aviso" role="status"></div>
-        </div>
+      <div class="dm" data-casa>
+        <figure class="dm-movil" data-quien="yo"><figcaption><img src="../assets/img/cara-lander.webp" alt="">Your phone</figcaption><div class="dm-marco"><div class="dm-pantalla"></div></div></figure>
+        <figure class="dm-movil" data-quien="ane"><figcaption><img src="../assets/img/cara-ane.webp" alt="">Ane's phone</figcaption><div class="dm-marco"><div class="dm-pantalla"></div></div></figure>
       </div>
     </div>
   </section>
-
-  <!-- 6 · Tus datos: qué guarda Ean, dónde y quién lo ve -->
+  <!-- 4 · Tus datos: qué guarda Ean, dónde y quién lo ve -->
   <section class="sec" id="your-data">
     <div class="wrap datos-sec">
       <div class="aparece">
         <h2 class="t-sec">Your data, no small print.</h2>
-        <p class="texto-gris datos-entrada">To work, Ean needs to know what's in your fridge. This is what it stores, where, and who sees it.</p>
         <a class="btn btn-borde btn-chico" href="privacy/">Read exactly what is stored</a>
       </div>
       <ul class="datos-lista aparece">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>Photos never leave your phone</b>The camera reads the barcode and the date on the phone itself. No photo is stored or sent.</div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>Your allergies stay on your phone</b>What you don't eat (allergies, intolerances, diet) stays on your phone. It only travels with the recipe you ask for, so the recipe respects it.</div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>Your fridge, only for your home</b>Your fridge is stored on servers in the European Union, and only your household sees it.</div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>No ads</b>No ads, and no data sold to anyone.</div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>Leave whenever you like</b>Delete your account whenever you like, in the app or on this website, and everything goes.</div></li>
       </ul>
     </div>
   </section>
 
-  <!-- 7 · Aplicaciones gráficas: un mural, sin titular ni textos (decisión de Lander 15/12). Carteles de entrada y
+  <!-- 5 · Aplicaciones gráficas: un mural, sin titular ni textos (decisión de Lander 15/12). Carteles de entrada y
        salida del súper, dos tarjetas de visita y dos bolsas de tela (de Lander, 15/12); las tarjetas y la bolsa verde se
        giran (fuera.js) y las fotos se mueven un poco al bajar. Imágenes de _herramientas/aplicaciones.py -->
   <section class="sec fuera-sec" id="fuera" aria-label="Graphic applications">
@@ -398,46 +289,7 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
     </div>
   </section>
 
-  <!-- 8 · Why I made Ean. PROVISIONAL TEXT: Lander has to write or approve it -->
-  <section class="sec">
-    <div class="wrap">
-      <figure class="autor aparece">
-        <h2 class="t-card">Why I made Ean</h2>
-        <blockquote>At home something always ended up in the bin without anyone noticing. It wasn't carelessness, nobody remembers what's at the back of the fridge. I wanted an app that fills itself while I shop, without writing anything down. I designed it as my final degree project.</blockquote>
-        <figcaption><b>Lander Martínez Sanz</b><span>Designer of Ean</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- 9 · Gratis -->
-  <section class="sec precio-sec" id="free">
-    <div class="wrap">
-      <h2 class="t-sec aparece">Free to start.<br>Free to keep.</h2>
-      <div class="precios aparece">
-        <div class="precio">
-          <h3>Ean</h3>
-          <div class="cifra">€0<small>forever</small></div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>Unlimited scanning<small>With the date from the pack when it is printed</small></span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>Fridge, cupboard and lists<small>Shared with your household</small></span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>Barri's recipes<small>Up to 15 a day with AI, and his notebook of 67 with no limit</small></span></li>
-          </ul>
-        </div>
-        <div class="precio destacada">
-          <h3>What you won’t find</h3>
-          <div class="cifra">0<small>small print</small></div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>No ads<small>Not now, not later</small></span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>Your data is not for sale<small>To anyone, for anything</small></span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg><span>No card needed<small>Sign up with your email and that’s it</small></span></li>
-          </ul>
-        </div>
-      </div>
-      <p class="nota-precio">For Android 8 or later. You need an account to save your fridge and share it.</p>
-    </div>
-  </section>
-
-  <!-- 10 · Preguntas -->
+  <!-- 6 · Preguntas -->
   <section class="sec" id="faq">
     <div class="wrap preguntas aparece">
       <h2>Questions</h2>
@@ -445,18 +297,14 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
         <details open><summary>What is Ean?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>An Android app that puts your fridge on your phone. Scan what you buy, it is saved with its expiry date, it warns you before it goes off and it suggests recipes with what you have. The app is in Spanish for now.</p></details>
         <details><summary>How does it know when something expires?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>If the code on the pack carries the date, it reads it from there. If the date is printed, it reads it with the camera. If neither works, it estimates it from the type of product and tells you it is approximate. You can change it whenever you like.</p></details>
         <details><summary>Does it work offline?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Yes. Your fridge and your lists live on your phone. With no signal it recognises what you have bought before, and you can type in the rest. When the connection comes back it syncs on its own.</p></details>
-        <details><summary>Is it free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Yes, and there are no ads. AI recipes are limited to 15 a day per person, and Barri's notebook has no limit.</p></details>
-        <details><summary>How do I install it?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>On your phone, search for Ean on Google Play or go to <a href="https://play.google.com/store/apps/details?id=com.ean.app">its Google Play page</a>. On a computer, scan the code at the top of this page with your phone camera.</p></details>
         <details><summary>Which AI does it use and what does it see?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Recipes are written by Google Gemini and dish photos are made by Magnific. They see the ingredients, what you don't eat and what you ask for in the form. Never your email or your name. It can make mistakes, so check the allergens before cooking.</p></details>
-        <details><summary>How do I share the fridge?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>From the fridge, tap the people icon and send an invitation to whoever lives with you. Once they join, you both see the same fridge, the same cupboard and the same lists.</p></details>
         <details><summary>Do I need an account?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Yes, with your email and a password. That way your fridge isn't lost if you change phones, and you can share it.</p></details>
-        <details><summary>Is there an iPhone version?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Only Android for now.</p></details>
         <details><summary>Who is Barri?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Ean's mascot, a barcode who loves cooking with whatever there is. He speaks his own language ("bip bip") and the app translates. He earns outfits as you use the app.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- 11 · Cierre -->
+  <!-- 7 · Cierre -->
   <section class="cierre" id="download">
     <div class="wrap aparece">
       <h2 class="t-hero">Open the fridge knowing what to cook.</h2>
@@ -486,7 +334,7 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
         </div>
       </div>
       <nav class="pie-cols" aria-label="Footer">
-        <div><h4>Ean</h4><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#compartir">Sharing</a></li><li><a href="#your-data">Your data</a></li><li><a href="#free">Free</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+        <div><h4>Ean</h4><ul><li><a href="#el-proyecto">The fridge</a></li><li><a href="#compartir">Sharing</a></li><li><a href="#your-data">Your data</a></li><li><a href="#faq">FAQ</a></li></ul></div>
         <div><h4>Download</h4><ul><li><a href="https://play.google.com/store/apps/details?id=com.ean.app" data-descargar>Google Play</a></li><li>Android 8 or later</li><li>Free and ad-free</li></ul></div>
         <div><h4>Help</h4><ul><li><a href="mailto:eanapp.hola@gmail.com">eanapp.hola@gmail.com</a></li><li><a href="https://www.instagram.com/ean.app/" rel="noopener noreferrer">Instagram</a></li><li><a href="privacy/">Privacy</a></li><li><a href="delete-account/">Delete my account</a></li></ul></div>
         <div><h4>Project</h4><ul><li>Lander Martínez Sanz</li><li>BA in Graphic Design</li><li>IDArte, Vitoria-Gasteiz</li><li>Tutor: Ohiane Romarate</li><li>Year 2025/26</li></ul></div>
@@ -496,7 +344,7 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
     <div class="pie-juego" aria-hidden="true"><svg class="pieza pieza-e" data-pieza="e" viewBox="0 0 40.998 52.759"><path fill-rule="evenodd" d="M0 0L40.998 0L40.998 12.547L16.461 12.547L16.461 18.69L40.998 18.69L40.998 28.014L16.461 28.014L16.461 40.212L40.998 40.212L40.998 52.759L0 52.759L0 0Z"/></svg><svg class="pieza pieza-a" data-pieza="a" viewBox="47.459 11.504 44.829 41.256"><path fill-rule="evenodd" d="M62.162 43.921C63.188 44.86 64.73 45.334 66.78 45.334C68.771 45.334 70.568 44.93 72.169 44.126C73.771 43.328 74.991 42.4 75.827 41.353L75.827 33.18L67.746 34.124C62.998 34.68 60.624 36.67 60.624 40.096C60.624 41.704 61.137 42.977 62.162 43.921ZM75.82 46.085C74.875 47.408 73.357 48.876 70.797 50.429C68.238 51.981 64.987 52.76 61.049 52.76C56.664 52.76 53.306 51.745 50.966 49.704C48.626 47.667 47.459 45.82 47.459 42.225C47.459 38.42 48.925 35.376 51.852 33.099C54.784 30.817 59.72 29.438 66.66 28.954L75.82 28.312L75.82 26.378C75.82 23.376 74.318 21.877 71.315 21.877C69.787 21.877 68.532 22.212 67.546 22.883C66.561 23.554 65.749 24.585 65.111 25.976L52.495 23.945C53.5 21.038 55.371 17.363 58.196 15.196C61.698 12.51 65.923 11.504 72.424 11.504C79.464 11.504 84.536 13.806 87.638 16.328C90.74 18.846 92.288 22.44 92.288 27.103L92.288 47.534L92.288 52.76L75.82 52.76L75.82 46.085Z"/></svg><svg class="pieza pieza-n" data-pieza="n" viewBox="98.75 11.504 44.242 41.255"><path fill-rule="evenodd" d="M98.75 12.547L115.223 12.547L115.223 18.742C116.945 16.92 118.568 15.255 121.277 13.756C123.985 12.253 127.086 11.504 130.585 11.504C134.523 11.504 137.575 12.588 139.741 14.758C141.907 16.932 142.992 19.947 142.992 23.806L142.992 52.759L126.449 52.759L126.449 26.862C126.449 25.309 126.08 24.129 125.339 23.326C124.602 22.522 123.517 22.117 122.092 22.117C119.972 22.117 117.682 23.003 115.223 24.771L115.223 52.759L98.75 52.759L98.75 12.547Z"/></svg><svg class="pieza pieza-e" data-pieza="e" viewBox="0 0 40.998 52.759"><path fill-rule="evenodd" d="M0 0L40.998 0L40.998 12.547L16.461 12.547L16.461 18.69L40.998 18.69L40.998 28.014L16.461 28.014L16.461 40.212L40.998 40.212L40.998 52.759L0 52.759L0 0Z"/></svg><svg class="pieza pieza-a" data-pieza="a" viewBox="47.459 11.504 44.829 41.256"><path fill-rule="evenodd" d="M62.162 43.921C63.188 44.86 64.73 45.334 66.78 45.334C68.771 45.334 70.568 44.93 72.169 44.126C73.771 43.328 74.991 42.4 75.827 41.353L75.827 33.18L67.746 34.124C62.998 34.68 60.624 36.67 60.624 40.096C60.624 41.704 61.137 42.977 62.162 43.921ZM75.82 46.085C74.875 47.408 73.357 48.876 70.797 50.429C68.238 51.981 64.987 52.76 61.049 52.76C56.664 52.76 53.306 51.745 50.966 49.704C48.626 47.667 47.459 45.82 47.459 42.225C47.459 38.42 48.925 35.376 51.852 33.099C54.784 30.817 59.72 29.438 66.66 28.954L75.82 28.312L75.82 26.378C75.82 23.376 74.318 21.877 71.315 21.877C69.787 21.877 68.532 22.212 67.546 22.883C66.561 23.554 65.749 24.585 65.111 25.976L52.495 23.945C53.5 21.038 55.371 17.363 58.196 15.196C61.698 12.51 65.923 11.504 72.424 11.504C79.464 11.504 84.536 13.806 87.638 16.328C90.74 18.846 92.288 22.44 92.288 27.103L92.288 47.534L92.288 52.76L75.82 52.76L75.82 46.085Z"/></svg><svg class="pieza pieza-n" data-pieza="n" viewBox="98.75 11.504 44.242 41.255"><path fill-rule="evenodd" d="M98.75 12.547L115.223 12.547L115.223 18.742C116.945 16.92 118.568 15.255 121.277 13.756C123.985 12.253 127.086 11.504 130.585 11.504C134.523 11.504 137.575 12.588 139.741 14.758C141.907 16.932 142.992 19.947 142.992 23.806L142.992 52.759L126.449 52.759L126.449 26.862C126.449 25.309 126.08 24.129 125.339 23.326C124.602 22.522 123.517 22.117 122.092 22.117C119.972 22.117 117.682 23.003 115.223 24.771L115.223 52.759L98.75 52.759L98.75 12.547Z"/></svg><svg class="pieza pieza-e" data-pieza="e" viewBox="0 0 40.998 52.759"><path fill-rule="evenodd" d="M0 0L40.998 0L40.998 12.547L16.461 12.547L16.461 18.69L40.998 18.69L40.998 28.014L16.461 28.014L16.461 40.212L40.998 40.212L40.998 52.759L0 52.759L0 0Z"/></svg><svg class="pieza pieza-a" data-pieza="a" viewBox="47.459 11.504 44.829 41.256"><path fill-rule="evenodd" d="M62.162 43.921C63.188 44.86 64.73 45.334 66.78 45.334C68.771 45.334 70.568 44.93 72.169 44.126C73.771 43.328 74.991 42.4 75.827 41.353L75.827 33.18L67.746 34.124C62.998 34.68 60.624 36.67 60.624 40.096C60.624 41.704 61.137 42.977 62.162 43.921ZM75.82 46.085C74.875 47.408 73.357 48.876 70.797 50.429C68.238 51.981 64.987 52.76 61.049 52.76C56.664 52.76 53.306 51.745 50.966 49.704C48.626 47.667 47.459 45.82 47.459 42.225C47.459 38.42 48.925 35.376 51.852 33.099C54.784 30.817 59.72 29.438 66.66 28.954L75.82 28.312L75.82 26.378C75.82 23.376 74.318 21.877 71.315 21.877C69.787 21.877 68.532 22.212 67.546 22.883C66.561 23.554 65.749 24.585 65.111 25.976L52.495 23.945C53.5 21.038 55.371 17.363 58.196 15.196C61.698 12.51 65.923 11.504 72.424 11.504C79.464 11.504 84.536 13.806 87.638 16.328C90.74 18.846 92.288 22.44 92.288 27.103L92.288 47.534L92.288 52.76L75.82 52.76L75.82 46.085Z"/></svg><svg class="pieza pieza-n" data-pieza="n" viewBox="98.75 11.504 44.242 41.255"><path fill-rule="evenodd" d="M98.75 12.547L115.223 12.547L115.223 18.742C116.945 16.92 118.568 15.255 121.277 13.756C123.985 12.253 127.086 11.504 130.585 11.504C134.523 11.504 137.575 12.588 139.741 14.758C141.907 16.932 142.992 19.947 142.992 23.806L142.992 52.759L126.449 52.759L126.449 26.862C126.449 25.309 126.08 24.129 125.339 23.326C124.602 22.522 123.517 22.117 122.092 22.117C119.972 22.117 117.682 23.003 115.223 24.771L115.223 52.759L98.75 52.759L98.75 12.547Z"/></svg><img class="pieza pieza-barri" data-pieza="barri" src="../assets/img/barri-guino.svg" alt="" draggable="false"></div>
     <div class="pie-abajo">
       <p>© 2026 Lander Martínez Sanz. All rights reserved.</p>
-      <p class="pie-legal">Datos de productos de <a href="https://world.openfoodfacts.org" rel="noopener noreferrer">Open Food Facts</a>, licencia ODbL. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+      <p class="pie-legal">Product data from <a href="https://world.openfoodfacts.org" rel="noopener noreferrer">Open Food Facts</a>, ODbL licence. Google Play and the Google Play logo are trademarks of Google LLC.</p>
       <ul><li><a href="privacy/">Privacy</a></li><li><a href="delete-account/">Delete my account</a></li></ul>
     </div>
   </div>
@@ -524,23 +372,12 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'Mac
     enlaces.forEach((a, i) => { if (i === actual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   };
   addEventListener('scroll', marcar, { passive: true }); marcar();
-  // Carrusel
-  const carrusel = document.getElementById('carrusel');
-  document.querySelectorAll('.flechas button').forEach(b => b.addEventListener('click', () => {
-    carrusel.scrollBy({ left: Number(b.dataset.dir) * (carrusel.firstElementChild.offsetWidth + 14), behavior: 'smooth' });
-  }));
-  // En los extremos, la flecha que ya no lleva a ningún sitio se apaga (estado deshabilitado del sistema)
-  const [ant, sig] = document.querySelectorAll('.flechas button');
-  const extremos = () => {
-    ant.disabled = carrusel.scrollLeft < 4;
-    sig.disabled = carrusel.scrollLeft + carrusel.clientWidth > carrusel.scrollWidth - 4;
-  };
-  carrusel.addEventListener('scroll', extremos, { passive: true }); addEventListener('resize', extremos); extremos();
 </script>
-<script src="../assets/js/escaparate.js?v=20261216h" defer></script>
-<script src="../assets/js/web.js?v=20261216h" defer></script>
-<script src="../assets/js/nevera.js?v=20261216h" defer></script>
-<script src="../assets/js/fuera.js?v=20261216h" defer></script>
-<script src="../assets/js/pie.js?v=20261216h" defer></script>
+<script src="../assets/js/escaparate.js?v=20261216i" defer></script>
+<script src="../assets/js/web.js?v=20261216i" defer></script>
+<script src="../assets/js/nevera.js?v=20261216i" defer></script>
+<script src="../assets/js/casa.js?v=20261216i" defer></script>
+<script src="../assets/js/fuera.js?v=20261216i" defer></script>
+<script src="../assets/js/pie.js?v=20261216i" defer></script>
 </body>
 </html>

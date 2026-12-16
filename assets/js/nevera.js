@@ -8,7 +8,7 @@
 //     se deshace y una balda siempre guarda una casilla libre;
 //   - una puerta cerrada se abre sola si te quedas medio segundo encima con algo en la mano;
 //   - lo que entra en el congelador aguanta meses y lo que sale, dos días; la lechuga y los huevos no se congelan.
-// Con el dedo, mantener pulsado, como en la app. Debajo, los dos escenarios (escaneo y casa compartida).
+// Con el dedo, mantener pulsado, como en la app. La casa compartida va aparte (casa.js).
 (() => {
   const EN = document.documentElement.lang === 'en';
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,12 +34,11 @@
 
   const raiz = document.querySelector('[data-nevera]');
   if (raiz) nevera(raiz);
-  document.querySelectorAll('[data-demo]').forEach(demo);
 
   function nevera(raiz) {
     const mueble = raiz.querySelector('.nv-mueble');
     const IMG = raiz.querySelector('.nv-puerta-img').getAttribute('src').replace(/nevera\/[^/]+$/, '');
-    const reiniciar = document.querySelector('.nv-reiniciar');
+    const reiniciar = document.querySelector('#el-proyecto .nv-reiniciar');
     const LAPIZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>';
 
     // el cuerpo en tres trozos: arriba hasta la segunda balda, el congelador con su primera balda y el pie
@@ -515,105 +514,5 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { cierraFicha(); cierraCajon(); } });
 
     if (reiniciar) reiniciar.addEventListener('click', () => { estado = INICIAL.map(p => ({ ...p })); cierraFicha(); cierraCajon(); pinta(); reiniciar.hidden = true; });
-  }
-
-  // ---------- Los dos escenarios: pasos a la izquierda y la escena a la derecha.
-  // El del escaneo avanza solo mientras se ve (con la barrita del paso llenándose); el de la casa espera a que toques.
-  function demo(caja) {
-    const ops = [...caja.querySelectorAll('.demo-op')];
-    const vistas = [...caja.querySelectorAll('.ev')];
-    const escena = caja.querySelector('.demo-escena');
-    const solo = caja.dataset.demo === 'escaneo';
-    const DURA = 3600;
-    let actual = 0, t = 0, visible = false;
-    function ver(i, porToque) {
-      actual = i;
-      ops.forEach((o, k) => { o.setAttribute('aria-selected', k === i); o.classList.toggle('visto', k < i); });
-      vistas.forEach((v, k) => v.classList.toggle('activa', k === i));
-      const pista = caja.querySelector('.cs-pista');
-      if (pista) pista.textContent = vistas[i].dataset.pista || '';
-      // reinicia las animaciones de la escena
-      vistas[i].classList.remove('corre'); void vistas[i].offsetWidth; vistas[i].classList.add('corre');
-      if (porToque && matchMedia('(max-width: 900px)').matches) { const r = escena.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) escena.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'center' }); }
-      if (solo) sigue();
-    }
-    function sigue() {
-      clearTimeout(t);
-      caja.style.setProperty('--dura', DURA + 'ms');
-      if (!visible || quieto) { caja.classList.add('parado'); return; }
-      caja.classList.remove('parado');
-      t = setTimeout(() => ver((actual + 1) % ops.length), DURA);
-    }
-    ops.forEach((o, i) => o.addEventListener('click', () => ver(i, true)));
-    caja.addEventListener('keydown', e => {
-      if (!e.target.classList.contains('demo-op')) return;
-      const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { e.preventDefault(); const i = (actual + d + ops.length) % ops.length; ver(i); ops[i].focus(); }
-    });
-    if (solo) new IntersectionObserver(([en]) => { const antes = visible; visible = en.isIntersecting; if (visible && !antes) ver(0); else sigue(); }, { threshold: .35 }).observe(caja);
-    else caja.classList.add('parado');
-    ver(0);
-    if (!solo) casa(caja, ver);
-  }
-
-  function casa(caja, ver) {
-    const avisoEl = caja.querySelector('.cs-aviso');
-    let tA = 0;
-    const dice = txt => { avisoEl.textContent = txt; avisoEl.classList.add('visible'); clearTimeout(tA); tA = setTimeout(() => avisoEl.classList.remove('visible'), 3200); };
-    const llama = el => el && el.classList.add('llama');
-    const apaga = el => el && el.classList.remove('llama');
-
-    // invitar: la hoja de compartir y, al mandarlo, Nora entra
-    const vi = caja.querySelector('.cs-invitar');
-    const hoja = vi.querySelector('.cs-hoja'), btnInv = vi.querySelector('[data-accion="invitar"]');
-    llama(btnInv);
-    btnInv.addEventListener('click', () => { apaga(btnInv); hoja.hidden = false; vi.classList.add('con-capa'); });
-    vi.addEventListener('click', e => { if (!hoja.hidden && !hoja.contains(e.target) && !btnInv.contains(e.target)) { hoja.hidden = true; vi.classList.remove('con-capa'); } });
-    hoja.querySelectorAll('[data-accion="enviar"]').forEach(b => b.addEventListener('click', () => {
-      hoja.hidden = true; vi.classList.remove('con-capa');
-      const nora = vi.querySelector('.cs-nora');
-      if (!nora.hidden) { dice(N('Enviado.', 'Sent.')); return; }
-      dice(N('Enviado. Nora abre el enlace en su móvil.', 'Sent. Nora opens the link on her phone.'));
-      setTimeout(() => { nora.hidden = false; dice(N('Nora ha entrado en tu casa. Ya veis la misma nevera.', 'Nora has joined your home. You now share the same fridge.')); }, 1500);
-    }));
-
-    // su balda
-    const vb = caja.querySelector('.cs-balda');
-    const marco = vb.querySelector('.cs-espacio'), btnR = vb.querySelector('[data-accion="reservar"]');
-    llama(btnR);
-    btnR.addEventListener('click', () => {
-      apaga(btnR);
-      marco.hidden = !marco.hidden;
-      btnR.textContent = marco.hidden ? N('Reservármela', 'Keep it for me') : N('Soltar mi balda', 'Release my shelf');
-      dice(marco.hidden ? N('Has soltado tu balda.', 'You have released your shelf.') : N('La balda de lácteos es tuya. Ane y Mikel la ven con tu color.', 'The dairy shelf is yours. Ane and Mikel see it in your colour.'));
-    });
-
-    // notas
-    const vn = caja.querySelector('.cs-nota');
-    const notas = { ane: vn.querySelector('[data-nota="ane"]'), mia: vn.querySelector('[data-nota="mia"]') };
-    const leer = vn.querySelector('[data-accion="leer"]'), mia = vn.querySelector('.cs-postit-mia'), pegar = vn.querySelector('[data-accion="pegar"]');
-    const cierra = () => { notas.ane.hidden = true; notas.mia.hidden = true; vn.classList.remove('con-capa'); };
-    const abre = n => { cierra(); notas[n].hidden = false; vn.classList.add('con-capa'); };
-    llama(leer);
-    leer.addEventListener('click', () => { apaga(leer); abre('ane'); });
-    mia.addEventListener('click', () => abre('mia'));
-    pegar.addEventListener('click', () => {
-      if (mia.hidden) { mia.hidden = false; pegar.textContent = N('Leer tu nota', 'Read your note'); dice(N('Nota pegada al yogur. Toda la casa la ve.', 'Note stuck on the yoghurt. Everyone at home sees it.')); }
-      else abre('mia');
-    });
-    Object.values(notas).forEach(n => n.addEventListener('click', cierra));
-    vn.addEventListener('click', e => { if (vn.classList.contains('con-capa') && !e.target.closest('.cs-nota-abierta, .cs-postit, [data-accion]')) cierra(); });
-
-    // listas
-    const vl = caja.querySelector('.cs-lista');
-    let dicho = false;
-    const lineas = vl.querySelectorAll('button[aria-pressed]');
-    llama(lineas[0]);
-    lineas.forEach(b => b.addEventListener('click', () => {
-      lineas.forEach(apaga);
-      const si = b.getAttribute('aria-pressed') !== 'true';
-      b.setAttribute('aria-pressed', si);
-      if (si && !dicho) { dicho = true; dice(N('Ane y Mikel lo ven tachado en su móvil.', 'Ane and Mikel see it ticked off on their phones.')); }
-    }));
   }
 })();

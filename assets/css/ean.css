@@ -105,10 +105,8 @@ h1, h2, h3 { font-weight: 500; }
    es verde (se estrecha el viewBox, así que el borde siempre sale nítido), el móvil se pone de frente y
    empiezan los capítulos: el vídeo sube dentro del móvil, el fondo se funde con el siguiente color de la app
    y el nombre gigante, en Murs Gothic, cruza por detrás. Solo transform, opacity y el viewBox (escaparate.js). */
-.escaparate { position: relative; height: calc(100svh + 520svh); }
+.escaparate { position: relative; height: calc(100svh + 600svh); }
 /* paradas del escaparate en pantallas táctiles (escaparate.js): un tirón avanza un capítulo */
-html.encaja { scroll-snap-type: y mandatory; }
-.esc-parada { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
 .esc-escena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--blanco);
   --mh: min(calc(100svh - 130px), 790px); --mw: calc(var(--mh) * .5); --my: calc(50svh + 30px); --lado: clamp(24px, 4.5vw, 80px); }
 .esc-fondos i { position: absolute; inset: 0; opacity: 0; }
@@ -1042,3 +1040,56 @@ p, blockquote, li { text-wrap: pretty; }
 }
 }
 @media (prefers-reduced-motion: reduce) { .mk img { transform: none; transition: none; } .js .mk:has(img) { clip-path: none; transition: none; } .tg-giro { transition: none; } .tg-carta.asoma .tg-giro { animation: none; } .mu-cuelga { animation: none; } }
+
+/* ===== La casa compartida (16/12, casa.js): dos móviles de la misma casa con la misma lista de la compra.
+   Mismo reparto que la nevera: texto a la izquierda y lo que se toca a la derecha. Dentro de cada pantalla, la
+   nota de Keep de la app: blanca, casilla recta, foto y nombre, la cara de quien lo apuntó si no eres tú, y el
+   aviso negro de la app abajo. Todo mide en cqw: el móvil es igual de grande en proporción en cualquier pantalla. */
+.casa-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px clamp(48px, 7vw, 110px); align-items: center; }
+.casa-texto { max-width: 30em; }
+.casa-texto .texto-gris { font-size: 20px; line-height: 1.45; margin-top: 18px; }
+.dm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 32px); width: min(600px, 52vw); }
+.dm-movil { margin: 0; min-width: 0; container-type: inline-size; }
+.dm-movil figcaption { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 15px; font-weight: 500; color: var(--tinta-2); }
+.dm-movil figcaption img { width: 26px; height: 26px; border-radius: 50%; }
+.dm-marco { padding: 2.6cqw; border-radius: 10cqw; background: var(--tinta); box-shadow: 0 24px 50px rgba(12, 45, 39, .18); }
+.dm-pantalla { position: relative; aspect-ratio: 9 / 15; overflow: hidden; border-radius: 7.6cqw; background: var(--blanco); font-size: 6.3cqw; line-height: 1.25; color: var(--tinta); }
+.dm-estado { display: flex; justify-content: space-between; align-items: center; padding: 4cqw 8cqw 0; font-size: .8em; font-weight: 600; }
+.dm-estado i { width: 6cqw; height: 2.6cqw; background: var(--tinta); }
+.dm-cab { display: flex; justify-content: space-between; align-items: center; padding: 6cqw 6cqw 3cqw; }
+.dm-cab b { font-size: 1.25em; font-weight: 600; letter-spacing: -.01em; }
+.dm-caras { display: flex; }
+.dm-caras img { width: 7.5cqw; height: 7.5cqw; border-radius: 50%; border: .6cqw solid var(--blanco); margin-left: -2cqw; }
+.dm-lista { list-style: none; margin: 0; padding: 0 3cqw; }
+.dm-lista button { position: relative; display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 3cqw; width: 100%; padding: 2.6cqw 3cqw; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background-color .2s; }
+.dm-lista button:hover { background: var(--gris); }
+.dm-lista button:focus-visible { outline: 2px solid var(--tinta); outline-offset: -2px; }
+.dm-casilla { position: relative; width: 5cqw; height: 5cqw; border: .55cqw solid var(--tinta-2); }
+.dm-lista button > img:not(.dm-quien) { width: 10cqw; height: 10cqw; object-fit: contain; background: var(--gris); }
+.dm-lista span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dm-quien { width: 6.4cqw; height: 6.4cqw; border-radius: 50%; }
+.dm-lista [aria-pressed="true"] .dm-casilla { background: var(--tinta-2); }
+.dm-lista [aria-pressed="true"] .dm-casilla::after { content: ""; position: absolute; left: 1.2cqw; top: .1cqw; width: 1.3cqw; height: 2.6cqw; border: solid var(--blanco); border-width: 0 .55cqw .55cqw 0; rotate: 45deg; }
+.dm-lista [aria-pressed="true"] span { text-decoration: line-through; color: var(--tinta-3); }
+.dm-lista [aria-pressed="true"] > img:not(.dm-quien) { filter: grayscale(1); opacity: .45; }
+/* lo que llega del otro móvil se ilumina un momento en gris (nada de verdes suaves) */
+.dm-llega button { animation: dm-llega 1.4s ease-out; }
+@keyframes dm-llega { 0%, 30% { background: var(--filete); } 100% { background: transparent; } }
+.dm-rotulo { margin: 4cqw 6cqw 2cqw; font-size: .72em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-3); }
+.dm-chips { display: flex; flex-wrap: wrap; gap: 2cqw; padding: 0 6cqw; }
+.dm-chip { display: inline-flex; align-items: center; gap: 1.6cqw; min-height: 9cqw; padding: 0 3cqw; border: .4cqw solid var(--filete-2); background: var(--blanco); font: inherit; font-size: .92em; color: var(--tinta); cursor: pointer; transition: background-color .2s; }
+.dm-chip b { font-weight: 500; color: var(--tinta-2); }
+.dm-chip:hover, .dm-chip:active { background: var(--gris); }
+.dm-nada { font-size: .85em; color: var(--tinta-3); }
+.dm-aviso { position: absolute; left: 4cqw; right: 4cqw; bottom: 5cqw; display: flex; align-items: center; gap: 2.6cqw; padding: 3cqw 3.4cqw; background: var(--tinta); color: var(--blanco); font-size: .82em; line-height: 1.25; opacity: 0; transform: translateY(4cqw); transition: opacity .2s, transform .2s; pointer-events: none; }
+.dm-aviso.visible { opacity: 1; transform: none; }
+.dm-aviso img { width: 7cqw; height: 7cqw; border-radius: 50%; flex: none; }
+@media (max-width: 860px) {
+  .casa-wrap { grid-template-columns: 1fr; }
+  .dm { width: 100%; max-width: 560px; margin: 0 auto; }
+  .dm-movil figcaption { font-size: 13px; gap: 6px; }
+  .dm-movil figcaption img { width: 22px; height: 22px; }
+}
+/* el enlace de deshacer guarda su sitio: que aparezca no mueve los móviles */
+.casa-sec .nv-reiniciar[hidden] { display: inline-block; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .dm-llega button { animation: none; } .dm-aviso { transition: none; } }
