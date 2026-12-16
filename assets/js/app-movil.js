@@ -52,13 +52,22 @@
     return `<button type="button" class="nv-hueco ap-hueco" style="--c:${i % 3};--f:${Math.floor(i / 3)}" data-p="${p.id}" aria-label="${p.nombre}">
       <span class="nv-card${p.dias <= 1 ? ' rojo' : ''}${p.foco ? ' ap-foco' : ''}"><img src="${IMG}productos/${p.foto}.webp" alt=""><span class="nv-chip ${chip(p.dias)}">${p.dias}d</span><span class="nv-nom">${p.nombre}</span></span>${cara}${nota}</button>`;
   }
-  function nevera(baldas, conCaras) {
-    return `<div class="ap-nevera"><div class="ap-nv-dentro">
-      <img class="vn-cuerpo" src="${IMG}nevera/cuerpo.svg" alt="" draggable="false">
-      <span class="ap-cerrar">${ic(ICONO.x)}${N('Cerrar', 'Close')}</span>
-      ${baldas.map(b => `<div class="nv-balda" style="--y:${b.y}">${b.items.map((p, i) => tarjeta(p, i, conCaras)).join('')}</div>
-        <span class="nv-nombre" style="--y:${b.y}"><span>${b.nombre}</span></span>
-        ${b.de ? `<div class="ap-espacio" style="--y:${b.y};--color:${GENTE[b.de].color}"><img src="${IMG + GENTE[b.de].barri}" alt=""><b>${GENTE[b.de].nombre}</b></div>` : ''}`).join('')}
+  // la app parte el cuerpo bajo la segunda balda (BODY_CUT_Y) y repite debajo la balda con su canto; aquí igual:
+  // el SVG hasta el final de la segunda balda y copias del tramo [fin de la 1ª, fin de la 2ª], un paso más abajo cada una
+  const PASO = 491.23, FIN1 = 638.02, FIN2 = 1129.25;
+  const Y_BALDA = k => 269.85 + k * PASO;
+  function cuerpo(n) {
+    const tramos = [`<div class="ap-tramo" style="--t0:0;--h:${FIN2};--s:0"><img src="${IMG}nevera/cuerpo.svg" alt="" draggable="false"></div>`];
+    for (let k = 0; k < Math.max(0, n - 2) + 1; k++) tramos.push(`<div class="ap-tramo" style="--t0:${FIN2 + k * PASO};--h:${PASO};--s:${FIN1}"><img src="${IMG}nevera/cuerpo.svg" alt="" draggable="false"></div>`);
+    return tramos.join('');
+  }
+  function nevera(baldas, conCaras, bajada) {
+    return `<div class="ap-nevera"><div class="ap-nv-dentro" style="--bajada:${bajada || 0}">
+      ${cuerpo(baldas.length)}
+      ${bajada ? '' : `<span class="ap-cerrar">${ic(ICONO.x)}${N('Cerrar', 'Close')}</span>`}
+      ${baldas.map((b, k) => { const y = Y_BALDA(k); return `<div class="nv-balda" style="--y:${y}">${b.items.map((p, i) => tarjeta(p, i, conCaras)).join('')}</div>
+        <span class="nv-nombre" style="--y:${y}"><span>${b.nombre}</span></span>
+        ${b.de ? `<div class="ap-espacio" style="--y:${y};--color:${b.color || GENTE[b.de].color}"><img src="${IMG + GENTE[b.de].barri}" alt=""><b>${GENTE[b.de].nombre}</b></div>` : ''}`; }).join('')}
     </div></div>`;
   }
   const cabNevera = caras => `<div class="ap-cab">
@@ -119,109 +128,131 @@
     });
     if (reiniciar) reiniciar.addEventListener('click', () => { reiniciar.hidden = true; escena.inicio(api, true); });
     escena.inicio(api);
-    new IntersectionObserver(([en]) => escena.visible && escena.visible(en.isIntersecting, api), { threshold: .55 }).observe(raiz);
+    // el móvil del aviso es enorme y casi todo queda recortado: ahí se mira el recorte, no el móvil
+    new IntersectionObserver(([en]) => escena.visible && escena.visible(en.isIntersecting, api), { threshold: .55 }).observe(raiz.closest('.aviso-recorte') || raiz);
   }
 
-  // ---------- escena 1: el aviso de caducidad ----------
-  const YOGUR = { id: 'yogur', nombre: N('Yogur griego', 'Greek yoghurt'), largo: N('Yogur griego natural', 'Natural Greek yoghurt'), foto: 'yogur', dias: 1 };
+  // ---------- escena 1: el aviso de caducidad, en la parte de arriba del móvil ----------
+  // Detrás, la Home de la app (HomeScreen: saludo, "N productos necesitan tu atención", escanear). Los avisos bajan
+  // como en Android: entran desde arriba, se quedan, suben y llega el siguiente. Textos de strings.xml (notif_expiry_*).
+  const AVISOS = [
+    { t: N('Yogur griego caduca mañana', 'Greek yoghurt expires tomorrow'), c: N('Abre y te propongo algo con lo que tienes en la nevera.', 'Open it and I will suggest something with what is in your fridge.') },
+    { t: N('Leche entera caduca hoy', 'Whole milk expires today'), c: N('Abre y te propongo algo con lo que tienes en la nevera.', 'Open it and I will suggest something with what is in your fridge.') },
+    { t: N('2 productos caducan pronto', '2 products expire soon'), c: N('Tomates y lechuga. Te propongo algo con lo que tienes.', 'Tomatoes and lettuce. I will suggest something with what you have.') },
+  ];
   const aviso = {
-    llegado: false, t: 0,
-    inicio(api, otraVez) {
-      this.llegado = false; clearTimeout(this.t);
-      api.ve(`<div class="ap-bloqueo">${estado(true)}
-        <div class="ap-hora"><b>9:41</b><span>${N('martes, 15 de diciembre', 'Tuesday, 15 December')}</span></div>
-        <div class="ap-noti" hidden>
-          <div class="ap-noti-cab"><i class="ap-noti-ic"></i><b>Ean</b><span>${N('ahora', 'now')}</span></div>
-          <div class="ap-noti-cuerpo"><div><b>${N('Yogur griego caduca mañana', 'Greek yoghurt expires tomorrow')}</b><span>${N('Abre y te propongo algo con lo que tienes en la nevera.', 'Open it and I will suggest something with what is in your fridge.')}</span></div><img src="${IMG}barri-none.png" alt=""></div>
-          <div class="ap-noti-acc"><button type="button" data-ir="cocina">${N('¿Qué cocino?', 'What can I cook?')}</button><button type="button" data-ir="nevera">${N('Ver la nevera', 'See the fridge')}</button></div>
+    i: 0, t: 0, vivo: false,
+    inicio(api) {
+      api.ve(`${estado()}<div class="ap-home">
+          <div class="ap-home-cab"><div><h3>${N('Hola, Lander', 'Hi, Lander')}</h3><p>${N('2 productos necesitan tu atención.', '2 products need your attention.')}</p></div><img src="${IMG}cara-lander.webp" alt=""></div>
+          <div class="ap-home-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4M8 7v10M12 7v10M16 7v10"/></svg><div><b>${N('Escanear producto', 'Scan a product')}</b><span>${N('Añadir a la nevera', 'Add to the fridge')}</span></div></div>
+          <h4>${N('Caduca pronto', 'Expiring soon')}</h4>
         </div>
-        <i class="ap-gesto clara"></i></div>`);
-      if (otraVez) this.llega(api);
+        <div class="ap-noti" aria-live="polite"></div>`);
     },
-    visible(si, api) { if (si && !this.llegado) { clearTimeout(this.t); this.t = setTimeout(() => this.llega(api), quieto ? 0 : 900); } },
-    llega(api) {
-      const n = document.querySelector('[data-app="aviso"] .ap-noti'); if (!n) return;
-      this.llegado = true; n.hidden = false;
-      const m = n.closest('.movil'); m.classList.remove('vibra'); void m.offsetWidth; if (!quieto) m.classList.add('vibra');
+    visible(si) { this.vivo = si; clearTimeout(this.t); if (si) this.t = setTimeout(() => this.baja(), quieto ? 0 : 700); },
+    baja() {
+      const n = document.querySelector('[data-app="aviso"] .ap-noti'); if (!n || !this.vivo) return;
+      const a = AVISOS[this.i % AVISOS.length]; this.i++;
+      n.innerHTML = `<div class="ap-noti-cab"><i class="ap-noti-ic"></i><b>Ean</b><span>${N('ahora', 'now')}</span></div>
+        <div class="ap-noti-cuerpo"><div><b>${a.t}</b><span>${a.c}</span></div><img src="${IMG}barri-none.png" alt=""></div>
+        <div class="ap-noti-acc"><span>${N('¿Qué cocino?', 'What can I cook?')}</span><span>${N('Ver la nevera', 'See the fridge')}</span></div>`;
+      n.classList.remove('sube'); n.classList.add('baja');
+      if (quieto) return;                                   // sin animaciones: el primero, quieto
+      this.t = setTimeout(() => { n.classList.remove('baja'); n.classList.add('sube');
+        this.t = setTimeout(() => this.baja(), 1400); }, 4200);
     },
-    toque(e, api) {
-      const ir = e.target.closest('[data-ir]'); if (!ir) return;
-      api.tocado();
-      if (ir.dataset.ir === 'cocina') {
-        api.ve(`${estado()}<div class="ap-cocinando"><img src="${IMG}barri_cocinando.webp" alt=""><b>${N('Cocinando', 'Cooking')}<i>.</i><i>.</i><i>.</i></b></div>`, 'fundido');
-        clearTimeout(this.t); this.t = setTimeout(() => this.receta(api), quieto ? 300 : 2600);
-      } else if (ir.dataset.ir === 'nevera') {
-        const p = { ...YOGUR, foco: true };
-        api.ve(`${estado()}${cabNevera(false)}${nevera([
-          { y: 269.85, nombre: N('Frutas y verduras', 'Fruit and veg'), items: [
-            { id: 'tomate', nombre: N('Tomates', 'Tomatoes'), foto: 'tomate', dias: 5 },
-            { id: 'lechuga', nombre: N('Lechuga', 'Lettuce'), foto: 'lechuga', dias: 3 },
-            { id: 'manzana', nombre: N('Manzanas', 'Apples'), foto: 'manzana', dias: 6 }] },
-          { y: 761.08, nombre: N('Lácteos', 'Dairy'), items: [
-            { id: 'leche', nombre: N('Leche', 'Milk'), foto: 'leche', dias: 9 }, p,
-            { id: 'queso', nombre: N('Queso', 'Cheese'), foto: 'queso', dias: 12 }] }], false)}${barra('nevera')}`, 'fundido');
-        setTimeout(() => api.capa(ficha(YOGUR)), quieto ? 0 : 700);
-      } else if (ir.dataset.ir === 'bloqueo') this.inicio(api, true);
-    },
-    receta(api) {
-      const fila = (ok, nombre, cant, medida) => `<tr><td><span class="${ok ? 'si' : 'no'}">${ic(ok ? ICONO.tick : ICONO.x)}</span>${nombre}</td><td><b>${cant}</b><small>${medida}</small></td></tr>`;
-      api.ve(`<div class="ap-receta">
-        <div class="ap-foto"><img src="${IMG}receta-yogur.webp" alt=""><span class="ap-redondo">${ic(ICONO.atras)}</span><span class="ap-redondo der">${ic(ICONO.corazon)}</span></div>
-        <h3>${N('Yogur con fruta y cereales', 'Yoghurt with fruit and cereal')}</h3>
-        <div class="ap-porque"><img src="${IMG}barri_bip.webp" alt=""><p>${N('Aprovecha el yogur griego, que caduca mañana.', 'Use up the Greek yoghurt, it expires tomorrow.')}</p></div>
-        <div class="ap-cifras"><span>${ic(ICONO.reloj)}<b>5 min</b><small>${N('Tiempo', 'Time')}</small></span><span>${ic(ICONO.nivel)}<b>${N('Fácil', 'Easy')}</b><small>${N('Dificultad', 'Difficulty')}</small></span><span>${ic(ICONO.gente)}<b>${N('2 personas', '2 people')}</b><small>${N('Raciones', 'Servings')}</small></span></div>
-        <h4>${N('Ingredientes', 'Ingredients')}</h4>
-        <table class="ap-tabla"><thead><tr><th>${N('Ingrediente', 'Ingredient')}</th><th>${N('Cantidad', 'Amount')}</th></tr></thead><tbody>
-          ${fila(true, N('Yogur', 'Yoghurt'), '2', N('yogures de 125 g', '125 g pots'))}
-          ${fila(true, N('Manzana u otra fruta', 'Apple or other fruit'), '180 g', N('1 manzana mediana', '1 medium apple'))}
-          ${fila(false, N('Cereales o muesli', 'Cereal or muesli'), '40 g', N('2 puñados', '2 handfuls'))}
-        </tbody></table>
-        <div class="ap-pie"><span class="ap-btn ap-btn-1">${N('Ya la he cocinado', 'I have cooked it')}</span></div>
-      </div>`, 'fundido');
-    },
+    toque() {},
   };
 
   // ---------- escena 2: la casa compartida ----------
+  // Los colores de espacio de la app (SpaceColor). Mikel tiene la balda 1 (morado) y Ane la 2 (rosa): los colores ya
+  // cogidos no se ofrecen, como en la app. La 1 es de Mikel también para que ningún Barri tuyo quede pisando el logotipo.
+  const COLORES = ['#00B56B', '#2F6FED', '#7B3FE4', '#E0429B', '#F2760C', '#11A8A8'];
   const casa = {
-    mia: false,
+    mia: null, color: '#2F6FED',          // la balda que te has reservado (0..3) y su color
+    elige: null, eligeColor: '#2F6FED',   // lo que se está eligiendo en el selector, antes de guardar
     datos() {
-      return [
-        { y: 269.85, nombre: N('Frutas y verduras', 'Fruit and veg'), de: this.mia ? 'lander' : null, items: [
+      const b = [
+        { nombre: N('Frutas y verduras', 'Fruit and veg'), de: 'mikel', items: [
           { id: 'tomate', nombre: N('Tomates', 'Tomatoes'), foto: 'tomate', dias: 5, de: 'lander' },
           { id: 'lechuga', nombre: N('Lechuga', 'Lettuce'), foto: 'lechuga', dias: 3, de: 'mikel' },
           { id: 'manzana', nombre: N('Manzanas', 'Apples'), foto: 'manzana', dias: 6, de: 'lander' }] },
-        { y: 761.08, nombre: N('Lácteos', 'Dairy'), de: 'ane', items: [
+        { nombre: N('Lácteos', 'Dairy'), de: 'ane', items: [
           { id: 'leche', nombre: N('Leche', 'Milk'), largo: N('Leche entera', 'Whole milk'), foto: 'leche', dias: 9, de: 'ane' },
           { id: 'yogur', nombre: N('Yogur griego', 'Greek yoghurt'), largo: N('Yogur griego natural', 'Natural Greek yoghurt'), foto: 'yogur', dias: 2, de: 'ane' },
           { id: 'queso', nombre: N('Queso', 'Cheese'), largo: N('Queso semicurado', 'Semi-cured cheese'), foto: 'queso', dias: 12, de: 'ane',
             nota: { de: 'ane', texto: N('No te comas el queso, que es para el domingo.', "Don't eat the cheese, it's for Sunday.") } }] },
+        { nombre: N('Huevos', 'Eggs'), items: [
+          { id: 'huevos', nombre: N('Huevos', 'Eggs'), largo: N('Huevos camperos', 'Free-range eggs'), foto: 'huevos', dias: 14, de: 'lander' }] },
+        { nombre: N('Sobras', 'Leftovers'), items: [
+          { id: 'guisantes', nombre: N('Guisantes', 'Peas'), foto: 'guisantes', dias: 2, de: 'mikel' }] },
       ];
+      if (this.mia !== null) Object.assign(b[this.mia], { de: 'lander', color: this.color });
+      return b;
     },
-    inicio(api) { this.mia = false; this.nevera(api); },
-    nevera(api, como) { api.ve(`${estado()}${cabNevera(true)}${nevera(this.datos(), true)}${barra('nevera')}`, como); },
-    casa(api) {
+    // cuánto se baja la nevera para que tu balda quede a la vista (y nunca pegada al logotipo de arriba)
+    bajada() { return Math.max(645, this.mia === null ? 0 : Y_BALDA(this.mia) - 520); },
+    inicio(api) { this.mia = null; this.color = '#2F6FED'; this.nevera(api); },
+    nevera(api, como) { api.ve(`${estado()}${cabNevera(true)}${nevera(this.datos(), true, this.bajada())}${barra('nevera')}`, como); },
+    casa(api, como) {
       const socio = (q, rol, corona) => `<li>${corona ? `<i class="ap-corona"></i>` : ''}<img src="${IMG + GENTE[q].cara}" alt=""><b>${GENTE[q].nombre}</b><small>${rol}</small></li>`;
+      const tuya = this.mia === null ? '' : `<div class="ap-tuya"><i style="background:${this.color}">${this.mia + 1}</i><span>${N('Balda ' + (this.mia + 1) + ' de la nevera', 'Fridge shelf ' + (this.mia + 1))}</span></div>`;
       api.ve(`${estado()}<div class="ap-sub-cab"><button type="button" data-ir="nevera" aria-label="${N('Atrás', 'Back')}">${ic(ICONO.atras)}</button><h3>${N('Tu casa', 'Your home')}</h3></div>
         <p class="ap-sub">${N('Compartís nevera y armario. Lo que guarda cualquiera aparece en el móvil de los demás.', 'You share the fridge and cupboard. Whatever anyone puts away shows up on everyone else’s phone.')}</p>
         <p class="ap-rotulo">${N('Quién vive aquí', 'Who lives here')}</p>
         <ul class="ap-socios">${socio('lander', N('Tú', 'You'))}${socio('ane', N('Su casa', 'Her home'), true)}${socio('mikel', N('Contigo', 'With you'))}</ul>
         <p class="ap-rotulo">${N('Tu espacio', 'Your space')}</p>
-        <p class="ap-texto">${this.mia ? N('Tu balda en la nevera: Frutas y verduras. Los demás la ven con tu cara y tu color.', 'Your fridge shelf: Fruit and veg. Everyone else sees it with your face and colour.')
-          : N('Puedes reservarte una balda en la nevera y otra en el armario. Los demás las verán con tu cara y tu color, y lo que guarden ellos no caerá dentro.', 'You can keep a shelf in the fridge and another in the cupboard. Everyone else will see them with your face and colour, and what they put away won’t land there.')}</p>
-        <button type="button" class="ap-btn ap-btn-2 ap-ancho" data-ir="${this.mia ? 'nevera' : 'reservar'}">${this.mia ? N('Ver mi balda', 'See my shelf') : N('Reservar mis baldas', 'Keep my shelves')}</button>
+        ${this.mia === null ? `<p class="ap-texto">${N('Puedes reservarte una balda en la nevera y otra en el armario. Los demás las verán con tu cara y tu color, y lo que guarden ellos no caerá dentro.', 'You can keep a shelf in the fridge and another in the cupboard. Everyone else will see them with your face and colour, and what they put away won’t land there.')}</p>` : tuya}
+        <button type="button" class="ap-btn ap-btn-2 ap-ancho" data-ir="${this.mia === null ? 'elegir' : 'nevera'}">${this.mia === null ? N('Reservar mis baldas', 'Keep my shelves') : N('Ver mi balda', 'See my shelf')}</button>
         <p class="ap-rotulo">${N('Invitar', 'Invite')}</p>
         <span class="ap-btn ap-btn-1 ap-ancho">${N('Compartir mi casa', 'Share my home')}</span>
-        ${barra('nevera')}`, 'lado');
+        ${barra('nevera')}`, como || 'lado');
+    },
+    // el selector de la app (SpacePicker): la nevera con sus baldas numeradas, la de Ane con su color y su cara,
+    // los colores libres y el nombre. Tocar una balda la elige; otra vez, la suelta.
+    elegir(api, como) {
+      const n = 4, ancho = `calc(var(--d) * 372)`;
+      const baldas = Array.from({ length: n }, (_, k) => {
+        const dueno = k === 0 ? 'mikel' : k === 1 ? 'ane' : null, ane = !!dueno, esta = k === this.elige,
+          color = dueno ? GENTE[dueno].color : esta ? this.eligeColor : '';
+        return `<button type="button" class="ap-mapa-balda${ane ? ' ajena' : ''}${esta ? ' elegida' : ''}" style="--y:${Y_BALDA(k)};${color ? '--color:' + color : ''}" ${ane ? 'disabled' : `data-balda="${k}"`} aria-label="${N('Balda', 'Shelf')} ${k + 1}">
+          <i>${k + 1}</i>${dueno ? `<img src="${IMG + GENTE[dueno].cara}" alt="">` : ''}</button>`;
+      }).join('');
+      const colores = COLORES.filter(c => c !== GENTE.ane.color && c !== GENTE.mikel.color).map(c => `<button type="button" class="ap-color${c === this.eligeColor ? ' si' : ''}" style="background:${c}" data-color="${c}" aria-label="${N('Color', 'Colour')}"></button>`).join('');
+      api.ve(`${estado()}<div class="ap-picker">
+          <h3>${N('Qué baldas quieres', 'Which shelves you want')}</h3>
+          <p>${N('Una en la nevera y otra en el armario, si quieres. Toca para elegirla y otra vez para soltarla; las que ya tienen dueño salen con su color y su cara.', 'One in the fridge and one in the cupboard, if you like. Tap to pick it and again to let it go; the ones already taken show their colour and face.')}</p>
+          <div class="ap-pestanas"><b>${N('Nevera', 'Fridge')}</b><span>${N('Armario', 'Cupboard')}</span></div>
+          <div class="ap-mapa"><div class="ap-nevera ap-nevera-mapa" style="width:${ancho}"><div class="ap-nv-dentro" style="--bajada:0">${cuerpo(n)}${baldas}</div></div></div>
+          <small>${N('De qué color', 'Which colour')}</small>
+          <div class="ap-colores">${colores}</div>
+          <small>${N('Con qué nombre', 'Which name')}</small>
+          <div class="ap-campo">Lander</div>
+          <button type="button" class="ap-btn ap-btn-1"${this.elige === null ? ' disabled' : ''} data-ir="guardar">${N('Guardar', 'Save')}</button>
+          <button type="button" class="ap-btn ap-btn-3" data-ir="casa">${N('Cancelar', 'Cancel')}</button>
+        </div>`, como || 'lado');
+      // arranca enseñando tu balda (o la primera), no el techo de la nevera, como el ShelfMap de la app
+      requestAnimationFrame(() => {
+        const m = document.querySelector('[data-app="casa"] .ap-pantalla:last-child .ap-mapa') || document.querySelector('[data-app="casa"] .ap-mapa');
+        if (m) m.scrollTop = m.clientWidth / 1016.81 * (Y_BALDA(this.elige === null ? 1 : this.elige) - 120);
+      });
     },
     toque(e, api) {
       const ir = e.target.closest('[data-ir]'), h = e.target.closest('[data-p]');
+      const balda = e.target.closest('[data-balda]'), color = e.target.closest('[data-color]');
+      if (balda) { api.tocado(); const k = +balda.dataset.balda; this.elige = this.elige === k ? null : k; this.pintaSelector(); return; }
+      if (color) { this.eligeColor = color.dataset.color; this.pintaSelector(); return; }
       if (ir) {
         api.tocado();
-        if (ir.dataset.ir === 'casa') this.casa(api);
-        else if (ir.dataset.ir === 'nevera') this.nevera(api, 'vuelve');
-        else if (ir.dataset.ir === 'reservar') {
-          this.mia = true; this.nevera(api, 'vuelve');
-          setTimeout(() => api.dice(N('Frutas y verduras es tu balda. Ane y Mikel la ven con tu cara.', 'Fruit and veg is your shelf. Ane and Mikel see it with your face.')), quieto ? 0 : 450);
+        const a = ir.dataset.ir;
+        if (a === 'casa') this.casa(api, ir.closest('.ap-picker') ? 'vuelve' : 'lado');
+        else if (a === 'nevera') this.nevera(api, 'vuelve');
+        else if (a === 'elegir') { this.elige = this.mia; this.eligeColor = this.color; this.elegir(api); }
+        else if (a === 'guardar' && this.elige !== null) {
+          this.mia = this.elige; this.color = this.eligeColor; this.nevera(api, 'vuelve');
+          const k = this.mia + 1;
+          setTimeout(() => api.dice(N(`La balda ${k} es tuya. Ane y Mikel la ven con tu cara.`, `Shelf ${k} is yours. Ane and Mikel see it with your face.`)), quieto ? 0 : 450);
         }
         return;
       }
@@ -233,6 +264,19 @@
       }
       const leer = e.target.closest('.ap-fila-nota');
       if (leer) api.capa(notaGrande(this.datos()[1].items[2]));
+    },
+    // elegir balda o color cambia solo el selector, sin transición: se repinta en su sitio y el mapa no se mueve
+    pintaSelector() {
+      const raiz = document.querySelector('[data-app="casa"]'), mapa = raiz && raiz.querySelector('.ap-mapa');
+      if (!mapa) return;
+      const top = mapa.scrollTop;
+      raiz.querySelectorAll('.ap-mapa-balda[data-balda]').forEach(el => {
+        const k = +el.dataset.balda, esta = k === this.elige;
+        el.classList.toggle('elegida', esta); el.style.setProperty('--color', esta ? this.eligeColor : '');
+      });
+      raiz.querySelectorAll('.ap-color').forEach(el => el.classList.toggle('si', el.dataset.color === this.eligeColor));
+      raiz.querySelector('[data-ir="guardar"]').disabled = this.elige === null;
+      mapa.scrollTop = top;
     },
   };
 

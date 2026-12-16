@@ -1047,6 +1047,8 @@ p, blockquote, li { text-wrap: pretty; }
    izquierda, el móvil a la derecha; en el móvil, uno encima del otro. */
 .app-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px clamp(48px, 7vw, 110px); align-items: center; }
 .app-texto { max-width: 30em; }
+.app-wrap.espejo { grid-template-columns: auto minmax(0, 1fr); }
+.app-wrap.espejo .movil { order: -1; }
 .app-texto .texto-gris { font-size: 20px; line-height: 1.45; margin-top: 18px; }
 .app-sec .movil { --mh: min(680px, 84svh); }
 .movil.app-vivo .movil-giro { transform: none !important; transition: none; }
@@ -1055,7 +1057,8 @@ p, blockquote, li { text-wrap: pretty; }
 @keyframes vibra { 0%, 100% { translate: 0 } 10%, 50%, 90% { translate: -3px 0 } 30%, 70% { translate: 3px 0 } }
 .app-sec .nv-reiniciar[hidden] { display: inline-block; visibility: hidden; }
 @media (max-width: 860px) {
-  .app-wrap { grid-template-columns: 1fr; }
+  .app-wrap, .app-wrap.espejo { grid-template-columns: 1fr; }
+  .app-wrap.espejo .movil { order: 0; }
   .app-sec .movil { --mh: min(600px, 78svh); }
 }
 .movil.app-vivo .movil-pantalla { container-type: inline-size; }
@@ -1101,9 +1104,10 @@ p, blockquote, li { text-wrap: pretty; }
 .ap-pestanas span { background: #E3E3E4; color: var(--tinta-2); }
 
 /* la nevera abierta: el mismo SVG del cuerpo, 370 dp de ancho, cortado por debajo de la segunda balda */
-.ap-nevera { --u: calc(var(--d) * 372 / 1016.81); position: relative; flex: none; width: calc(var(--d) * 372); height: calc(var(--u) * 1190); margin: calc(var(--d) * 24) auto 0; overflow: hidden; }
-.ap-nv-dentro { position: absolute; inset: 0 0 auto; height: calc(var(--u) * 1400); }
-.ap-nevera .vn-cuerpo { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.ap-nevera { --u: calc(var(--d) * 372 / 1016.81); position: relative; flex: 1 1 auto; min-height: 0; width: calc(var(--d) * 372); margin: calc(var(--d) * 24) auto 0; overflow: hidden; }
+.ap-nv-dentro { position: absolute; inset: 0 0 auto; height: calc(var(--u) * 3000); transform: translateY(calc(var(--u) * var(--bajada) * -1)); }
+.ap-tramo { position: absolute; left: 0; width: 100%; top: calc(var(--u) * var(--t0)); height: calc(var(--u) * var(--h) + 1px); overflow: hidden; }
+.ap-tramo img { position: absolute; left: 0; top: calc(var(--u) * var(--s) * -1); width: 100%; height: auto; display: block; }
 .ap-cerrar { position: absolute; right: calc(var(--u) * 24); top: calc(var(--u) * 200); z-index: 3; display: flex; align-items: center; gap: calc(var(--d) * 4); padding: calc(var(--d) * 6) calc(var(--d) * 12); background: var(--tinta); color: var(--blanco); font-size: calc(var(--d) * 13); }
 .ap-cerrar svg { width: calc(var(--d) * 14); height: calc(var(--d) * 14); }
 .ap-nevera .nv-nombre { pointer-events: none; }
@@ -1168,14 +1172,47 @@ p, blockquote, li { text-wrap: pretty; }
 .ap-socios small { display: block; font-size: calc(var(--d) * 10); line-height: calc(var(--d) * 14); text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-3); }
 .ap-corona { position: absolute; left: 50%; top: calc(var(--d) * -9); width: calc(var(--d) * 16); height: calc(var(--d) * 10); margin-left: calc(var(--d) * -8); background: var(--ambar); clip-path: polygon(0 100%, 0 0, 25% 50%, 50% 0, 75% 50%, 100% 0, 100% 100%); }
 
-/* la pantalla de bloqueo y el aviso (ExpiryReminderWorker: icono de Ean en verde, Barri grande, dos acciones) */
-.ap-bloqueo { position: absolute; inset: 0; background: linear-gradient(180deg, #0C2D27 0%, #0A4A35 100%); color: var(--blanco); }
-.ap-hora { margin-top: calc(var(--d) * 70); text-align: center; }
-.ap-hora b { display: block; font-size: calc(var(--d) * 88); line-height: 1; font-weight: 300; letter-spacing: -.02em; }
-.ap-hora span { display: block; margin-top: calc(var(--d) * 10); font-size: calc(var(--d) * 16); opacity: .85; }
-.ap-noti { position: absolute; left: calc(var(--d) * 12); right: calc(var(--d) * 12); top: calc(var(--d) * 300); padding: calc(var(--d) * 16) calc(var(--d) * 16) calc(var(--d) * 8); border-radius: calc(var(--d) * 24); background: rgba(255, 255, 255, .96); color: var(--tinta); animation: ap-noti .5s cubic-bezier(.2,.9,.3,1.15) both; }
-.ap-noti[hidden] { display: none; }
-@keyframes ap-noti { from { opacity: 0; transform: translateY(calc(var(--d) * -40)) scale(.96); } }
+/* el selector de baldas de la app (SpacePicker): título, la nevera con sus baldas numeradas, colores, nombre y Guardar */
+.ap-picker { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: calc(var(--d) * 16) calc(var(--d) * 16) calc(var(--d) * 12); }
+.ap-picker h3 { font-size: calc(var(--d) * 20); line-height: calc(var(--d) * 28); font-weight: 500; }
+.ap-picker > p { margin-top: calc(var(--d) * 4); font-size: calc(var(--d) * 12); line-height: calc(var(--d) * 17); color: var(--tinta-2); }
+.ap-picker .ap-pestanas { margin: calc(var(--d) * 12) 0 0; height: calc(var(--d) * 38); font-size: calc(var(--d) * 14); }
+.ap-picker small { display: block; margin-top: calc(var(--d) * 12); font-size: calc(var(--d) * 11); line-height: calc(var(--d) * 16); color: var(--tinta-2); }
+.ap-mapa { flex: 1 1 auto; min-height: calc(var(--d) * 150); margin-top: calc(var(--d) * 8); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.ap-mapa::-webkit-scrollbar { display: none; }
+.ap-nevera.ap-nevera-mapa { --u: calc(var(--d) * 380 / 1016.81); flex: none; width: 100% !important; margin: 0; height: calc(var(--u) * 2300); overflow: hidden; }
+.ap-nevera-mapa .ap-nv-dentro { height: 100%; }
+.ap-mapa-balda { position: absolute; left: calc(var(--u) * 123.67); width: calc(var(--u) * 769.46); top: calc(var(--u) * var(--y)); height: calc(var(--u) * 368.17); padding: 0; border: 0; background: transparent; cursor: pointer; }
+.ap-mapa-balda.ajena { cursor: default; box-shadow: inset 0 0 0 calc(var(--d) * 2) var(--color); }
+.ap-mapa-balda.elegida { box-shadow: inset 0 0 0 calc(var(--d) * 3) var(--color); }
+.ap-mapa-balda i { position: absolute; left: calc(var(--d) * 4); top: calc(var(--d) * 4); padding: calc(var(--d) * 2) calc(var(--d) * 6); background: var(--color, var(--tinta)); color: var(--blanco); font-style: normal; font-size: calc(var(--d) * 11); line-height: calc(var(--d) * 14); font-weight: 500; }
+.ap-mapa-balda img { position: absolute; right: calc(var(--d) * 4); top: calc(var(--d) * 4); width: calc(var(--d) * 22); height: calc(var(--d) * 22); }
+.ap-colores { display: flex; gap: calc(var(--d) * 12); margin-top: calc(var(--d) * 8); }
+.ap-color { width: calc(var(--d) * 32); height: calc(var(--d) * 32); padding: 0; border: 0; cursor: pointer; }
+.ap-color.si { box-shadow: inset 0 0 0 calc(var(--d) * 3) var(--tinta); }
+.ap-campo { margin-top: calc(var(--d) * 8); padding: calc(var(--d) * 10) calc(var(--d) * 14); border: 1px solid var(--filete-2); font-size: calc(var(--d) * 15); }
+.ap-picker .ap-btn-1 { margin-top: calc(var(--d) * 14); border: 0; background: var(--verde); color: var(--blanco); cursor: pointer; }
+.ap-picker .ap-btn-1:disabled { background: #E3E3E4; color: var(--tinta-3); cursor: default; }
+.ap-btn-3 { border: 0; background: transparent; color: var(--tinta-2); cursor: pointer; }
+.ap-tuya { display: flex; align-items: center; gap: calc(var(--d) * 10); margin: calc(var(--d) * 10) calc(var(--d) * 16) 0; font-size: calc(var(--d) * 14); }
+.ap-tuya i { padding: calc(var(--d) * 2) calc(var(--d) * 8); color: var(--blanco); font-style: normal; font-size: calc(var(--d) * 12); font-weight: 500; }
+
+/* el aviso de arriba (heads-up de Android) con el aviso de ExpiryReminderWorker: icono de Ean en verde, Barri grande y
+   las dos acciones. Baja desde arriba, se queda y vuelve a subir. Detrás, la Home de la app. */
+.ap-home { padding: calc(var(--d) * 24) calc(var(--d) * 16) 0; }
+.ap-home-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(var(--d) * 12); }
+.ap-home-cab p { margin: calc(var(--d) * 4) 0 0; font-size: calc(var(--d) * 14); line-height: calc(var(--d) * 22); color: var(--tinta-2); }
+.ap-home-cab img { width: calc(var(--d) * 64); height: calc(var(--d) * 64); }
+.ap-home-cta { display: flex; align-items: center; gap: calc(var(--d) * 16); height: calc(var(--d) * 80); margin-top: calc(var(--d) * 24); padding: 0 calc(var(--d) * 24); background: var(--verde); color: var(--blanco); box-shadow: 0 calc(var(--d) * 4) calc(var(--d) * 14) rgba(0, 181, 107, .28); }
+.ap-home-cta svg { width: calc(var(--d) * 32); height: calc(var(--d) * 32); }
+.ap-home-cta b { display: block; font-size: calc(var(--d) * 20); line-height: calc(var(--d) * 28); font-weight: 500; }
+.ap-home-cta span { display: block; font-size: calc(var(--d) * 12); opacity: .85; }
+.ap-home h4 { margin: calc(var(--d) * 36) 0 0; font-size: calc(var(--d) * 20); line-height: calc(var(--d) * 28); font-weight: 500; }
+.ap-noti { position: absolute; left: calc(var(--d) * 8); right: calc(var(--d) * 8); top: calc(var(--d) * 8); z-index: 4; padding: calc(var(--d) * 16) calc(var(--d) * 18) calc(var(--d) * 10); border-radius: calc(var(--d) * 26); background: var(--blanco); color: var(--tinta); box-shadow: 0 calc(var(--d) * 10) calc(var(--d) * 34) rgba(12, 45, 39, .28); transform: translateY(-120%); }
+.ap-noti.baja { animation: ap-baja .6s cubic-bezier(.2, .9, .25, 1.12) forwards; }
+.ap-noti.sube { animation: ap-sube .45s cubic-bezier(.5, 0, .75, 0) forwards; }
+@keyframes ap-baja { from { transform: translateY(-120%); } to { transform: none; } }
+@keyframes ap-sube { from { transform: none; } to { transform: translateY(-120%); } }
 .ap-noti-cab { display: flex; align-items: center; gap: calc(var(--d) * 8); font-size: calc(var(--d) * 12); color: var(--tinta-3); }
 .ap-noti-cab b { color: var(--verde); font-weight: 500; }
 .ap-noti-ic { width: calc(var(--d) * 18); height: calc(var(--d) * 18); border-radius: 50%; background: var(--verde) url("../img/isotipo_blanco.svg") center / 62% no-repeat; }
@@ -1183,11 +1220,17 @@ p, blockquote, li { text-wrap: pretty; }
 .ap-noti-cuerpo b { display: block; font-size: calc(var(--d) * 15); line-height: calc(var(--d) * 20); font-weight: 600; }
 .ap-noti-cuerpo span { display: block; margin-top: calc(var(--d) * 2); font-size: calc(var(--d) * 14); line-height: calc(var(--d) * 20); color: var(--tinta-2); }
 .ap-noti-cuerpo img { width: calc(var(--d) * 40); height: auto; image-rendering: pixelated; }
-.ap-noti-acc { display: flex; gap: calc(var(--d) * 6); margin-top: calc(var(--d) * 8); }
-.ap-noti-acc button { padding: calc(var(--d) * 10) calc(var(--d) * 12) !important; border-radius: calc(var(--d) * 18); font-size: calc(var(--d) * 14) !important; font-weight: 500; color: var(--verde-oscuro) !important; transition: background-color .2s; }
-.ap-noti-acc button:hover { background: rgba(0, 0, 0, .06); }
-.ap-noti-acc button:first-child { animation: ap-llama 1.6s ease-in-out 1.2s 3; }
-@keyframes ap-llama { 50% { background: rgba(0, 0, 0, .08); } }
+.ap-noti-acc { display: flex; gap: calc(var(--d) * 22); margin-top: calc(var(--d) * 12); padding: 0 calc(var(--d) * 2) calc(var(--d) * 4); font-size: calc(var(--d) * 14); font-weight: 500; color: var(--verde-oscuro); }
+
+/* la sección: blanca como el resto (Lander, 16/12: nada de fondos verdes) y el móvil saliendo por abajo, cortado sobre un filete. Un móvil distinto a los demás:
+   no es entero, es un zoom a lo que pasa arriba de la pantalla. */
+.aviso-sec { margin-top: clamp(96px, 11vw, 150px); overflow: hidden; }
+.aviso-cabeza { text-align: center; }
+.aviso-cabeza p { margin: 16px auto 0; max-width: 30em; font-size: 20px; line-height: 1.45; font-weight: 300; color: var(--tinta-2); }
+.aviso-recorte { position: relative; height: clamp(300px, 34vw, 470px); margin-top: clamp(40px, 5vw, 64px); overflow: hidden; border-bottom: 1px solid var(--filete); }
+.aviso-movil { --mh: clamp(820px, 92vw, 1380px); position: absolute; left: 50%; top: 0; margin-left: calc(var(--mh) * -.2325); }
+.aviso-movil .movil-frente { box-shadow: inset 0 0 0 1.5px #3b3b3e, inset 0 0 0 3px #111113, 0 30px 80px rgba(0, 0, 0, .16); }
+@media (max-width: 600px) { .aviso-movil { --mh: calc(100vw * 1.9); } .aviso-recorte { height: 76vw; } }
 
 /* Barri cocinando (BarriCookingScreen) y la receta (RecipeDetailScreen) */
 .ap-cocinando { flex: 1; display: grid; place-content: center; justify-items: center; gap: calc(var(--d) * 8); padding-bottom: calc(var(--d) * 60); }
@@ -1223,4 +1266,4 @@ p, blockquote, li { text-wrap: pretty; }
 .ap-tabla .si { color: var(--verde); } .ap-tabla .no { color: var(--rojo); }
 .ap-tabla svg { width: calc(var(--d) * 16); height: calc(var(--d) * 16); }
 .ap-pie { position: absolute; left: 0; right: 0; bottom: 0; padding: calc(var(--d) * 12) calc(var(--d) * 16) calc(var(--d) * 30); background: var(--blanco); border-top: 1px solid var(--filete); }
-@media (prefers-reduced-motion: reduce) { .ap-pantalla, .ap-hoja, .ap-nota, .ap-noti, .ap-velo, .ap-espacio { animation: none !important; } .movil.vibra .movil-giro { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ap-pantalla, .ap-hoja, .ap-nota, .ap-velo, .ap-espacio { animation: none !important; } .ap-noti.baja { animation: none; transform: none; } .movil.vibra .movil-giro { animation: none; } }
