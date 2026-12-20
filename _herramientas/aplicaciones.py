@@ -38,10 +38,16 @@ PIEZAS = {     # nombre en la web: (png renderizado, alto en px)
     'visita-nevera-delante': ('r23.png', 900),
     'visita-nevera-detras': ('r22.png', 900),
 }
+# El 20/12 llegaron las versiones definitivas (WeTransfer y SVG de Lander): los carteles con el QR real y las tarjetas
+# y la bolsa blanca con el QR y el sello de Google Play (Google Sans, ahora libre en Google Fonts). Se renderizan con
+# _originales_wetransfer/ver20/render.py en png20/; la bolsa verde no cambió y sigue saliendo de png/.
+NUEVAS = {'cartel-entrada', 'cartel-salida', 'tote-blanca', 'tote-blanca-detras', 'visita-delante', 'visita-detras',
+          'visita-nevera-delante', 'visita-nevera-detras'}
 originales = os.path.join(raiz, '_originales_wetransfer', 'png')
 if os.path.isdir(originales):
     for nombre, (f, alto) in PIEZAS.items():
-        im = Image.open(os.path.join(originales, f))
+        carpeta = originales + '20' if nombre in NUEVAS else originales
+        im = Image.open(os.path.join(carpeta, f))
         im = im.convert('RGBA') if im.mode in ('RGBA', 'LA', 'P') else im.convert('RGB')
         if nombre.startswith('tote'):   # las bolsas se recortan a su silueta: así las dos miden lo mismo de ancho en la web
             im = im.crop(im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox())
