@@ -1,104 +1,44 @@
-# Ean, el QR de la app hecho de VERDAD: lleva a la ficha de Google Play y se
-# dibuja con el lenguaje del glifo que diseñó Lander (04_identidad-visual/
-# 08_aplicaciones/cartel/v2/qr_app): trazos rectos de un grueso, los tres ojos
-# (sin el visor de las esquinas: en la web sobraba, Lander 14/12).
+# Ean, el QR de la web (20/12/2026): el QR definitivo SIN el icono de la app, en negro,
+# que lleva a https://ean-app.github.io. Es el mismo que va en las piezas
+# (04_identidad-visual/08_aplicaciones/cartel/v2/_scripts/qr_web_logo.py); el de con icono
+# se queda para las piezas donde no se ve el icono de la app.
+# En la web va sin margen blanco alrededor: la página blanca hace de margen.
 #
 #   python _herramientas/qr_ean.py
 #
-# Cada módulo oscuro es un cuadrado más pequeño que su casilla y se une con sus
-# vecinos oscuros de la derecha y de abajo: así los módulos se leen como trazos
-# y entre trazo y trazo queda aire, como en el glifo. El lector solo mira el
-# centro de cada casilla, así que el QR sigue siendo el mismo. Al final el
-# script lo descodifica con OpenCV y con zbar y se niega a guardar uno que no
-# se lea.
-import os, sys
-import segno
+# Antes de guardar lo descodifica con OpenCV y se niega a guardar uno que no se lea.
+import os
+import segno, cv2, numpy as np
 from PIL import Image, ImageDraw
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-URL = "https://play.google.com/store/apps/details?id=com.ean.app"
-TINTA = "#171718"
-GRUESO = 0.76      # grueso del trazo, en módulos (el resto es aire). Medido: con 0,66 OpenCV fallaba la mitad
-AIRE = 0           # sin visor: el código va solo (la página blanca hace de margen)
+URL = "https://ean-app.github.io"
+TINTA = "#000000"
 
+m = [[1 if c else 0 for c in r] for r in segno.make(URL, error="h", boost_error=False, micro=False).matrix]
+n = len(m)
 
-def piezas(m):
-    """Rectángulos (x, y, w, h) en unidades de módulo, con el origen en el código."""
-    n = len(m)
-    osc = lambda x, y: 0 <= x < n and 0 <= y < n and m[y][x]
-    ojo = lambda x, y: (x < 7 and y < 7) or (x >= n - 7 and y < 7) or (x < 7 and y >= n - 7)
-    r, e = [], (1 - GRUESO) / 2
-    for y in range(n):
-        for x in range(n):
-            if not osc(x, y) or ojo(x, y):
-                continue
-            r.append((x + e, y + e, GRUESO, GRUESO))
-            if osc(x + 1, y) and not ojo(x + 1, y):
-                r.append((x + e, y + e, 1 + GRUESO, GRUESO))
-            if osc(x, y + 1) and not ojo(x, y + 1):
-                r.append((x + e, y + e, GRUESO, 1 + GRUESO))
-            # cuatro oscuros en cuadro: se rellena el agujerito del medio, que
-            # ensuciaba el dibujo (en el glifo no hay puntos blancos sueltos)
-            if all(osc(x + i, y + j) and not ojo(x + i, y + j) for i in (0, 1) for j in (0, 1)):
-                r.append((x + e, y + e, 1 + GRUESO, 1 + GRUESO))
-    for ox, oy in [(0, 0), (n - 7, 0), (0, n - 7)]:
-        # anillo de 7 como trazo, y el centro de 3 macizo
-        r += [(ox + e, oy + e, 6 + GRUESO, GRUESO), (ox + e, oy + 6 + e, 6 + GRUESO, GRUESO),
-              (ox + e, oy + e, GRUESO, 6 + GRUESO), (ox + 6 + e, oy + e, GRUESO, 6 + GRUESO),
-              (ox + 2 + e, oy + 2 + e, 2 + GRUESO, 2 + GRUESO)]
-    return r
+rects = []
+for y in range(n):
+    x = 0
+    while x < n:
+        if m[y][x]:
+            e = x
+            while e + 1 < n and m[y][e + 1]: e += 1
+            rects.append((x, y, e - x + 1))
+            x = e + 1
+        else:
+            x += 1
 
+# comprobar: se pinta con margen (el lector lo necesita) y se lee
+S, Q = 20, 4
+img = Image.new("RGB", ((n + 2 * Q) * S,) * 2, "white"); d = ImageDraw.Draw(img)
+for x, y, w in rects: d.rectangle([(x + Q) * S, (y + Q) * S, (x + Q + w) * S - 1, (y + Q + 1) * S - 1], fill="black")
+leido = cv2.QRCodeDetector().detectAndDecode(cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2BGR))[0]
+assert leido == URL, f"no se lee: {leido!r}"
 
-def svg(r, n):
-    lo = 0
-    lado = n
-    k = 512 / lado
-    f = lambda v: f"{v:.2f}".rstrip("0").rstrip(".")
-    rects = "".join(f'<rect x="{f((x - lo) * k)}" y="{f((y - lo) * k)}" width="{f(w * k)}" height="{f(h * k)}"/>' for x, y, w, h in r)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" '
-            f'role="img" aria-label="QR de Ean en Google Play"><g fill="{TINTA}" shape-rendering="crispEdges">{rects}</g></svg>\n')
-
-
-def pintar(r, n, px, margen_blanco=4):
-    lo = -margen_blanco
-    lado = n + 2 * margen_blanco
-    k = px / lado
-    im = Image.new("L", (px, px), 255)
-    d = ImageDraw.Draw(im)
-    for x, y, w, h in r:
-        d.rectangle([(x - lo) * k, (y - lo) * k, (x - lo + w) * k - 1, (y - lo + h) * k - 1], fill=0)
-    return im
-
-
-def lee(im):
-    import cv2, numpy as np
-    from pyzbar.pyzbar import decode
-    a = np.array(im)
-    cv = cv2.QRCodeDetector().detectAndDecode(a)[0]
-    zb = [x.data.decode() for x in decode(im)]
-    return cv, zb
-
-
-if __name__ == "__main__":
-    qr = segno.make(URL, error="m", micro=False)
-    m = [[bool(v) for v in fila] for fila in qr.matrix]
-    n = len(m)
-    r = piezas(m)
-    print(f"versión {qr.version}, {n}×{n} módulos, error {qr.error}")
-    from PIL import ImageFilter
-    # zbar (el más parecido a los lectores de los móviles) tiene que leerlo
-    # SIEMPRE; OpenCV, que es el más torpe con las imágenes pequeñas, al 90 %.
-    cv_ok = zb_ok = total = 0
-    for px in range(160, 900, 10):
-        for borroso in (0, 1, 2):
-            im = pintar(r, n, px)
-            if borroso:
-                im = im.filter(ImageFilter.GaussianBlur(borroso * px / 400))
-            cv, zb = lee(im)
-            cv_ok += cv == URL; zb_ok += URL in zb; total += 1
-    print(f"  se lee: zbar {zb_ok}/{total}, OpenCV {cv_ok}/{total}")
-    if zb_ok < total or cv_ok < 0.9 * total:
-        sys.exit("No se lee lo bastante bien: no se guarda.")
-    open(os.path.join(RAIZ, "assets/img/qr-ean.svg"), "w", encoding="utf-8", newline="\n").write(svg(r, n))
-    pintar(r, n, 600, 2).save(os.path.join(os.path.dirname(RAIZ), "00_gestion", "qr_ean_google_play.png"))
-    print("guardado assets/img/qr-ean.svg")
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n} {n}" width="512" height="512" role="img" '
+       f'aria-label="QR de la web de Ean"><g fill="{TINTA}" shape-rendering="crispEdges">'
+       + "".join(f'<rect x="{x}" y="{y}" width="{w}" height="1"/>' for x, y, w in rects) + "</g></svg>\n")
+open(os.path.join(RAIZ, "assets", "img", "qr-ean.svg"), "w", encoding="utf-8").write(svg)
+print("qr-ean.svg guardado y comprobado:", URL)

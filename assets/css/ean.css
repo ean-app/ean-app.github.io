@@ -90,7 +90,7 @@ h1, h2, h3 { font-weight: 500; }
 /* ---------- Portada ---------- */
 .hero-acciones { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 38px; flex-wrap: wrap; }
 .qr { display: flex; align-items: center; gap: 16px; text-align: left; }
-.qr img { width: 76px; height: 76px; flex: none; }
+.qr img { width: 96px; height: 96px; flex: none; }   /* 33x33 módulos: a 76 px cada uno salía de 2 px y costaba leerlo en pantalla */
 .qr p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--tinta-3); white-space: nowrap; }
 .qr b { font-weight: 500; color: var(--tinta); }
 /* En el móvil no hay nada que escanear: ya estás en él. Allí manda la insignia. */
