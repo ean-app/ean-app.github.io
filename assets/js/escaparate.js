@@ -7,9 +7,9 @@
 //     a verde liso, el titular se va y el móvil, un poco girado, se pone de frente.
 //   · Capítulos (O + k·D): el vídeo nuevo sube dentro del móvil, el fondo se funde con el color siguiente de la
 //     app y el nombre gigante cruza por detrás, de derecha a izquierda; abajo, su pie y la barra de avance.
-// El patrón es de PÍXELES (Lander, 27/12): masas de cuadrados que entran por los bordes, con el contorno en
-// escalones y algún píxel suelto en diagonal, como la máscara de los carteles. Antes eran trazos, esquinas y ojos
-// del QR y se veía como rectángulos largos: ningún lado recto pasa de 3 cuadrados. Con semilla fija: sale igual
+// El patrón es de PÍXELES (Lander, 27/12): grupos de cuadrados, rectángulos y eles que se tocan por un lado o por
+// una esquina, asimétricos, como la máscara de los carteles. Nada de trazos largos ni de escaleras de cuadrados
+// sueltos en diagonal ("4 ahí seguidas en diagonal es muy raro"). Con semilla fija: sale igual
 // en cada visita. No pisa el titular, la insignia ni el QR. Al llegar, sus piezas cargan desde el móvil hacia fuera.
 // Solo transform, opacity y el viewBox. Solo se reproduce el vídeo que se ve; fuera de pantalla no se calcula nada.
 (() => {
@@ -113,12 +113,8 @@
 
   // ---- el patrón de píxeles
   const semilla = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  // ruido suave por celdas (0 a 1): junta los cuadrados en manchas en vez de repartirlos como confeti
   const azar = (x, y, s) => semilla((x * 73856093 ^ y * 19349663 ^ s * 83492791) | 0)();
-  const mancha = (x, y, paso, s) => {
-    const u = x / paso, v = y / paso, i = Math.floor(u), j = Math.floor(v), a = suave(u - i), b = suave(v - j);
-    return lerp(lerp(azar(i, j, s), azar(i + 1, j, s), a), lerp(azar(i, j + 1, s), azar(i + 1, j + 1, s), a), b);
-  };
+  const BLOQUES = [[1, 1], [2, 1], [2, 1], [1, 2], [3, 1], [2, 2, 1], [2, 2, 1]];   // ancho, alto y, si lleva un 1, le falta una esquina (ele)
 
   const T0 = performance.now();
   let W = 0, H = 0, M = 32, origen = [0, 0], zMax = 40;
@@ -160,7 +156,7 @@
     encajar();
     const r0 = escena.getBoundingClientRect();
     W = r0.width; H = r0.height;
-    M = Math.round(clamp(Math.min(W, H) / 9.5, 44, 130));   // el lado del píxel
+    M = Math.round(clamp(Math.min(W, H) / 7, 56, 164));   // el lado del píxel
     const cols = Math.ceil(W / M) + 1, filas = Math.ceil(H / M) + 1;
     // lo que hay que leer y pulsar queda libre, con un módulo de margen
     const prev = portada.style.transform; portada.style.transform = 'none';
@@ -171,39 +167,60 @@
     const prohibido = (x, y) => x >= 0 && y >= 0 && x * M < W && y * M < H && libres.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
     // los píxeles de detrás del móvil: los que la cámara agranda hasta llenar la pantalla
     const mr = movil.getBoundingClientRect();
-    // dos en el centro, y dos más en diagonal para que el verde también crezca en escalones
+    // un bloque de dos, escondido detrás hasta que la cámara se acerca
     const cx = Math.round((mr.left + mr.width / 2 - r0.left) / M), cy = Math.floor((mr.top + mr.height * 0.42 - r0.top) / M);
     origen = [cx * M, (cy + 0.5) * M];
     zMax = 1.5 * Math.hypot(W, H) / M;
-    const clave = (x, y) => x + ',' + y, lleno = new Set(), candidatas = [];
-    const eje = [[cx - 1, cy], [cx, cy], [cx, cy - 1], [cx - 1, cy + 1]], ejes = new Set(eje.map(c => clave(...c)));
-    const cerca = (x, y) => eje.some(([a, b]) => Math.abs(a - x) <= 1 && Math.abs(b - y) <= 1);   // aire alrededor
-    const X0 = -1, Y0 = -1, X1 = cols, Y1 = filas;
-    for (let x = X0; x <= X1; x++) for (let y = Y0; y <= Y1; y++) {
-      if (prohibido(x, y) || cerca(x, y)) continue;
-      const borde = 1 - clamp(Math.min((x + 0.5) * M / W, 1 - (x + 0.5) * M / W, (y + 0.5) * M / H, 1 - (y + 0.5) * M / H) / 0.42);
-      candidatas.push([x, y, 0.62 * mancha(x, y, 3.2, 5) + 0.16 * azar(x, y, 9) + 0.34 * borde]);
-    }
-    candidatas.sort((a, b) => b[2] - a[2]);
-    candidatas.slice(0, Math.round(candidatas.length * 0.46)).forEach(([x, y]) => lleno.add(clave(x, y)));
-    const hay = (x, y) => lleno.has(clave(x, y));
-    // ningún lado recto de más de 3 cuadrados: se muerde uno y el borde vuelve a ser un escalón
-    for (let vuelta = 0; vuelta < 3; vuelta++) for (const [dx, dy] of [[1, 0], [0, 1]]) for (const lado of [-1, 1]) {
-      for (let a = -1; a <= Math.max(X1, Y1); a++) {
-        let racha = 0;
-        for (let b = -1; b <= Math.max(X1, Y1); b++) {
-          const x = dx ? b : a, y = dx ? a : b;
-          racha = hay(x, y) && !hay(x + dy * lado, y + dx * lado) ? racha + 1 : 0;
-          if (racha > 3) { lleno.delete(clave(x, y)); racha = 0; }
+    const clave = (x, y) => x + ',' + y, eje = [[cx - 1, cy], [cx, cy]], ejes = new Set(eje.map(c => clave(...c)));
+    const izqM = (mr.left - r0.left) / M, derM = (mr.right - r0.left) / M, arrM = (mr.top - r0.top) / M, abaM = (mr.bottom - r0.top) / M;
+    const seVe = (x, y) => (x + 0.7) * M < W && x >= 0 && (y + 0.6) * M < H && y >= 0 && !(x + 0.6 > izqM && x + 0.4 < derM && y + 1 > arrM && y < abaM);
+    const vale = (x, y) => x >= -1 && y >= -1 && x <= cols && y <= filas && !prohibido(x, y) && !eje.some(([a, b]) => Math.abs(a - x) <= 1 && Math.abs(b - y) <= 1);
+    const lados = [[], []];                                          // lo que se ve a la izquierda y a la derecha del móvil
+    for (let x = 0; x < cols; x++) for (let y = 0; y < filas; y++) if (seVe(x, y) && vale(x, y)) lados[x + 0.5 < (izqM + derM) / 2 ? 0 : 1].push([x, y]);
+    // un reparto: grupos de 2 o 3 bloques encadenados, con aire entre un grupo y otro
+    function reparto(s) {
+      const r = semilla(s), ent = (a, b) => a + Math.floor(r() * (b - a + 1)), lleno = new Set();
+      const bloque = () => {
+        const [w, h, ele] = BLOQUES[ent(0, BLOQUES.length - 1)], fx = ent(0, 1), fy = ent(0, 1), cs = [];
+        for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) if (!(ele && i === fx && j === fy)) cs.push([i, j]);
+        return cs;
+      };
+      for (let g = 0; g < 26; g++) {
+        const grupo = new Set(), toca = (x, y) => { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (lleno.has(clave(x + a, y + b))) return true; return false; };
+        let px = ent(-1, cols), py = ent(-1, filas);
+        for (let n = ent(2, 3); n > 0; n--) {
+          const cs = bloque().map(([i, j]) => [px + i, py + j]);
+          if (cs.every(([x, y]) => vale(x, y) && !toca(x, y) && !grupo.has(clave(x, y)))) cs.forEach(c => grupo.add(clave(...c)));
+          else if (!grupo.size) break;
+          const [bx, by] = cs[ent(0, cs.length - 1)]; px = bx + ent(-1, 1); py = by + ent(-1, 1);
         }
+        if (grupo.size > 1) grupo.forEach(c => lleno.add(c));
       }
+      return lleno;
     }
-    // píxeles sueltos: huecos que solo tocan la mancha por una esquina
-    candidatas.forEach(([x, y]) => {
-      if (hay(x, y) || hay(x - 1, y) || hay(x + 1, y) || hay(x, y - 1) || hay(x, y + 1)) return;
-      if ((hay(x - 1, y - 1) || hay(x + 1, y - 1) || hay(x - 1, y + 1) || hay(x + 1, y + 1)) && azar(x, y, 21) < 0.45) lleno.add(clave(x, y));
-    });
-    const celdas = [...eje, ...[...lleno].map(c => c.split(',').map(Number))];
+    // y se queda el mejor de muchos: bien repartido a los dos lados, sin escaleras de cuadrados sueltos ni bloques macizos
+    function nota(lleno) {
+      const hay = (x, y) => lleno.has(clave(x, y)); let mal = 0;
+      lados.forEach(cs => {
+        if (!cs.length) return;
+        const pone = cs.filter(([x, y]) => hay(x, y)); let diag = 0, rect = 0;
+        mal += Math.abs(pone.length / cs.length - 0.4) * 14;
+        pone.forEach(([x, y]) => {
+          if (hay(x + 1, y) || hay(x, y + 1)) rect++;
+          if (hay(x + 1, y) && hay(x, y + 1) && hay(x + 1, y + 1)) mal += 1.6;   // un cuadrado grande pesa demasiado
+          const solo = (a, b) => hay(a, b) && !hay(a - 1, b) && !hay(a + 1, b) && !hay(a, b - 1) && !hay(a, b + 1);
+          for (const d of [-1, 1]) if (hay(x + d, y + 1) && !hay(x + d, y) && !hay(x, y + 1)) { diag++; if (solo(x, y) && solo(x + d, y + 1)) mal += 2.5; if (hay(x + 2 * d, y + 2) && !hay(x + 2 * d, y + 1) && !hay(x + d, y + 2)) mal += 3; }
+          if (hay(x + 1, y) && hay(x + 2, y) && hay(x, y + 1) && hay(x + 1, y + 1) && hay(x + 2, y + 1)) mal += 2;
+          if (hay(x, y + 1) && hay(x, y + 2) && hay(x + 1, y) && hay(x + 1, y + 1) && hay(x + 1, y + 2)) mal += 2;
+          if ((hay(x + 1, y) && hay(x + 2, y) && hay(x + 3, y)) || (hay(x, y + 1) && hay(x, y + 2) && hay(x, y + 3))) mal += 3;
+        });
+        if (!diag) mal += 5; if (diag > 3) mal += diag - 3; if (rect < 2) mal += 2;
+      });
+      return mal;
+    }
+    let mejor = null, menos = Infinity;
+    for (let s = 1; s <= 400; s++) { const l = reparto(s * 7919), n = nota(l); if (n < menos) { menos = n; mejor = l; } }
+    const celdas = [...eje, ...[...mejor].map(c => c.split(',').map(Number))];
     // la primera vez cargan cuadrado a cuadrado, desde el móvil hacia fuera y con un poco de desorden
     const anima = !quieto && performance.now() - T0 < 2500;
     let svg = '';
