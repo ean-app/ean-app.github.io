@@ -7,8 +7,9 @@
 //     a verde liso, el titular se va y el móvil, un poco girado, se pone de frente.
 //   · Capítulos (O + k·D): el vídeo nuevo sube dentro del móvil, el fondo se funde con el color siguiente de la
 //     app y el nombre gigante cruza por detrás, de derecha a izquierda; abajo, su pie y la barra de avance.
-// El patrón es el de la marca (patron_qr.py, 24/11): trazos, esquinas, escalones, ojos y visores de un módulo
-// de grueso, nunca un cuadrado suelto y siempre un módulo de aire entre piezas. Con semilla fija: sale igual
+// El patrón es de PÍXELES (Lander, 27/12): masas de cuadrados que entran por los bordes, con el contorno en
+// escalones y algún píxel suelto en diagonal, como la máscara de los carteles. Antes eran trazos, esquinas y ojos
+// del QR y se veía como rectángulos largos: ningún lado recto pasa de 3 cuadrados. Con semilla fija: sale igual
 // en cada visita. No pisa el titular, la insignia ni el QR. Al llegar, sus piezas cargan desde el móvil hacia fuera.
 // Solo transform, opacity y el viewBox. Solo se reproduce el vídeo que se ve; fuera de pantalla no se calcula nada.
 (() => {
@@ -110,29 +111,14 @@
     canto.appendChild(c);
   }
 
-  // ---- el patrón del QR (las mismas piezas y reglas que patron_qr.py)
+  // ---- el patrón de píxeles
   const semilla = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const orientar = (cs, g) => { for (let k = 0; k < g % 4; k++) cs = cs.map(([x, y]) => [-y, x]); const mx = Math.min(...cs.map(c => c[0])), my = Math.min(...cs.map(c => c[1])); return cs.map(([x, y]) => [x - mx, y - my]); };
-  const trazo = (n, v) => Array.from({ length: n }, (_, i) => v ? [0, i] : [i, 0]);
-  const ele = (a, b, g) => orientar([...Array.from({ length: a }, (_, i) => [i, 0]), ...Array.from({ length: b - 1 }, (_, j) => [0, j + 1])], g);
-  const escalon = (a, b, c, g) => { const cs = []; for (let i = 0; i < a; i++) cs.push([i, 0]); for (let j = 1; j < b; j++) cs.push([a - 1, j]); for (let i = 1; i < c; i++) cs.push([a - 1 + i, b - 1]); return orientar(cs, g); };
-  const ojo = () => { const cs = []; for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) if (!(x === 1 && y === 1)) cs.push([x, y]); return cs; };
-  // piezas grandes primero (trazos largos, eles y escalones que se salen de la pantalla): con el módulo grande, si se
-  // rellena con lo que quepa, solo caben trazos cortos y el patrón deja de parecerse al del cartel
-  function piezaGrande(r, ent) {
-    const v = r();
-    if (v < 0.3) return trazo(ent(6, 12), r() < 0.35);
-    if (v < 0.68) return ele(ent(4, 8), ent(3, 6), ent(0, 3));
-    return escalon(ent(3, 6), ent(3, 5), ent(4, 7), ent(0, 3));
-  }
-  function pieza(r, ent) {
-    const v = r();
-    if (v < 0.40) return trazo(ent(3, 9), r() < 0.5);
-    if (v < 0.70) return ele(ent(3, 7), ent(3, 6), ent(0, 3));
-    if (v < 0.90) return escalon(ent(3, 6), ent(3, 5), ent(3, 6), ent(0, 3));
-    if (v < 0.95) return ojo();
-    const n = ent(4, 6); return ele(n, n, ent(0, 3));
-  }
+  // ruido suave por celdas (0 a 1): junta los cuadrados en manchas en vez de repartirlos como confeti
+  const azar = (x, y, s) => semilla((x * 73856093 ^ y * 19349663 ^ s * 83492791) | 0)();
+  const mancha = (x, y, paso, s) => {
+    const u = x / paso, v = y / paso, i = Math.floor(u), j = Math.floor(v), a = suave(u - i), b = suave(v - j);
+    return lerp(lerp(azar(i, j, s), azar(i + 1, j, s), a), lerp(azar(i, j + 1, s), azar(i + 1, j + 1, s), a), b);
+  };
 
   const T0 = performance.now();
   let W = 0, H = 0, M = 32, origen = [0, 0], zMax = 40;
@@ -174,7 +160,7 @@
     encajar();
     const r0 = escena.getBoundingClientRect();
     W = r0.width; H = r0.height;
-    M = Math.round(clamp(Math.min(W, H) / 5.2, 90, 200));   // módulo grande: el patrón acompaña, no compite
+    M = Math.round(clamp(Math.min(W, H) / 9.5, 44, 130));   // el lado del píxel
     const cols = Math.ceil(W / M) + 1, filas = Math.ceil(H / M) + 1;
     // lo que hay que leer y pulsar queda libre, con un módulo de margen
     const prev = portada.style.transform; portada.style.transform = 'none';
@@ -183,44 +169,50 @@
     portada.style.transform = prev;
     // fuera de la pantalla todo vale (las piezas largas se salen por los bordes)
     const prohibido = (x, y) => x >= 0 && y >= 0 && x * M < W && y * M < H && libres.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
-    // la pieza de detrás del móvil: un trazo horizontal. Es la que la cámara agranda hasta llenar la pantalla.
+    // los píxeles de detrás del móvil: los que la cámara agranda hasta llenar la pantalla
     const mr = movil.getBoundingClientRect();
-    // dos módulos centrados en el móvil: queda escondida detrás hasta que la cámara se acerca
+    // dos en el centro, y dos más en diagonal para que el verde también crezca en escalones
     const cx = Math.round((mr.left + mr.width / 2 - r0.left) / M), cy = Math.floor((mr.top + mr.height * 0.42 - r0.top) / M);
     origen = [cx * M, (cy + 0.5) * M];
     zMax = 1.5 * Math.hypot(W, H) / M;
-    const r = semilla(7), ent = (a, b) => a + Math.floor(r() * (b - a + 1));
-    const ocupado = new Set(), reservado = new Set(), piezas = [];
-    // la densidad se cuenta sobre lo que se VE y se puede pintar (fuera de pantalla y bajo los textos no cuenta)
-    let dentro = 0, libresN = 0;
-    const tras = [Math.floor((mr.left - r0.left) / M), Math.floor((mr.top - r0.top) / M), Math.floor((mr.right - r0.left) / M), Math.floor((mr.bottom - r0.top) / M)];
-    const enPantalla = (x, y) => x >= 0 && y >= 0 && x * M < W - M * 0.3 && y * M < H - M * 0.3;   // al menos un buen trozo a la vista
-    // lo que queda detrás del móvil no cuenta para la densidad: no se ve
-    const seVe = (x, y) => enPantalla(x, y) && !(x > tras[0] && x < tras[2] && y >= tras[1] && y <= tras[3]);
-    for (let x = 0; x < cols; x++) for (let y = 0; y < filas; y++) if (seVe(x, y) && !prohibido(x, y)) libresN++;
-    const poner = cs => { piezas.push(cs); cs.forEach(([x, y]) => { ocupado.add(x + ',' + y); if (seVe(x, y)) dentro++; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) reservado.add((x + dx) + ',' + (y + dy)); }); };
-    poner(trazo(2, false).map(([x, y]) => [cx - 1 + x, cy + y]));
-    const meta = 0.42 * libresN;
-    for (let k = 0; k < 60000 && dentro < meta; k++) {
-      const grande = k < 4000 && dentro < meta * 0.7;
-      const p = grande ? piezaGrande(r, ent) : pieza(r, ent), ox = ent(-7, cols), oy = ent(-6, filas);
-      const cs = p.map(([x, y]) => [ox + x, oy + y]);
-      if (cs.some(([x, y]) => reservado.has(x + ',' + y) || prohibido(x, y))) continue;
-      if (cs.filter(([x, y]) => enPantalla(x, y)).length < Math.max(2, cs.length * 0.5)) continue;   // que no se vaya casi entera fuera
-      poner(cs);
+    const clave = (x, y) => x + ',' + y, lleno = new Set(), candidatas = [];
+    const eje = [[cx - 1, cy], [cx, cy], [cx, cy - 1], [cx - 1, cy + 1]], ejes = new Set(eje.map(c => clave(...c)));
+    const cerca = (x, y) => eje.some(([a, b]) => Math.abs(a - x) <= 1 && Math.abs(b - y) <= 1);   // aire alrededor
+    const X0 = -1, Y0 = -1, X1 = cols, Y1 = filas;
+    for (let x = X0; x <= X1; x++) for (let y = Y0; y <= Y1; y++) {
+      if (prohibido(x, y) || cerca(x, y)) continue;
+      const borde = 1 - clamp(Math.min((x + 0.5) * M / W, 1 - (x + 0.5) * M / W, (y + 0.5) * M / H, 1 - (y + 0.5) * M / H) / 0.42);
+      candidatas.push([x, y, 0.62 * mancha(x, y, 3.2, 5) + 0.16 * azar(x, y, 9) + 0.34 * borde]);
     }
-    // un cuadrado por módulo, y la primera vez cargan módulo a módulo, cada pieza dibujándose desde su principio
-    // y las piezas desde el móvil hacia fuera (la carga de antes, con el módulo grande)
+    candidatas.sort((a, b) => b[2] - a[2]);
+    candidatas.slice(0, Math.round(candidatas.length * 0.46)).forEach(([x, y]) => lleno.add(clave(x, y)));
+    const hay = (x, y) => lleno.has(clave(x, y));
+    // ningún lado recto de más de 3 cuadrados: se muerde uno y el borde vuelve a ser un escalón
+    for (let vuelta = 0; vuelta < 3; vuelta++) for (const [dx, dy] of [[1, 0], [0, 1]]) for (const lado of [-1, 1]) {
+      for (let a = -1; a <= Math.max(X1, Y1); a++) {
+        let racha = 0;
+        for (let b = -1; b <= Math.max(X1, Y1); b++) {
+          const x = dx ? b : a, y = dx ? a : b;
+          racha = hay(x, y) && !hay(x + dy * lado, y + dx * lado) ? racha + 1 : 0;
+          if (racha > 3) { lleno.delete(clave(x, y)); racha = 0; }
+        }
+      }
+    }
+    // píxeles sueltos: huecos que solo tocan la mancha por una esquina
+    candidatas.forEach(([x, y]) => {
+      if (hay(x, y) || hay(x - 1, y) || hay(x + 1, y) || hay(x, y - 1) || hay(x, y + 1)) return;
+      if ((hay(x - 1, y - 1) || hay(x + 1, y - 1) || hay(x - 1, y + 1) || hay(x + 1, y + 1)) && azar(x, y, 21) < 0.45) lleno.add(clave(x, y));
+    });
+    const celdas = [...eje, ...[...lleno].map(c => c.split(',').map(Number))];
+    // la primera vez cargan cuadrado a cuadrado, desde el móvil hacia fuera y con un poco de desorden
     const anima = !quieto && performance.now() - T0 < 2500;
     let svg = '';
-    piezas.forEach((cs, n) => {
-      const d = Math.hypot(cs[0][0] - cx, cs[0][1] - cy) / Math.hypot(cols, filas);
-      cs.forEach(([x, y], i) => {
-        if (x < -1 || y < -1 || x * M > W || y * M > H) return;
-        const espera = n === 0 ? 0 : 0.2 + d * 0.9 + i * 0.045;
-        const estilo = (n === 0 ? ' class="eje"' : '') + (anima ? ` style="animation-delay:${espera.toFixed(3)}s"` : ' style="animation:none"');
-        svg += `<rect x="${x * M - 0.5}" y="${y * M - 0.5}" width="${M + 1}" height="${M + 1}"${estilo}/>`;
-      });
+    celdas.forEach(([x, y]) => {
+      if (x < -1 || y < -1 || x * M > W || y * M > H) return;
+      const esEje = ejes.has(clave(x, y)), d = Math.hypot(x - cx, y - cy) / Math.hypot(cols, filas);
+      const espera = esEje ? 0 : 0.2 + d * 1.3 + azar(x, y, 33) * 0.35;
+      const estilo = (esEje ? ' class="eje"' : '') + (anima ? ` style="animation-delay:${espera.toFixed(3)}s"` : ' style="animation:none"');
+      svg += `<rect x="${x * M - 0.5}" y="${y * M - 0.5}" width="${M + 1}" height="${M + 1}"${estilo}/>`;
     });
     patron.innerHTML = svg;
     cache.delete(patron);
