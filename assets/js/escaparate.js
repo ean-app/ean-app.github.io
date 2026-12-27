@@ -218,8 +218,29 @@
       });
       return mal;
     }
+    // lo parecidos que son los dos lados (0 a 1) probando los 8 giros y espejos en todas las posiciones: si la derecha
+    // es la izquierda volteada se nota enseguida (Lander, 27/12)
+    function gemelos(lleno) {
+      const [a, b] = lados.map(cs => cs.filter(([x, y]) => lleno.has(clave(x, y))));
+      if (!a.length || !b.length) return 0;
+      const en = new Set(a.map(c => clave(...c))); let tope = 0;
+      for (let g = 0; g < 8; g++) {
+        const v = b.map(([x, y]) => { if (g & 4) x = -x; for (let k = 0; k < (g & 3); k++) [x, y] = [-y, x]; return [x, y]; });
+        for (const [ax, ay] of a) for (const [vx, vy] of v) {
+          let n = 0; for (const [x, y] of v) if (en.has(clave(x - vx + ax, y - vy + ay))) n++;
+          tope = Math.max(tope, 2 * n / (a.length + b.length));
+        }
+      }
+      return tope;
+    }
+    // tampoco a la misma altura ni con los mismos cuadrados a un lado y al otro
+    const parejos = lleno => {
+      const [a, b] = lados.map(cs => cs.filter(([x, y]) => lleno.has(clave(x, y)))); if (!a.length || !b.length) return 0;
+      const medio = cs => cs.reduce((n, p) => n + p[1], 0) / cs.length, alto = cs => Math.min(...cs.map(p => p[1]));
+      return (Math.abs(medio(a) - medio(b)) < 0.8 ? 2 : 0) + (alto(a) === alto(b) ? 1.5 : 0) + (a.length === b.length ? 1.5 : 0);
+    };
     let mejor = null, menos = Infinity;
-    for (let s = 1; s <= 400; s++) { const l = reparto(s * 7919), n = nota(l); if (n < menos) { menos = n; mejor = l; } }
+    for (let s = 1; s <= 600; s++) { const l = reparto(s * 7919); let n = nota(l); if (n < menos) n += 24 * Math.max(0, gemelos(l) - 0.5) + parejos(l); if (n < menos) { menos = n; mejor = l; } }
     const celdas = [...eje, ...[...mejor].map(c => c.split(',').map(Number))];
     // la primera vez cargan cuadrado a cuadrado, desde el móvil hacia fuera y con un poco de desorden
     const anima = !quieto && performance.now() - T0 < 2500;
